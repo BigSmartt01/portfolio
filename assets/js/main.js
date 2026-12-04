@@ -20,16 +20,15 @@
   'use strict';
 
   /* --------------------------------------------------------------------------
-     0. CONTACT DATA — single source of truth
+     0. CONTACT DATA — from the shared portfolio profile
   -------------------------------------------------------------------------- */
-  const CONTACT = {
+  const CONTACT = window.PORTFOLIO_PROFILE || {
     name: 'Smart Ayomide Ayodele',
-    role: 'AI Automation Specialist',
+    title: 'AI Automation Specialist',
     email: 'ayosmart129@gmail.com',
     phoneDisplay: '+234 903 664 4559',
     phoneE164: '+2349036644559',
     whatsapp: '2349036644559',
-    location: 'Abuja, Nigeria (WAT)',
     linkedin: 'linkedin.com/in/bigsmartt',
     github: 'github.com/BigSmartt01'
   };
@@ -940,178 +939,197 @@
 
   /* --------------------------------------------------------------------------
      12. PRINT DOCUMENTS: RESUME, CV, PORTFOLIO OVERVIEW
+     Structure lives in /templates/*.html, styling in templates/document.css,
+     content in profile.js + projects.js. A hidden iframe prints only the
+     generated white-paper document, never the dark portfolio UI.
   -------------------------------------------------------------------------- */
   const docRoot = document.getElementById('doc-root');
   const printBtn = document.getElementById('btn-print-brief');
   const printMenu = document.getElementById('print-menu');
   const printMenuWrap = document.getElementById('print-menu-wrap');
+  const profile = window.PORTFOLIO_PROFILE || CONTACT;
+  const projectData = window.PORTFOLIO_PROJECTS || [];
 
-  const PROFILE = {
-    summaryShort:
-      'AI automation specialist building the systems small businesses run on: n8n workflows, AI agents and MCP integrations that qualify leads, answer customers and move data between the tools a team already pays for. Embedded engineer by background, so I understand the systems I automate down to the sensor.',
-    summaryLong:
-      'AI automation specialist with an engineering foundation. I design and operate the automation layer a small business runs on: n8n workflow orchestration, AI agents, Model Context Protocol tool servers, and scraping pipelines that keep CRM and operational data current. Before automation, I worked the hardware side: high-voltage DC sensing, RTOS firmware, PCB design and clinical device engineering. That background is the difference between an automation that works in a demo and one that survives a field condition, a dropped network and a bad input.',
-    competencies: [
-      'n8n workflow orchestration',
-      'AI agents and MCP tool servers',
-      'Python and data pipelines',
-      'Zephyr / FreeRTOS firmware',
-      'ESP32 hardware bring-up',
-      'KiCad schematic and PCB',
-      'Modbus / RS485 telemetry',
-      'Clinical device engineering'
-    ],
-    experience: [
-      {
-        title: 'Lead Electrical & Embedded Systems Engineer',
-        org: 'Vectar Energy · Innov8 Hub, Abuja',
-        date: 'Nov 2025 – Present',
-        resumeBullets: 2,
-        bullets: [
-          'Sole technical representative in the nine-month All On Innovation Ecosystem Development Programme (AO-IEDP).',
-          'Lead ESP32-S3 hardware V2/V3 architecture for 1000 V / 500 A DC sensing across 59 solar sites.',
-          'Migrated firmware to Zephyr RTOS and built certificate-verified OTA updates with encrypted BLE provisioning.',
-          'Own dMRV telemetry: dual-channel RS485/Modbus energy accounting with local baseline snapshots and rollover detection.'
-        ]
-      },
-      {
-        title: 'Founder & Electronics Engineer',
-        org: 'Smart Fix · Ilorin, Nigeria',
-        date: '2024 – Present',
-        resumeBullets: 1,
-        bullets: [
-          'Component-level diagnostics, fault tracing and repair for consumer and institutional electronics.',
-          'Custom embedded prototyping, from circuit design through firmware and hand-over.'
-        ]
-      },
-      {
-        title: 'Clinical Engineering Intern',
-        org: 'Ekiti State University Teaching Hospital · Ado-Ekiti',
-        date: 'Apr 2024 – Sep 2024',
-        resumeBullets: 1,
-        bullets: [
-          'Installation, calibration and preventive maintenance on patient monitors, infusion pumps and diagnostic systems.',
-          'Ran electrical and functional safety checks across critical hospital units.'
-        ]
-      },
-      {
-        title: 'Biomedical Engineering Intern',
-        org: 'Federal Teaching Hospital · Ido-Ekiti',
-        date: 'Jul 2023 – Oct 2023',
-        resumeBullets: 1,
-        bullets: [
-          'Calibration, servicing and readiness documentation for patient-care devices.',
-          'Supported clinical uptime and safety compliance across hospital units.'
-        ]
-      }
-    ],
-    education: {
-      degree: 'B.Eng. Biomedical Engineering',
-      school: 'University of Ilorin',
-      detail: 'Second Class Honours, Upper Division · CGPA 4.44 / 5.00',
-      date: 'Awarded August 2025',
-      coursework:
-        'Relevant coursework: Biomedical Instrumentation, Medical Device Design, Systems Bioengineering, Electronic Circuits, Engineering Economics.'
-    },
-    projects: [
-      {
-        title: 'EcoMini AutoCloser',
-        oneLiner: 'Conversational commerce engine carrying a Telegram enquiry through Paystack checkout, orchestrated in n8n.'
-      },
-      {
-        title: 'Crawl4AI Lead Intelligence',
-        oneLiner: 'Self-hosted scraping, verification and deduplication pipeline syncing structured contacts into Twenty CRM.'
-      },
-      {
-        title: 'Autonomous AI & Workflow Infrastructure',
-        oneLiner: 'n8n, MCP tool servers, Crawl4AI and PostgreSQL running as a self-hosted Docker stack.'
-      },
-      {
-        title: 'ecoWise Industrial Solar dMRV Platform',
-        oneLiner: 'Dual-channel DC energy accounting and field telemetry across 59 solar sites for Vectar Energy.'
-      }
-    ],
-    certifications: [
-      'Anthropic: AI Fluency for Educators; Introduction to Agent Skills; Claude Code in Action',
-      'EF SET English Certificate, 73/100 (CEFR C2 Proficient), Apr 2026',
-      'Cisco: Introduction to IoT, Nov 2024',
-      'Engineering Mentor, NSBE University of Ilorin Chapter (Certificate of Service), Oct 2025',
-      'Unistream & Innov8Hub: AI for Entrepreneurs Bootcamp',
-      'McGeorge Consulting: Integrated Marketing, Media & Strategy Bootcamp, Oct 2025',
-      'YALI Network Certifications, Jan 2024',
-      'Jobberman Soft Skills Certification, Oct 2023'
-    ],
-    skills: [
-      { label: 'Automation', items: 'n8n, MCP, Crawl4AI, Docker, GitHub Actions CI/CD, Twenty CRM, Paystack, Telegram and WhatsApp integrations' },
-      { label: 'Embedded', items: 'C / C++, ESP32-S3 / C3, Zephyr RTOS, FreeRTOS, ESP-IDF, MCUboot OTA, NVS, STM32, Raspberry Pi' },
-      { label: 'Hardware', items: 'KiCad schematic and PCB, 1000 V / 500 A DC sensing, power muxing, isolated DC-DC, JLCPCB Gerber and BOM, ECG / SpO2 analog front-end' },
-      { label: 'Protocols', items: 'Modbus RTU / RS485, MQTT, HTTPS / TLS, encrypted BLE provisioning, UART / SPI / I2C, GSM SMS and voice' },
-      { label: 'Data & AI', items: 'Python, Pandas / NumPy / SciPy, TinyML / TFLite Micro, INT8 quantisation, signal processing' },
-      { label: 'Clinical', items: 'Medical device calibration, preventive maintenance, electrical safety testing, patient monitoring systems' }
-    ]
+  const DOC_TEMPLATES = {
+    resume: 'templates/resume.html',
+    cv: 'templates/cv.html',
+    overview: 'templates/overview.html'
+  };
+  const DOC_TITLES = {
+    resume: profile.name + ' — Resume',
+    cv: profile.name + ' — Curriculum Vitae',
+    overview: profile.name + ' — Portfolio Overview'
   };
 
-  function docHeader() {
-    return `<header class="doc-head">
-      <h1>${CONTACT.name}</h1>
-      <p class="doc-role">AI Automation Specialist · Electrical &amp; Embedded Systems Engineer</p>
-      <p class="doc-meta">${CONTACT.email} · ${CONTACT.phoneDisplay} · ${CONTACT.location}<br>${CONTACT.linkedin} · ${CONTACT.github}</p>
-    </header>`;
+  const projectList = (kind) => {
+    const live = projectData.filter((p) => p.visible !== false);
+    const limit = kind === 'resume' ? 3 : kind === 'overview' ? 3 : 4;
+    return live.slice(0, limit);
+  };
+
+  function contactLinks() {
+    return (
+      escapeHtml(profile.email) +
+      ' · ' +
+      escapeHtml(profile.phoneDisplay) +
+      '<br>' +
+      escapeHtml(profile.linkedin) +
+      ' · ' +
+      escapeHtml(profile.github)
+    );
   }
 
-  function docSection(title, inner) {
-    return `<section><h2>${title}</h2>${inner}</section>`;
-  }
-
-  function docEntry(job, bulletLimit) {
-    const bullets = job.bullets.slice(0, bulletLimit).map((b) => `<li>${b}</li>`).join('');
+  function educationBlock(includeCoursework) {
+    const ed = profile.education;
+    if (!ed) return '';
     return `<div class="doc-entry">
-      <div class="doc-row"><h3>${job.title} · ${job.org}</h3><span class="doc-date">${job.date}</span></div>
-      <ul>${bullets}</ul>
+      <div class="doc-row"><h3>${escapeHtml(ed.degree)} · ${escapeHtml(ed.school)}</h3><span class="doc-date">${escapeHtml(ed.date)}</span></div>
+      <div class="doc-sub">${escapeHtml(ed.detail)}</div>
+      ${includeCoursework && ed.coursework ? `<div class="doc-sub">${escapeHtml(ed.coursework)}</div>` : ''}
     </div>`;
   }
 
-  function docEducation(includeCoursework) {
-    const ed = PROFILE.education;
-    return `<div class="doc-entry">
-      <div class="doc-row"><h3>${ed.degree} · ${ed.school}</h3><span class="doc-date">${ed.date}</span></div>
-      <div class="doc-sub">${ed.detail}</div>
-      ${includeCoursework ? `<div class="doc-sub">${ed.coursework}</div>` : ''}
-    </div>`;
+  function experienceBlock(limitFor) {
+    return (profile.experience || []).map((job) => {
+      const limit = typeof limitFor === 'function' ? limitFor(job) : limitFor;
+      const bullets = (job.bullets || []).slice(0, limit).map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+      return `<div class="doc-entry">
+        <div class="doc-row"><h3>${escapeHtml(job.title)} · ${escapeHtml(job.org)}</h3><span class="doc-date">${escapeHtml(job.date)}</span></div>
+        <ul>${bullets}</ul>
+      </div>`;
+    }).join('');
   }
 
-  function renderResume() {
-    return `<article class="doc">
-      ${docHeader()}
-      ${docSection('Summary', `<p>${PROFILE.summaryShort}</p>`)}
-      ${docSection('Core Competencies', `<div class="doc-skills">${PROFILE.competencies.map((c) => `<div>${c}</div>`).join('')}</div>`)}
-      ${docSection('Experience', PROFILE.experience.map((j) => docEntry(j, j.resumeBullets || 1)).join(''))}
-      ${docSection('Education', docEducation(false))}
-      ${docSection('Selected Projects', PROFILE.projects.slice(0, 3).map((p) => `<p class="doc-proj"><strong>${p.title}.</strong> ${p.oneLiner}</p>`).join(''))}
-      ${docSection('Certifications', `<div class="doc-skills">${PROFILE.certifications.slice(0, 4).map((c) => `<div>${c}</div>`).join('')}</div>`)}
-    </article>`;
+  function skillsBlock(kind) {
+    if (kind === 'resume') {
+      return `<div class="doc-skills">${(profile.competencies || []).map((c) => `<div>${escapeHtml(c)}</div>`).join('')}</div>`;
+    }
+    if (kind === 'overview') {
+      return (profile.skills || []).map((s) => `<div class="doc-entry"><h3>${escapeHtml(s.label)}</h3><div class="doc-sub">${escapeHtml(s.items)}</div></div>`).join('');
+    }
+    return `<div class="doc-skills">${(profile.skills || []).map((s) => `<div><strong>${escapeHtml(s.label)}:</strong> ${escapeHtml(s.items)}</div>`).join('')}</div>`;
   }
 
-  function renderCv() {
-    return `<article class="doc">
-      ${docHeader()}
-      ${docSection('Summary', `<p>${PROFILE.summaryLong}</p>`)}
-      ${docSection('Experience', PROFILE.experience.map((j) => docEntry(j, 4)).join(''))}
-      ${docSection('Selected Projects', PROFILE.projects.map((p) => `<p class="doc-proj"><strong>${p.title}.</strong> ${p.oneLiner}</p>`).join(''))}
-      ${docSection('Education', docEducation(true))}
-      ${docSection('Certifications', `<ul>${PROFILE.certifications.map((c) => `<li>${c}</li>`).join('')}</ul>`)}
-      ${docSection('Technical Skills', `<div class="doc-skills">${PROFILE.skills.map((s) => `<div><strong>${s.label}:</strong> ${s.items}</div>`).join('')}</div>`)}
-    </article>`;
+  function projectsBlock(kind) {
+    const bullets = 1;
+    return projectList(kind).map((p) => {
+      const stack = (p.technologies || []).slice(0, 5).join(' · ');
+      const lines = (p.architecture && p.architecture.length ? p.architecture : [p.shortDescription])
+        .slice(0, bullets)
+        .map((b) => `<li>${escapeHtml(b)}</li>`)
+        .join('');
+      return `<div class="doc-entry">
+        <div class="doc-row"><h3>${escapeHtml(p.title)}${stack ? ` · ${escapeHtml(stack)}` : ''}</h3><span class="doc-date">${escapeHtml(p.status || '')}</span></div>
+        <ul>${lines}</ul>
+      </div>`;
+    }).join('');
   }
 
-  function renderOverview() {
-    return `<article class="doc">
-      ${docHeader()}
-      ${docSection('Profile', `<p>${PROFILE.summaryShort}</p>`)}
-      ${docSection('Experience', PROFILE.experience.map((j) => docEntry(j, 2)).join(''))}
-      ${docSection('Selected Projects', PROFILE.projects.map((p) => `<p class="doc-proj"><strong>${p.title}.</strong> ${p.oneLiner}</p>`).join(''))}
-      ${docSection('Contact', `<p>${CONTACT.email} · ${CONTACT.phoneDisplay} · ${CONTACT.location} · ${CONTACT.linkedin} · ${CONTACT.github}</p>`)}
-    </article>`;
+  function listBlock(items) {
+    return `<ul>${(items || []).map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
+  }
+
+  function docTokens(kind) {
+    const summary = kind === 'cv' ? profile.summaryLong : profile.summaryShort;
+    const tokens = {
+      FULL_NAME: escapeHtml(profile.name),
+      TITLE: escapeHtml(profile.roles || profile.title),
+      CONTACT_LINKS: contactLinks(),
+      SUMMARY: escapeHtml(summary),
+      EDUCATION: educationBlock(kind === 'cv'),
+      EXPERIENCE: experienceBlock(kind === 'resume' ? (j) => j.resumeBullets || 1 : kind === 'overview' ? 1 : 99),
+      SKILLS: skillsBlock(kind),
+      PROJECTS: projectsBlock(kind),
+      RESEARCH_ACHIEVEMENTS: listBlock(profile.research),
+      CERTIFICATIONS: listBlock(profile.certifications),
+      LEADERSHIP_ACTIVITIES: listBlock(profile.leadership),
+      CAPABILITIES: skillsBlock('resume')
+    };
+    return tokens;
+  }
+
+  function fillTemplate(template, tokens) {
+    return template.replace(/\{\{([A-Z0-9_]+)\}\}/g, (match, key) =>
+      Object.prototype.hasOwnProperty.call(tokens, key) ? tokens[key] : ''
+    );
+  }
+
+  function renderDocument(kind) {
+    const url = DOC_TEMPLATES[kind] || DOC_TEMPLATES.resume;
+    return fetch(url, { cache: 'no-cache' })
+      .then((res) => {
+        if (!res.ok) throw new Error('Template request failed: ' + res.status);
+        return res.text();
+      })
+      .then((template) => {
+        const html = fillTemplate(template, docTokens(kind));
+        if (html.indexOf('{{') !== -1) throw new Error('Unfilled template token');
+        return html;
+      });
+  }
+
+  /* Offline fallback (file:// blocks fetch): compact, still location-free. */
+  function renderFallback(kind) {
+    const t = docTokens(kind);
+    const sections = kind === 'cv'
+      ? [['Professional Profile', `<p>${t.SUMMARY}</p>`], ['Core Technical Skills', t.SKILLS], ['Professional Experience', t.EXPERIENCE], ['Projects', t.PROJECTS], ['Research & Achievements', t.RESEARCH_ACHIEVEMENTS], ['Education', t.EDUCATION], ['Certifications', t.CERTIFICATIONS], ['Leadership', t.LEADERSHIP_ACTIVITIES]]
+      : kind === 'overview'
+        ? [['Profile', `<p>${t.SUMMARY}</p>`], ['What I Build', t.CAPABILITIES], ['Selected Projects', t.PROJECTS], ['Experience', t.EXPERIENCE]]
+        : [['Summary', `<p>${t.SUMMARY}</p>`], ['Education', t.EDUCATION], ['Experience', t.EXPERIENCE], ['Technical Skills', t.SKILLS], ['Projects', t.PROJECTS]];
+    return `<article class="doc">${'<header class="doc-head"><h1>' + t.FULL_NAME + '</h1><p class="doc-role">' + t.TITLE + '</p><p class="doc-meta">' + t.CONTACT_LINKS + '</p></header>' + sections.map((s) => '<section><h2>' + s[0] + '</h2>' + s[1] + '</section>').join('')}</article>`;
+  }
+
+  function printInFrame(bodyHtml, title) {
+    const prior = document.getElementById('doc-print-frame');
+    if (prior) prior.remove();
+
+    const frame = document.createElement('iframe');
+    frame.id = 'doc-print-frame';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.setAttribute('tabindex', '-1');
+    frame.title = title;
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none;';
+    const cssHref = new URL('templates/document.css', document.baseURI).href;
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      setTimeout(() => frame.remove(), 500);
+    };
+    frame.onload = () => {
+      setTimeout(() => {
+        try {
+          frame.contentWindow.addEventListener('afterprint', cleanup, { once: true });
+          frame.contentWindow.focus();
+          frame.contentWindow.print();
+        } catch (_) {}
+        setTimeout(cleanup, 60000);
+      }, 120);
+    };
+    frame.srcdoc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
+      escapeHtml(title) + '</title><link rel="stylesheet" href="' + cssHref + '"></head><body class="doc-page">' +
+      bodyHtml + '</body></html>';
+    document.body.appendChild(frame);
+  }
+
+  function printInline(bodyHtml) {
+    if (!docRoot) return;
+    docRoot.innerHTML = bodyHtml;
+    document.body.setAttribute('data-print-mode', 'doc');
+    const restore = () => {
+      document.body.removeAttribute('data-print-mode');
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    setTimeout(() => window.print(), 40);
+  }
+
+  function printDocument(kind) {
+    closePrintMenu();
+    const key = DOC_TEMPLATES[kind] ? kind : 'resume';
+    renderDocument(key)
+      .then((html) => printInFrame(html, DOC_TITLES[key]))
+      .catch(() => printInline(renderFallback(key)));
   }
 
   function openPrintMenu() {
@@ -1128,19 +1146,8 @@
     if (restoreFocus) printBtn.focus();
   }
 
-  function printDocument(kind) {
-    closePrintMenu();
-    const renderers = { resume: renderResume, cv: renderCv, overview: renderOverview };
-    const render = renderers[kind] || renderResume;
-    docRoot.innerHTML = render();
-    document.body.setAttribute('data-print-mode', 'doc');
-    const fire = () => setTimeout(() => window.print(), 40);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(fire).catch(fire);
-    } else {
-      fire();
-    }
-  }
+  /* Exposed for verification and for future "download" actions. */
+  window.PORTFOLIO_DOCUMENTS = { render: renderDocument, print: printDocument };
 
   if (printBtn && printMenu) {
     printBtn.addEventListener('click', (e) => {
@@ -1159,9 +1166,6 @@
         e.preventDefault();
         closePrintMenu(true);
       }
-    });
-    window.addEventListener('afterprint', () => {
-      document.body.removeAttribute('data-print-mode');
     });
   }
 })();

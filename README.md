@@ -25,10 +25,30 @@ relative script and font loads, so the page will look broken.
 
 ```
 index.html              page structure, styles, section copy
+assets/js/profile.js    contact, summary, experience, education, skills
 assets/js/projects.js   every project (the only place project content lives)
 assets/js/main.js       all behaviour: filters, modals, simulations, forms
+templates/*.html        print documents: resume, cv, overview
+templates/document.css  white-paper stylesheet shared by all documents
 deploy.sh               builds dist/ and publishes to Cloudflare
 ```
+
+---
+
+## Print documents
+
+The header's **Download / Print** menu renders one of three documents into a
+hidden iframe and opens the browser print dialog for that iframe only, so the
+dark portfolio UI is never printed.
+
+- `templates/resume.html` mirrors `MASTER_Portfolio_Resume_Template`.
+- `templates/cv.html` mirrors `MASTER_Portfolio_CV_Template`.
+- `templates/overview.html` is the one-page portfolio companion.
+
+Templates contain only structure and `{{TOKEN}}` placeholders; content is bound
+at print time from `assets/js/profile.js` and `assets/js/projects.js`. Edit a
+template to change layout, or the data files to change copy. No location,
+timezone or address data may be added to either.
 
 ---
 

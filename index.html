@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="templates/document.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -90,7 +91,6 @@
       background-color: var(--bg-primary);
       color: var(--text-primary);
       font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -261,46 +261,6 @@
     .pip-stage { transition: border-color 0.2s ease, transform 0.2s ease; }
     .pip-stage:hover { border-color: var(--border-strong); }
 
-    /* Print: generated documents (screen-hidden) */
-    #doc-root { display: none; }
-    .doc { font-family: 'Inter', Arial, sans-serif; color: #0F172A; font-size: 10pt; line-height: 1.38; }
-    .doc h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20pt; line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
-    .doc .doc-role { font-size: 10pt; font-weight: 600; margin: 2pt 0 0; }
-    .doc .doc-meta { font-size: 8.5pt; color: #334155; margin: 4pt 0 0; }
-    .doc .doc-head { border-bottom: 0.75pt solid #0F172A; padding-bottom: 6pt; }
-    .doc section { margin-top: 9pt; break-inside: auto; }
-    .doc h2 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 700; border-bottom: 0.5pt solid #94A3B8; padding-bottom: 2pt; margin: 0 0 5pt; }
-    .doc h3 { font-size: 10pt; font-weight: 600; margin: 0; }
-    .doc .doc-entry { margin-top: 6pt; break-inside: avoid; }
-    .doc .doc-entry:first-of-type { margin-top: 0; }
-    .doc .doc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
-    .doc .doc-date { font-size: 8.5pt; color: #334155; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .doc .doc-sub { font-size: 8.5pt; color: #475569; margin-top: 1pt; }
-    .doc ul { margin: 3pt 0 0; padding-left: 12pt; }
-    .doc li { margin: 1.5pt 0; }
-    .doc p { margin: 0; }
-    .doc .doc-skills { columns: 2; column-gap: 16pt; font-size: 9pt; }
-    .doc .doc-skills div { break-inside: avoid; margin-bottom: 2.5pt; }
-    .doc .doc-proj { margin: 3pt 0; }
-    .doc .doc-proj strong { font-weight: 600; }
-    .doc .doc-rule { border-top: 0.5pt solid #CBD5E1; margin-top: 2pt; }
-
-    @media print {
-      @page { size: A4; margin: 14mm 15mm; }
-      html, body {
-        background: #FFFFFF !important;
-        background-image: none !important;
-        color: #0F172A !important;
-      }
-      .doc h2 { break-after: avoid; }
-      .doc li { break-inside: avoid; }
-      .doc .doc-skills { break-inside: avoid; }
-      .doc .doc-proj { break-inside: avoid; }
-      .doc .doc-head { break-after: avoid; }
-      body[data-print-mode="doc"] > *:not(#doc-root) { display: none !important; }
-      body[data-print-mode="doc"] #doc-root { display: block !important; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition-duration: 0.01ms !important; }
@@ -320,7 +280,7 @@
     <div class="flex items-center gap-3">
       <span class="accent-emerald font-semibold">REV 2026.12</span>
       <span class="text-secondary-custom hidden sm:inline">|</span>
-      <span class="text-secondary-custom">ABUJA, NIGERIA (GMT+1 / WAT)</span>
+      <span class="text-secondary-custom">REMOTE-FIRST · ASYNC-FRIENDLY</span>
     </div>
     <div class="hidden sm:flex items-center gap-3">
       <span class="hidden md:inline text-secondary-custom">N8N · AI AGENTS · MCP · CRAWL4AI · ESP32 / ZEPHYR</span>
@@ -333,9 +293,9 @@
 
   <!-- Sticky Navigation Bar -->
   <header class="sticky top-0 z-40 nav-glass">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 min-w-0">
       <!-- Brand Identity -->
-      <a href="#hero" class="flex items-center gap-3 group shrink-0">
+      <a href="#hero" class="flex items-center gap-3 group shrink-0 min-w-0">
         <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center font-mono font-bold text-xs">
           <span class="accent-emerald">SA</span><span class="text-secondary-custom mx-0.5">/</span><span>EE</span>
         </div>
@@ -363,7 +323,7 @@
           <svg class="w-3.5 h-3.5 accent-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
-          <span class="hidden sm:inline whitespace-nowrap">Copy Email</span>
+          <span class="hidden lg:inline whitespace-nowrap">Copy Email</span>
         </button>
 
         <!-- Download / Print Brief -->
@@ -373,14 +333,14 @@
               <svg class="w-3.5 h-3.5 accent-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <span class="hidden md:inline whitespace-nowrap">Download / Print Brief</span>
+              <span class="hidden lg:inline whitespace-nowrap">Download / Print Brief</span>
               <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
           </div>
 
-          <div id="print-menu" role="menu" aria-label="Choose document to print" class="hidden absolute right-0 mt-2 w-72 rounded-xl surface-card shadow-xl p-1.5 z-50 font-mono text-xs">
+          <div id="print-menu" role="menu" aria-label="Choose document to print" class="hidden absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl surface-card shadow-xl p-1.5 z-50 font-mono text-xs">
             <button type="button" role="menuitem" data-print="resume" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
               <span class="font-semibold">Resume</span>
               <span class="text-[11px] text-secondary-custom">1 page</span>
@@ -400,7 +360,7 @@
         <!-- Theme Toggle -->
         <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch interface theme" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-semibold hover-tint inline-flex items-center gap-2 whitespace-nowrap">
           <span id="theme-indicator" class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--accent-amber);"></span>
-          <span id="theme-label" class="hidden sm:inline">Oscilloscope Dark</span>
+          <span id="theme-label" class="hidden lg:inline">Oscilloscope Dark</span>
         </button>
 
         <!-- Mobile Menu Button -->
@@ -581,8 +541,8 @@
                 <div class="font-semibold mt-0.5">Lead EE &amp; Embedded, Vectar</div>
               </div>
               <div>
-                <div class="text-[11px] text-secondary-custom">COORDINATES</div>
-                <div class="font-semibold mt-0.5">Abuja, Nigeria (WAT)</div>
+                <div class="text-[11px] text-secondary-custom">ENGAGEMENT MODEL</div>
+                <div class="font-semibold mt-0.5">Remote-first · async</div>
               </div>
             </div>
           </div>
@@ -1084,7 +1044,7 @@
               <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
               <span class="accent-emerald font-bold">Nov 2025 – Present</span>
             </span>
-            <span class="text-secondary-custom">Innov8 Hub, Abuja</span>
+            <span class="text-secondary-custom">Innov8 Hub</span>
           </div>
           <h3 class="font-display font-bold text-xl mt-1">Lead Electrical &amp; Embedded Systems Engineer · Vectar Energy</h3>
           <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed measure">
@@ -1098,7 +1058,7 @@
               <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>
               <span class="accent-amber font-bold">Apr 2024 – Sep 2024 (6 Months)</span>
             </span>
-            <span class="text-secondary-custom">Ado-Ekiti, Nigeria</span>
+            <span class="text-secondary-custom">Clinical engineering</span>
           </div>
           <h3 class="font-display font-bold text-xl mt-1">Clinical Engineering Intern · Ekiti State University Teaching Hospital</h3>
           <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed">
@@ -1112,7 +1072,7 @@
               <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
               <span class="accent-emerald font-bold">Jul 2023 – Oct 2023 (4 Months)</span>
             </span>
-            <span class="text-secondary-custom">Ido-Ekiti, Nigeria</span>
+            <span class="text-secondary-custom">Biomedical engineering</span>
           </div>
           <h3 class="font-display font-bold text-xl mt-1">Biomedical Engineering Intern · Federal Teaching Hospital</h3>
           <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed">
@@ -1126,7 +1086,7 @@
               <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>
               <span class="accent-amber font-bold">2024 – Present</span>
             </span>
-            <span class="text-secondary-custom">Ilorin, Nigeria</span>
+            <span class="text-secondary-custom">Electronics &amp; repair</span>
           </div>
           <h3 class="font-display font-bold text-xl mt-1">Founder &amp; Electronics Engineer · Smart Fix</h3>
           <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed">
@@ -1213,7 +1173,7 @@
           <div class="surface-card rounded-2xl p-5">
             <div class="font-mono text-[11px] accent-emerald font-semibold">Innovation &amp; Venture</div>
             <h4 class="font-display font-bold text-lg leading-snug mt-1">Unistream &amp; Innov8Hub: AI for Entrepreneurs Bootcamp</h4>
-            <p class="text-xs text-secondary-custom mt-1">Applied AI productization and venture engineering at Innov8 Hub, Abuja.</p>
+            <p class="text-xs text-secondary-custom mt-1">Applied AI productization and venture engineering at Innov8 Hub.</p>
           </div>
 
           <div class="surface-card rounded-2xl p-5">
@@ -1383,8 +1343,8 @@
               </div>
 
               <div class="py-3.5">
-                <div class="text-[11px] text-secondary-custom">LOCATION &amp; TIMEZONE</div>
-                <div class="font-semibold mt-0.5">Abuja, Nigeria (GMT+1 / WAT)</div>
+                <div class="text-[11px] text-secondary-custom">RESPONSE WINDOW</div>
+                <div class="font-semibold mt-0.5">Within one business day</div>
               </div>
             </div>
           </div>
@@ -1455,7 +1415,7 @@
   <footer class="border-t border-subtle py-8 px-4 sm:px-8 font-mono text-xs text-secondary-custom">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>Smart Ayomide Ayodele · AI Automation Specialist</div>
-      <div>Abuja, Nigeria · Built for Deterministic Clarity</div>
+      <div>Built for Deterministic Clarity</div>
     </div>
   </footer>
 
@@ -1484,6 +1444,7 @@
   </div>
 
   <!-- Project data: the single source of truth for everything project-related -->
+  <script src="assets/js/profile.js"></script>
   <script src="assets/js/projects.js"></script>
   <!-- Behaviour: rendering, filters, modals, simulations, forms -->
   <script src="assets/js/main.js"></script>

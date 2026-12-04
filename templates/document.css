@@ -1,0 +1,64 @@
+/* =============================================================================
+   PRINT DOCUMENT STYLESHEET
+   Shared by the on-screen document templates and the hidden print iframe.
+   White paper only: no theme variables, no dark surfaces.
+   ========================================================================== */
+
+.doc-page {
+  background: #FFFFFF;
+  color: #0F172A;
+  margin: 0;
+  padding: 0;
+}
+
+.doc {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  color: #0F172A;
+  font-size: 10pt;
+  line-height: 1.38;
+  max-width: 180mm;
+  margin: 0 auto;
+}
+
+.doc h1 { font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif; font-size: 20pt; line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
+.doc .doc-role { font-size: 10pt; font-weight: 600; margin: 2pt 0 0; }
+.doc .doc-meta { font-size: 8.5pt; color: #334155; margin: 4pt 0 0; }
+.doc .doc-head { border-bottom: 0.75pt solid #0F172A; padding-bottom: 6pt; }
+.doc section { margin-top: 9pt; break-inside: auto; }
+.doc h2 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 700; border-bottom: 0.5pt solid #94A3B8; padding-bottom: 2pt; margin: 0 0 5pt; }
+.doc h3 { font-size: 10pt; font-weight: 600; margin: 0; }
+.doc .doc-entry { margin-top: 6pt; break-inside: avoid; }
+.doc .doc-entry:first-of-type { margin-top: 0; }
+.doc .doc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+.doc .doc-date { font-size: 8.5pt; color: #334155; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc .doc-sub { font-size: 8.5pt; color: #475569; margin-top: 1pt; }
+.doc ul { margin: 3pt 0 0; padding-left: 12pt; }
+.doc li { margin: 1.5pt 0; }
+.doc p { margin: 0; }
+.doc .doc-skills { columns: 2; column-gap: 16pt; font-size: 9pt; }
+.doc .doc-skills div { break-inside: avoid; margin-bottom: 2.5pt; }
+.doc .doc-proj { margin: 3pt 0; }
+.doc .doc-proj strong { font-weight: 600; }
+.doc .doc-rule { border-top: 0.5pt solid #CBD5E1; margin-top: 2pt; }
+.doc .doc-contact { margin-top: 8pt; padding-top: 5pt; border-top: 0.5pt solid #94A3B8; font-size: 8.5pt; color: #334155; }
+
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+  }
+  .doc h2 { break-after: avoid; }
+  .doc li { break-inside: avoid; }
+  .doc .doc-skills { break-inside: avoid; }
+  .doc .doc-proj { break-inside: avoid; }
+  .doc .doc-head { break-after: avoid; }
+  .doc-page .doc { max-width: none; }
+  body[data-print-mode="doc"] > *:not(#doc-root) { display: none !important; }
+  body[data-print-mode="doc"] #doc-root { display: block !important; }
+  body[data-print-mode="doc"] #doc-root .doc { max-width: none; }
+}
+
+/* Hidden container used only as a fallback print view. */
+#doc-root { display: none; }

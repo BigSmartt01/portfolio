@@ -1,0 +1,40 @@
+<!--
+  RESUME TEMPLATE
+  Mirror of MASTER_Portfolio_Resume_Template (Google Drive).
+  Section order is fixed by the master: Summary → Education → Experience →
+  Technical Skills → Projects. Tokens are filled by assets/js/main.js from
+  window.PORTFOLIO_PROFILE and window.PORTFOLIO_PROJECTS. Edit this file to
+  change structure; edit profile.js / projects.js to change content.
+-->
+<article class="doc doc-resume">
+  <header class="doc-head">
+    <h1>{{FULL_NAME}}</h1>
+    <p class="doc-role">{{TITLE}}</p>
+    <p class="doc-meta">{{CONTACT_LINKS}}</p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>{{SUMMARY}}</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    {{EDUCATION}}
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    {{EXPERIENCE}}
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    {{SKILLS}}
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    {{PROJECTS}}
+  </section>
+</article>
