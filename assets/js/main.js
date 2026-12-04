@@ -20,6 +20,41 @@
   'use strict';
 
   /* --------------------------------------------------------------------------
+     0. CONTACT DATA — single source of truth
+  -------------------------------------------------------------------------- */
+  const CONTACT = {
+    name: 'Smart Ayomide Ayodele',
+    role: 'AI Automation Specialist',
+    email: 'ayosmart129@gmail.com',
+    phoneDisplay: '+234 903 664 4559',
+    phoneE164: '+2349036644559',
+    whatsapp: '2349036644559',
+    location: 'Abuja, Nigeria (WAT)',
+    linkedin: 'linkedin.com/in/bigsmartt',
+    github: 'github.com/BigSmartt01'
+  };
+
+  function hydrateContact() {
+    document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+      a.href = 'tel:' + CONTACT.phoneE164;
+    });
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+      try {
+        const u = new URL(a.href);
+        const text = u.searchParams.get('text');
+        a.href = 'https://wa.me/' + CONTACT.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+      } catch (_) {}
+    });
+    document.querySelectorAll('[data-contact="phone"]').forEach((el) => {
+      el.textContent = CONTACT.phoneDisplay;
+    });
+    document.querySelectorAll('[data-contact="email"]').forEach((el) => {
+      el.textContent = CONTACT.email;
+    });
+  }
+  hydrateContact();
+
+  /* --------------------------------------------------------------------------
      1. THEME TOGGLE (OSCILLOSCOPE DARK <-> DATASHEET CLEAN)
   -------------------------------------------------------------------------- */
   const htmlEl = document.documentElement;
@@ -93,11 +128,10 @@
     }
   }
 
-  document.getElementById('nav-copy-email').addEventListener('click', () => copyToClipboard('ayosmart129@gmail.com', 'Email'));
-  document.getElementById('hero-copy-email').addEventListener('click', () => copyToClipboard('ayosmart129@gmail.com', 'Email'));
-  document.getElementById('contact-copy-email').addEventListener('click', () => copyToClipboard('ayosmart129@gmail.com', 'Email'));
-  document.getElementById('contact-copy-phone').addEventListener('click', () => copyToClipboard('+234 903 664 4559', 'Phone'));
-  document.getElementById('btn-print-brief').addEventListener('click', () => window.print());
+  document.getElementById('nav-copy-email').addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
+  document.getElementById('hero-copy-email').addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
+  document.getElementById('contact-copy-email').addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
+  document.getElementById('contact-copy-phone').addEventListener('click', () => copyToClipboard(CONTACT.phoneDisplay, 'Phone'));
 
   /* --------------------------------------------------------------------------
      3. MOBILE NAVIGATION DRAWER
@@ -822,4 +856,304 @@
   });
 
   updateInquiryComposer();
+
+  /* --------------------------------------------------------------------------
+     10. SYSTEMS TOPOLOGY: ONE GEOMETRY, TWO SYSTEMS
+  -------------------------------------------------------------------------- */
+  const topoCard = document.getElementById('topology-card');
+  const topoLabel = document.getElementById('topo-state-label');
+  const topoCaption = document.getElementById('topo-caption');
+  const topoTabs = Array.from(document.querySelectorAll('.topo-tab'));
+  const topoStates = Array.from(document.querySelectorAll('.topo-state'));
+
+  const TOPOLOGY_META = {
+    embedded: { label: 'EMBEDDED', accent: 'accent-amber', caption: 'ESP32 · Zephyr · certificate-verified OTA' },
+    automation: { label: 'AUTOMATION', accent: 'accent-emerald', caption: 'n8n · MCP · Crawl4AI · Docker' }
+  };
+
+  let topoIndex = 0;
+  let topoTimer = null;
+  const topoReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setTopology(key) {
+    const meta = TOPOLOGY_META[key];
+    if (!meta) return;
+    topoIndex = key === 'embedded' ? 0 : 1;
+    topoStates.forEach((g) => g.classList.toggle('is-active', g.getAttribute('data-state') === key));
+    topoTabs.forEach((t) => {
+      const active = t.getAttribute('data-topo') === key;
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+      t.classList.toggle('text-secondary-custom', !active);
+    });
+    topoLabel.textContent = meta.label;
+    topoLabel.className = meta.accent + ' font-semibold';
+    topoCaption.textContent = meta.caption;
+  }
+
+  function restartTopoCycle() {
+    clearInterval(topoTimer);
+    if (topoReduced.matches) return;
+    topoTimer = setInterval(() => {
+      setTopology(topoIndex === 0 ? 'automation' : 'embedded');
+    }, 7000);
+  }
+
+  topoTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      setTopology(tab.getAttribute('data-topo'));
+      restartTopoCycle();
+    });
+  });
+  if (topoCard) {
+    topoCard.addEventListener('mouseenter', () => clearInterval(topoTimer));
+    topoCard.addEventListener('mouseleave', restartTopoCycle);
+    topoCard.addEventListener('focusin', () => clearInterval(topoTimer));
+    topoCard.addEventListener('focusout', restartTopoCycle);
+    restartTopoCycle();
+  }
+
+  /* --------------------------------------------------------------------------
+     11. DELIVERY PIPELINE LANE FILTER
+  -------------------------------------------------------------------------- */
+  const pipelineEl = document.getElementById('pipeline');
+  const laneBtns = Array.from(document.querySelectorAll('.lane-filter'));
+
+  function setLane(lane) {
+    if (!pipelineEl) return;
+    pipelineEl.setAttribute('data-lane', lane);
+    laneBtns.forEach((b) => {
+      const active = b.getAttribute('data-lane-filter') === lane;
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      b.style.backgroundColor = active ? 'var(--bg-surface)' : 'transparent';
+      b.style.border = '1px solid ' + (active ? 'var(--border-subtle)' : 'transparent');
+      b.classList.toggle('text-secondary-custom', !active);
+    });
+  }
+
+  laneBtns.forEach((b) => {
+    b.addEventListener('click', () => setLane(b.getAttribute('data-lane-filter')));
+  });
+
+  /* --------------------------------------------------------------------------
+     12. PRINT DOCUMENTS: RESUME, CV, PORTFOLIO OVERVIEW
+  -------------------------------------------------------------------------- */
+  const docRoot = document.getElementById('doc-root');
+  const printBtn = document.getElementById('btn-print-brief');
+  const printMenu = document.getElementById('print-menu');
+  const printMenuWrap = document.getElementById('print-menu-wrap');
+
+  const PROFILE = {
+    summaryShort:
+      'AI automation specialist building the systems small businesses run on: n8n workflows, AI agents and MCP integrations that qualify leads, answer customers and move data between the tools a team already pays for. Embedded engineer by background, so I understand the systems I automate down to the sensor.',
+    summaryLong:
+      'AI automation specialist with an engineering foundation. I design and operate the automation layer a small business runs on: n8n workflow orchestration, AI agents, Model Context Protocol tool servers, and scraping pipelines that keep CRM and operational data current. Before automation, I worked the hardware side: high-voltage DC sensing, RTOS firmware, PCB design and clinical device engineering. That background is the difference between an automation that works in a demo and one that survives a field condition, a dropped network and a bad input.',
+    competencies: [
+      'n8n workflow orchestration',
+      'AI agents and MCP tool servers',
+      'Python and data pipelines',
+      'Zephyr / FreeRTOS firmware',
+      'ESP32 hardware bring-up',
+      'KiCad schematic and PCB',
+      'Modbus / RS485 telemetry',
+      'Clinical device engineering'
+    ],
+    experience: [
+      {
+        title: 'Lead Electrical & Embedded Systems Engineer',
+        org: 'Vectar Energy · Innov8 Hub, Abuja',
+        date: 'Nov 2025 – Present',
+        resumeBullets: 2,
+        bullets: [
+          'Sole technical representative in the nine-month All On Innovation Ecosystem Development Programme (AO-IEDP).',
+          'Lead ESP32-S3 hardware V2/V3 architecture for 1000 V / 500 A DC sensing across 59 solar sites.',
+          'Migrated firmware to Zephyr RTOS and built certificate-verified OTA updates with encrypted BLE provisioning.',
+          'Own dMRV telemetry: dual-channel RS485/Modbus energy accounting with local baseline snapshots and rollover detection.'
+        ]
+      },
+      {
+        title: 'Founder & Electronics Engineer',
+        org: 'Smart Fix · Ilorin, Nigeria',
+        date: '2024 – Present',
+        resumeBullets: 1,
+        bullets: [
+          'Component-level diagnostics, fault tracing and repair for consumer and institutional electronics.',
+          'Custom embedded prototyping, from circuit design through firmware and hand-over.'
+        ]
+      },
+      {
+        title: 'Clinical Engineering Intern',
+        org: 'Ekiti State University Teaching Hospital · Ado-Ekiti',
+        date: 'Apr 2024 – Sep 2024',
+        resumeBullets: 1,
+        bullets: [
+          'Installation, calibration and preventive maintenance on patient monitors, infusion pumps and diagnostic systems.',
+          'Ran electrical and functional safety checks across critical hospital units.'
+        ]
+      },
+      {
+        title: 'Biomedical Engineering Intern',
+        org: 'Federal Teaching Hospital · Ido-Ekiti',
+        date: 'Jul 2023 – Oct 2023',
+        resumeBullets: 1,
+        bullets: [
+          'Calibration, servicing and readiness documentation for patient-care devices.',
+          'Supported clinical uptime and safety compliance across hospital units.'
+        ]
+      }
+    ],
+    education: {
+      degree: 'B.Eng. Biomedical Engineering',
+      school: 'University of Ilorin',
+      detail: 'Second Class Honours, Upper Division · CGPA 4.44 / 5.00',
+      date: 'Awarded August 2025',
+      coursework:
+        'Relevant coursework: Biomedical Instrumentation, Medical Device Design, Systems Bioengineering, Electronic Circuits, Engineering Economics.'
+    },
+    projects: [
+      {
+        title: 'EcoMini AutoCloser',
+        oneLiner: 'Conversational commerce engine carrying a Telegram enquiry through Paystack checkout, orchestrated in n8n.'
+      },
+      {
+        title: 'Crawl4AI Lead Intelligence',
+        oneLiner: 'Self-hosted scraping, verification and deduplication pipeline syncing structured contacts into Twenty CRM.'
+      },
+      {
+        title: 'Autonomous AI & Workflow Infrastructure',
+        oneLiner: 'n8n, MCP tool servers, Crawl4AI and PostgreSQL running as a self-hosted Docker stack.'
+      },
+      {
+        title: 'ecoWise Industrial Solar dMRV Platform',
+        oneLiner: 'Dual-channel DC energy accounting and field telemetry across 59 solar sites for Vectar Energy.'
+      }
+    ],
+    certifications: [
+      'Anthropic: AI Fluency for Educators; Introduction to Agent Skills; Claude Code in Action',
+      'EF SET English Certificate, 73/100 (CEFR C2 Proficient), Apr 2026',
+      'Cisco: Introduction to IoT, Nov 2024',
+      'Engineering Mentor, NSBE University of Ilorin Chapter (Certificate of Service), Oct 2025',
+      'Unistream & Innov8Hub: AI for Entrepreneurs Bootcamp',
+      'McGeorge Consulting: Integrated Marketing, Media & Strategy Bootcamp, Oct 2025',
+      'YALI Network Certifications, Jan 2024',
+      'Jobberman Soft Skills Certification, Oct 2023'
+    ],
+    skills: [
+      { label: 'Automation', items: 'n8n, MCP, Crawl4AI, Docker, GitHub Actions CI/CD, Twenty CRM, Paystack, Telegram and WhatsApp integrations' },
+      { label: 'Embedded', items: 'C / C++, ESP32-S3 / C3, Zephyr RTOS, FreeRTOS, ESP-IDF, MCUboot OTA, NVS, STM32, Raspberry Pi' },
+      { label: 'Hardware', items: 'KiCad schematic and PCB, 1000 V / 500 A DC sensing, power muxing, isolated DC-DC, JLCPCB Gerber and BOM, ECG / SpO2 analog front-end' },
+      { label: 'Protocols', items: 'Modbus RTU / RS485, MQTT, HTTPS / TLS, encrypted BLE provisioning, UART / SPI / I2C, GSM SMS and voice' },
+      { label: 'Data & AI', items: 'Python, Pandas / NumPy / SciPy, TinyML / TFLite Micro, INT8 quantisation, signal processing' },
+      { label: 'Clinical', items: 'Medical device calibration, preventive maintenance, electrical safety testing, patient monitoring systems' }
+    ]
+  };
+
+  function docHeader() {
+    return `<header class="doc-head">
+      <h1>${CONTACT.name}</h1>
+      <p class="doc-role">AI Automation Specialist · Electrical &amp; Embedded Systems Engineer</p>
+      <p class="doc-meta">${CONTACT.email} · ${CONTACT.phoneDisplay} · ${CONTACT.location}<br>${CONTACT.linkedin} · ${CONTACT.github}</p>
+    </header>`;
+  }
+
+  function docSection(title, inner) {
+    return `<section><h2>${title}</h2>${inner}</section>`;
+  }
+
+  function docEntry(job, bulletLimit) {
+    const bullets = job.bullets.slice(0, bulletLimit).map((b) => `<li>${b}</li>`).join('');
+    return `<div class="doc-entry">
+      <div class="doc-row"><h3>${job.title} · ${job.org}</h3><span class="doc-date">${job.date}</span></div>
+      <ul>${bullets}</ul>
+    </div>`;
+  }
+
+  function docEducation(includeCoursework) {
+    const ed = PROFILE.education;
+    return `<div class="doc-entry">
+      <div class="doc-row"><h3>${ed.degree} · ${ed.school}</h3><span class="doc-date">${ed.date}</span></div>
+      <div class="doc-sub">${ed.detail}</div>
+      ${includeCoursework ? `<div class="doc-sub">${ed.coursework}</div>` : ''}
+    </div>`;
+  }
+
+  function renderResume() {
+    return `<article class="doc">
+      ${docHeader()}
+      ${docSection('Summary', `<p>${PROFILE.summaryShort}</p>`)}
+      ${docSection('Core Competencies', `<div class="doc-skills">${PROFILE.competencies.map((c) => `<div>${c}</div>`).join('')}</div>`)}
+      ${docSection('Experience', PROFILE.experience.map((j) => docEntry(j, j.resumeBullets || 1)).join(''))}
+      ${docSection('Education', docEducation(false))}
+      ${docSection('Selected Projects', PROFILE.projects.slice(0, 3).map((p) => `<p class="doc-proj"><strong>${p.title}.</strong> ${p.oneLiner}</p>`).join(''))}
+      ${docSection('Certifications', `<div class="doc-skills">${PROFILE.certifications.slice(0, 4).map((c) => `<div>${c}</div>`).join('')}</div>`)}
+    </article>`;
+  }
+
+  function renderCv() {
+    return `<article class="doc">
+      ${docHeader()}
+      ${docSection('Summary', `<p>${PROFILE.summaryLong}</p>`)}
+      ${docSection('Experience', PROFILE.experience.map((j) => docEntry(j, 4)).join(''))}
+      ${docSection('Selected Projects', PROFILE.projects.map((p) => `<p class="doc-proj"><strong>${p.title}.</strong> ${p.oneLiner}</p>`).join(''))}
+      ${docSection('Education', docEducation(true))}
+      ${docSection('Certifications', `<ul>${PROFILE.certifications.map((c) => `<li>${c}</li>`).join('')}</ul>`)}
+      ${docSection('Technical Skills', `<div class="doc-skills">${PROFILE.skills.map((s) => `<div><strong>${s.label}:</strong> ${s.items}</div>`).join('')}</div>`)}
+    </article>`;
+  }
+
+  function renderOverview() {
+    return `<article class="doc">
+      ${docHeader()}
+      ${docSection('Profile', `<p>${PROFILE.summaryShort}</p>`)}
+      ${docSection('Experience', PROFILE.experience.map((j) => docEntry(j, 2)).join(''))}
+      ${docSection('Selected Projects', PROFILE.projects.map((p) => `<p class="doc-proj"><strong>${p.title}.</strong> ${p.oneLiner}</p>`).join(''))}
+      ${docSection('Contact', `<p>${CONTACT.email} · ${CONTACT.phoneDisplay} · ${CONTACT.location} · ${CONTACT.linkedin} · ${CONTACT.github}</p>`)}
+    </article>`;
+  }
+
+  function openPrintMenu() {
+    printMenu.classList.remove('hidden');
+    printBtn.setAttribute('aria-expanded', 'true');
+    const first = printMenu.querySelector('[role="menuitem"]');
+    if (first) first.focus();
+  }
+
+  function closePrintMenu() {
+    if (!printMenu || printMenu.classList.contains('hidden')) return;
+    printMenu.classList.add('hidden');
+    printBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function printDocument(kind) {
+    closePrintMenu();
+    const renderers = { resume: renderResume, cv: renderCv, overview: renderOverview };
+    const render = renderers[kind] || renderResume;
+    docRoot.innerHTML = render();
+    document.body.setAttribute('data-print-mode', 'doc');
+    const fire = () => setTimeout(() => window.print(), 40);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fire).catch(fire);
+    } else {
+      fire();
+    }
+  }
+
+  if (printBtn && printMenu) {
+    printBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (printMenu.classList.contains('hidden')) openPrintMenu();
+      else closePrintMenu();
+    });
+    printMenu.querySelectorAll('[data-print]').forEach((item) => {
+      item.addEventListener('click', () => printDocument(item.getAttribute('data-print')));
+    });
+    document.addEventListener('click', (e) => {
+      if (printMenuWrap && !printMenuWrap.contains(e.target)) closePrintMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePrintMenu();
+    });
+    window.addEventListener('afterprint', () => {
+      document.body.removeAttribute('data-print-mode');
+    });
+  }
 })();

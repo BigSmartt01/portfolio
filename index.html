@@ -213,30 +213,64 @@
       border: none;
     }
 
-    /* Print Stylesheet for "Download / Print Brief" */
+    /* Systems topology state switcher */
+    .topo-state { opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+    .topo-state.is-active { opacity: 1; }
+    .topo-tab { transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+    .topo-tab[aria-selected="true"] { background-color: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); }
+    .topo-tab[aria-selected="false"] { background-color: transparent; color: var(--text-secondary); border: 1px solid transparent; }
+
+    /* Execution pipeline lanes */
+    .pip-lane { transition: opacity 0.22s ease; }
+    #pipeline[data-lane="hardware"] .pip-lane-automation,
+    #pipeline[data-lane="automation"] .pip-lane-hardware { opacity: 0.3; }
+    .pip-stage { transition: border-color 0.2s ease, transform 0.2s ease; }
+    .pip-stage:hover { border-color: var(--border-strong); }
+
+    /* Print: generated documents (screen-hidden) */
+    #doc-root { display: none; }
+    .doc { font-family: 'Inter', Arial, sans-serif; color: #0F172A; font-size: 10pt; line-height: 1.38; }
+    .doc h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20pt; line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
+    .doc .doc-role { font-size: 10pt; font-weight: 600; margin: 2pt 0 0; }
+    .doc .doc-meta { font-size: 8.5pt; color: #334155; margin: 4pt 0 0; }
+    .doc .doc-head { border-bottom: 0.75pt solid #0F172A; padding-bottom: 6pt; }
+    .doc section { margin-top: 9pt; break-inside: auto; }
+    .doc h2 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 700; border-bottom: 0.5pt solid #94A3B8; padding-bottom: 2pt; margin: 0 0 5pt; }
+    .doc h3 { font-size: 10pt; font-weight: 600; margin: 0; }
+    .doc .doc-entry { margin-top: 6pt; break-inside: avoid; }
+    .doc .doc-entry:first-of-type { margin-top: 0; }
+    .doc .doc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+    .doc .doc-date { font-size: 8.5pt; color: #334155; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .doc .doc-sub { font-size: 8.5pt; color: #475569; margin-top: 1pt; }
+    .doc ul { margin: 3pt 0 0; padding-left: 12pt; }
+    .doc li { margin: 1.5pt 0; }
+    .doc p { margin: 0; }
+    .doc .doc-skills { columns: 2; column-gap: 16pt; font-size: 9pt; }
+    .doc .doc-skills div { break-inside: avoid; margin-bottom: 2.5pt; }
+    .doc .doc-proj { margin: 3pt 0; }
+    .doc .doc-proj strong { font-weight: 600; }
+    .doc .doc-rule { border-top: 0.5pt solid #CBD5E1; margin-top: 2pt; }
+
     @media print {
-      body {
+      @page { size: A4; margin: 14mm 15mm; }
+      html, body {
         background: #FFFFFF !important;
-        color: #0F172A !important;
         background-image: none !important;
+        color: #0F172A !important;
       }
-      header, #testbench, #contact, .no-print {
-        display: none !important;
-      }
-      .surface-card, .surface-elevated {
-        background: #FFFFFF !important;
-        border: 1px solid #CBD5E1 !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .project-card {
-        display: flex !important;
-      }
+      .doc h2 { break-after: avoid; }
+      .doc li { break-inside: avoid; }
+      .doc .doc-skills { break-inside: avoid; }
+      .doc .doc-proj { break-inside: avoid; }
+      .doc .doc-head { break-after: avoid; }
+      body[data-print-mode="doc"] > *:not(#doc-root) { display: none !important; }
+      body[data-print-mode="doc"] #doc-root { display: block !important; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition-duration: 0.01ms !important; }
+      .topo-state { transition: none; }
     }
   </style>
 </head>
@@ -299,12 +333,35 @@
         </button>
 
         <!-- Download / Print Brief -->
-        <button id="btn-print-brief" type="button" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-medium hover-tint inline-flex items-center gap-1.5" title="Print or Save Engineering Brief as PDF">
-          <svg class="w-3.5 h-3.5 accent-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-          <span class="hidden md:inline">Download / Print Brief</span>
-        </button>
+        <div class="relative" id="print-menu-wrap">
+          <div class="flex items-stretch rounded-xl surface-elevated overflow-hidden">
+            <button id="btn-print-brief" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="print-menu" class="pl-3 pr-2.5 py-2 font-mono text-[11px] font-medium hover-tint inline-flex items-center gap-1.5" title="Choose a document to print or save as PDF">
+              <svg class="w-3.5 h-3.5 accent-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span class="hidden md:inline whitespace-nowrap">Download / Print Brief</span>
+              <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="print-menu" role="menu" aria-label="Choose document to print" class="hidden absolute right-0 mt-2 w-72 rounded-xl surface-card shadow-xl p-1.5 z-50 font-mono text-xs">
+            <button type="button" role="menuitem" data-print="resume" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
+              <span class="font-semibold">Resume</span>
+              <span class="text-[10px] text-secondary-custom">1 page</span>
+            </button>
+            <button type="button" role="menuitem" data-print="cv" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
+              <span class="font-semibold">Curriculum Vitae</span>
+              <span class="text-[10px] text-secondary-custom">2 pages</span>
+            </button>
+            <div class="my-1 border-t border-subtle"></div>
+            <button type="button" role="menuitem" data-print="overview" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
+              <span class="font-semibold">Portfolio Overview</span>
+              <span class="text-[10px] text-secondary-custom">1 page</span>
+            </button>
+          </div>
+        </div>
 
         <!-- Theme Toggle -->
         <button id="theme-toggle" type="button" aria-pressed="false" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-semibold hover-tint inline-flex items-center gap-2">
@@ -325,7 +382,7 @@
     <nav id="mobile-drawer" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-subtle px-4 py-3 space-y-1 text-xs font-mono" style="background-color: var(--bg-surface);">
       <a href="#build-direction" class="block px-3 py-2 rounded-lg hover-tint">01. Build Direction &amp; Engagement Matcher</a>
       <a href="#projects" class="block px-3 py-2 rounded-lg hover-tint">02. Proof-Backed Engineering Projects</a>
-      <a href="#execution" class="block px-3 py-2 rounded-lg hover-tint">03. 5-Step Execution Pipeline</a>
+      <a href="#execution" class="block px-3 py-2 rounded-lg hover-tint">03. Five-Move Delivery Lifecycle</a>
       <a href="#testbench" class="block px-3 py-2 rounded-lg hover-tint">04. Interactive Engineering Simulations</a>
       <a href="#timeline" class="block px-3 py-2 rounded-lg hover-tint">05. Experience, Education &amp; Credentials</a>
       <a href="#skills" class="block px-3 py-2 rounded-lg hover-tint">06. Interactive Skills Matrix</a>
@@ -372,7 +429,7 @@
               <span>Browse All Projects</span>
             </a>
             <a href="https://wa.me/2349036644559?text=Hello%20Smart%20Ayomide%2C%20I%20reviewed%20your%20engineering%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity." target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl surface-elevated font-mono text-xs font-semibold accent-emerald hover-tint inline-flex items-center gap-2">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.79 23.21l4.331-1.456A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               <span>WhatsApp Direct</span>
             </a>
           </div>
@@ -383,14 +440,14 @@
               <svg class="w-4 h-4 accent-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              <span>ayosmart129@gmail.com</span>
+              <span data-contact="email">ayosmart129@gmail.com</span>
             </button>
 
             <a href="tel:+2349036644559" class="inline-flex items-center gap-2 hover:text-current transition-colors">
               <svg class="w-4 h-4 accent-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <span>+234 903 664 4559</span>
+              <span data-contact="phone">+234 903 664 4559</span>
             </a>
 
             <a href="https://github.com/BigSmartt01" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-current transition-colors">
@@ -407,56 +464,84 @@
 
         <!-- Right Schematic Overview Card -->
         <div class="lg:col-span-5">
-          <div class="surface-card rounded-2xl p-6 space-y-5">
+          <div class="surface-card rounded-2xl p-6 space-y-4" id="topology-card">
             <div class="flex items-center justify-between font-mono text-xs pb-3 border-b border-subtle">
               <span class="text-secondary-custom">SYSTEMS TOPOLOGY</span>
-              <span class="accent-amber font-semibold">SILICON -&gt; CLOUD</span>
+              <span id="topo-state-label" class="accent-amber font-semibold">EMBEDDED</span>
             </div>
 
-            <!-- Theme-Reactive Block Diagram -->
-            <svg viewBox="0 0 360 215" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hardware to Cloud Systems Architecture Diagram">
+            <!-- State Switcher -->
+            <div role="tablist" aria-label="Topology view" class="grid grid-cols-2 gap-1 p-1 rounded-xl no-print" style="background-color: var(--bg-elevated);">
+              <button type="button" role="tab" aria-selected="true" data-topo="embedded" class="topo-tab py-1.5 rounded-lg font-mono text-[11px] font-semibold">Embedded</button>
+              <button type="button" role="tab" aria-selected="false" data-topo="automation" class="topo-tab py-1.5 rounded-lg font-mono text-[11px] font-semibold">Automation</button>
+            </div>
+
+            <!-- Theme-Reactive Block Diagram: one geometry, two systems -->
+            <svg viewBox="0 0 360 215" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Systems topology: embedded sensing or AI automation, from input to action">
               <rect x="6" y="6" width="348" height="203" rx="12" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="4 4"/>
 
-              <!-- Power & Field Sensing -->
-              <rect x="22" y="24" width="102" height="62" rx="8" style="fill: var(--accent-amber-soft); stroke: var(--accent-amber);" stroke-width="1.4"/>
-              <text x="32" y="47" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="10" font-weight="700">DC FIELD BUS</text>
-              <text x="32" y="62" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.82">1000V / 500A</text>
-              <text x="32" y="75" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.65">DJSF1352 RS485</text>
+              <!-- STATE: EMBEDDED -->
+              <g class="topo-state is-active" data-state="embedded">
+                <rect x="20" y="52" width="104" height="76" rx="10" style="fill: var(--accent-amber-soft); stroke: var(--accent-amber);" stroke-width="1.4"/>
+                <text x="30" y="76" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="10" font-weight="700">Energy field</text>
+                <text x="30" y="92" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.82">1000 V · 500 A</text>
+                <text x="30" y="106" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.66">DC metering</text>
 
-              <!-- Edge AI & Biomedical -->
-              <rect x="22" y="124" width="102" height="62" rx="8" style="fill: var(--accent-primary-soft); stroke: var(--accent-primary);" stroke-width="1.4"/>
-              <text x="32" y="147" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="10" font-weight="700">BIO &amp; EDGE AI</text>
-              <text x="32" y="162" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.82">INT8 CNN / IMU</text>
-              <text x="32" y="175" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.65">ECG / SpO2 / PSA</text>
+                <path d="M126 90 H146" style="stroke: var(--accent-amber);" stroke-width="1.4"/>
+                <circle cx="146" cy="90" r="2.6" style="fill: var(--accent-amber);"/>
 
-              <!-- Core MCU / RTOS -->
-              <rect x="150" y="66" width="88" height="82" rx="10" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.4"/>
-              <text x="161" y="92" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="10" font-weight="700">ESP32-S3</text>
-              <text x="161" y="107" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.85">Zephyr RTOS</text>
-              <text x="161" y="121" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.85">NVS + SHA256</text>
-              <text x="161" y="135" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="8">BLE + OTA Safe</text>
+                <rect x="146" y="36" width="98" height="108" rx="12" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.4"/>
+                <text x="156" y="62" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Controller</text>
+                <text x="156" y="80" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.86">senses · decides</text>
+                <text x="156" y="94" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.86">local decisions</text>
+                <text x="156" y="112" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="8" opacity="0.9">survives power loss</text>
 
-              <!-- Cloud dMRV & AI Automation -->
-              <rect x="262" y="32" width="76" height="150" rx="8" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.3"/>
-              <text x="271" y="56" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">dMRV</text>
-              <text x="271" y="70" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">59 Sites</text>
-              <text x="271" y="83" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.65">CI/CD OTA</text>
-              <line x1="270" y1="98" x2="330" y2="98" stroke="currentColor" stroke-opacity="0.18"/>
-              <text x="271" y="118" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">AI OPS</text>
-              <text x="271" y="133" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">n8n + MCP</text>
-              <text x="271" y="146" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">Crawl4AI</text>
-              <text x="271" y="159" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.65">Docker</text>
+                <path d="M244 90 H264" style="stroke: var(--accent-primary);" stroke-width="1.5"/>
+                <circle cx="264" cy="90" r="2.6" style="fill: var(--accent-primary);"/>
 
-              <!-- Interconnects -->
-              <path d="M124 55 H137 V92 H150" style="stroke: var(--accent-amber);" stroke-width="1.5"/>
-              <path d="M124 155 H137 V122 H150" style="stroke: var(--accent-primary);" stroke-width="1.5"/>
-              <path d="M238 107 H262" style="stroke: var(--accent-primary);" stroke-width="1.6"/>
-              <circle cx="150" cy="92" r="3" style="fill: var(--accent-amber);"/>
-              <circle cx="150" cy="122" r="3" style="fill: var(--accent-primary);"/>
-              <circle cx="262" cy="107" r="3" style="fill: var(--accent-primary);"/>
+                <rect x="264" y="52" width="76" height="76" rx="10" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.3"/>
+                <text x="272" y="76" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Fleet</text>
+                <text x="272" y="92" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">signed</text>
+                <text x="272" y="104" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">telemetry</text>
+
+                <path d="M195 144 V158" style="stroke: var(--accent-primary);" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
+                <rect x="142" y="158" width="106" height="26" rx="13" style="fill: var(--bg-elevated); stroke: var(--border-subtle);" stroke-width="1"/>
+                <text x="195" y="175" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.75">59 sites reporting</text>
+              </g>
+
+              <!-- STATE: AUTOMATION -->
+              <g class="topo-state" data-state="automation">
+                <rect x="20" y="52" width="104" height="76" rx="10" style="fill: var(--accent-primary-soft); stroke: var(--accent-primary);" stroke-width="1.4"/>
+                <text x="30" y="76" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="10" font-weight="700">Inbound</text>
+                <text x="30" y="92" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.82">forms · chats</text>
+                <text x="30" y="106" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.66">leads · quotes</text>
+
+                <path d="M126 90 H146" style="stroke: var(--accent-primary);" stroke-width="1.4"/>
+                <circle cx="146" cy="90" r="2.6" style="fill: var(--accent-primary);"/>
+
+                <rect x="146" y="36" width="98" height="108" rx="12" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.4"/>
+                <text x="156" y="62" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Agent runtime</text>
+                <text x="156" y="80" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.86">reads · decides</text>
+                <text x="156" y="94" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.86">calls your tools</text>
+                <text x="156" y="112" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="8" opacity="0.9">runs unattended</text>
+
+                <path d="M244 90 H264" style="stroke: var(--accent-amber);" stroke-width="1.5"/>
+                <circle cx="264" cy="90" r="2.6" style="fill: var(--accent-amber);"/>
+
+                <rect x="264" y="52" width="76" height="76" rx="10" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.3"/>
+                <text x="272" y="76" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Action</text>
+                <text x="272" y="92" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">CRM · sheets</text>
+                <text x="272" y="104" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">WhatsApp</text>
+
+                <path d="M195 144 V158" style="stroke: var(--accent-amber);" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
+                <rect x="142" y="158" width="106" height="26" rx="13" style="fill: var(--bg-elevated); stroke: var(--border-subtle);" stroke-width="1"/>
+                <text x="195" y="175" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.75">your current stack</text>
+              </g>
             </svg>
 
-            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-subtle font-mono text-xs">
+            <p id="topo-caption" class="font-mono text-[11px] text-secondary-custom">ESP32 · Zephyr · certificate-verified OTA</p>
+
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-subtle font-mono text-xs">
               <div>
                 <div class="text-[10px] text-secondary-custom">CURRENT ROLE</div>
                 <div class="font-semibold mt-0.5">Lead EE &amp; Embedded, Vectar</div>
@@ -597,102 +682,100 @@
       </div>
     </section>
 
-    <!-- 4. 5-STEP ENGINEERING EXECUTION PIPELINE -->
+    <!-- 4. FIVE-STEP DELIVERY PIPELINE, TWO LANES -->
     <section id="execution" class="py-16 md:py-24 border-b border-subtle">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
-          <div class="font-mono text-xs accent-amber tracking-wider mb-2">03 // DETERMINISTIC DELIVERY LIFECYCLE</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">5-Step Engineering Execution Pipeline</h2>
+          <div class="font-mono text-xs accent-amber tracking-wider mb-2">03 // DELIVERY LIFECYCLE</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Five Moves. Two Materials.</h2>
         </div>
         <p class="text-sm text-secondary-custom max-w-md">
-          How hardware prototypes, RTOS firmware, and AI automation pipelines move from electrical/system requirements to verified field operation.
+          A physical product and an automated operation travel the same path, from hard constraints to something running in the field. Read both lanes, or isolate one.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <!-- Step 01 -->
-        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">01</span>
-              <span class="text-secondary-custom">SPEC</span>
-            </div>
-            <h3 class="font-display font-bold text-lg">Spec &amp; Safety Bounds</h3>
-            <p class="text-xs text-secondary-custom mt-2 leading-relaxed">
-              Define voltage/current envelopes, clinical or industrial fail-safes, power budgets, and telemetry schemas.
-            </p>
+      <!-- Lane control -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-4 font-mono text-[11px] text-secondary-custom">
+          <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>Hardware</span>
+          <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>Automation</span>
+        </div>
+        <div role="group" aria-label="Filter pipeline lanes" class="inline-flex p-1 rounded-xl gap-1 no-print" style="background-color: var(--bg-elevated);">
+          <button type="button" data-lane-filter="both" aria-pressed="true" class="lane-filter px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle);">Both</button>
+          <button type="button" data-lane-filter="hardware" aria-pressed="false" class="lane-filter px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold text-secondary-custom">Hardware</button>
+          <button type="button" data-lane-filter="automation" aria-pressed="false" class="lane-filter px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold text-secondary-custom">Automation</button>
+        </div>
+      </div>
+
+      <div id="pipeline" data-lane="both" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- 01 -->
+        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">01</span>
+            <span class="text-secondary-custom">FRAME</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">
-            Out: System Architecture &amp; BOM
+          <h3 class="font-display font-bold text-base">Frame the constraints</h3>
+          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
+            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Voltage, current and thermal limits, before a single trace is drawn.</span></p>
+            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>What the system must decide, and what it must never do.</span></p>
           </div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: a spec you can build against</div>
         </div>
 
-        <!-- Step 02 -->
-        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-amber-soft border accent-amber font-bold">02</span>
-              <span class="text-secondary-custom">DESIGN</span>
-            </div>
-            <h3 class="font-display font-bold text-lg">Schematic &amp; RTOS Design</h3>
-            <p class="text-xs text-secondary-custom mt-2 leading-relaxed">
-              KiCad PCB routing with analog/power isolation, Zephyr/FreeRTOS task partitioning, and NVS/OTA memory maps.
-            </p>
+        <!-- 02 -->
+        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-amber-soft border accent-amber font-bold">02</span>
+            <span class="text-secondary-custom">ARCHITECT</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">
-            Out: Gerbers &amp; Firmware Scaffold
+          <h3 class="font-display font-bold text-base">Architect the parts</h3>
+          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
+            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Schematic, isolation and memory map decided before the board exists.</span></p>
+            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Workflow graph, tool contracts and the data schema between them.</span></p>
           </div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: a design a stranger can review</div>
         </div>
 
-        <!-- Step 03 -->
-        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">03</span>
-              <span class="text-secondary-custom">BENCH</span>
-            </div>
-            <h3 class="font-display font-bold text-lg">Bench &amp; Fault Injection</h3>
-            <p class="text-xs text-secondary-custom mt-2 leading-relaxed">
-              Validate brownout recovery, SHA-256 OTA rollbacks, Modbus register rollovers, and quantized TinyML accuracy.
-            </p>
+        <!-- 03 -->
+        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">03</span>
+            <span class="text-secondary-custom">PROVE</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">
-            Out: Signed Release Artifacts
+          <h3 class="font-display font-bold text-base">Prove it breaks well</h3>
+          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
+            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Fault-inject power loss until recovery becomes boring.</span></p>
+            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Feed it bad data until it fails loudly, never silently.</span></p>
           </div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: evidence, not a demo</div>
         </div>
 
-        <!-- Step 04 -->
-        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-amber-soft border accent-amber font-bold">04</span>
-              <span class="text-secondary-custom">DEPLOY</span>
-            </div>
-            <h3 class="font-display font-bold text-lg">Staged Field Rollout</h3>
-            <p class="text-xs text-secondary-custom mt-2 leading-relaxed">
-              Encrypted BLE provisioning, canary cohort updates, and containerized n8n/MCP cloud pipeline deployment.
-            </p>
+        <!-- 04 -->
+        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-amber-soft border accent-amber font-bold">04</span>
+            <span class="text-secondary-custom">SHIP</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">
-            Out: Live Fleet / Ops Telemetry
+          <h3 class="font-display font-bold text-base">Ship in stages</h3>
+          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
+            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>One site, then a cohort, then the fleet, with a way back at every step.</span></p>
+            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Shadow the live traffic first, switch over once the output agrees.</span></p>
           </div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: something running in the field</div>
         </div>
 
-        <!-- Step 05 -->
-        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">05</span>
-              <span class="text-secondary-custom">VERIFY</span>
-            </div>
-            <h3 class="font-display font-bold text-lg">Audit &amp; Continuous OTA</h3>
-            <p class="text-xs text-secondary-custom mt-2 leading-relaxed">
-              Monitor dMRV integrity flags, automated backups, and CI/CD gated firmware updates with zero field downtime.
-            </p>
+        <!-- 05 -->
+        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">05</span>
+            <span class="text-secondary-custom">OPERATE</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">
-            Out: Verified Uptime &amp; Audit Logs
+          <h3 class="font-display font-bold text-base">Operate it for years</h3>
+          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
+            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Signed updates, live telemetry, and no site visit to fix a line of code.</span></p>
+            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Versioned changes, alerts on silence, and a log of every decision.</span></p>
           </div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: uptime you can prove</div>
         </div>
       </div>
     </section>
@@ -1220,7 +1303,7 @@
             <!-- Instant Action Buttons (WhatsApp + Direct Call + Email) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs no-print">
               <a id="contact-whatsapp-btn" href="https://wa.me/2349036644559?text=Hello%20Smart%20Ayomide%2C%20I%27d%20like%20to%20discuss%20an%20engineering%20engagement." target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-3.5 rounded-xl font-bold inline-flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.79 23.21l4.331-1.456A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 <span>Message on WhatsApp</span>
               </a>
 
@@ -1236,7 +1319,7 @@
               <div class="p-4 rounded-xl surface-elevated flex items-center justify-between gap-3">
                 <div>
                   <div class="text-[10px] text-secondary-custom">EMAIL</div>
-                  <div class="font-semibold mt-0.5">ayosmart129@gmail.com</div>
+                  <div class="font-semibold mt-0.5" data-contact="email">ayosmart129@gmail.com</div>
                 </div>
                 <button type="button" id="contact-copy-email" class="px-3 py-1.5 rounded-lg surface-card accent-emerald font-semibold hover-tint">
                   Copy
@@ -1246,7 +1329,7 @@
               <div class="p-4 rounded-xl surface-elevated flex items-center justify-between gap-3">
                 <div>
                   <div class="text-[10px] text-secondary-custom">PHONE / WHATSAPP</div>
-                  <div class="font-semibold mt-0.5">+234 903 664 4559</div>
+                  <div class="font-semibold mt-0.5" data-contact="phone">+234 903 664 4559</div>
                 </div>
                 <button type="button" id="contact-copy-phone" class="px-3 py-1.5 rounded-lg surface-card accent-amber font-semibold hover-tint">
                   Copy
@@ -1318,6 +1401,9 @@
       </div>
     </section>
   </main>
+
+  <!-- Generated print documents (Resume / CV). Populated on demand, hidden on screen. -->
+  <div id="doc-root" aria-hidden="true"></div>
 
   <!-- Footer -->
   <footer class="border-t border-subtle py-8 px-4 sm:px-8 font-mono text-xs text-secondary-custom">
