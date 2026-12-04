@@ -6,4 +6,5 @@ rm -rf dist
 mkdir -p dist
 cp index.html dist/
 cp -r assets dist/
+cp -r templates dist/
 npx --yes wrangler@latest deploy
