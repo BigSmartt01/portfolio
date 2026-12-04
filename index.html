@@ -44,6 +44,8 @@
       --accent-amber: #F59E0B;        /* Oscilloscope Amber */
       --accent-amber-soft: rgba(245, 158, 11, 0.12);
       --accent-danger: #EF4444;
+      --danger-text: #F87171;         /* legible on elevated surfaces (4.6:1) */
+      --chip-tint: rgba(148, 163, 184, 0.10);
       --grid-line: rgba(148, 163, 184, 0.045);
       --nav-glass: rgba(11, 14, 20, 0.86);
       --modal-backdrop: rgba(6, 9, 14, 0.82);
@@ -66,6 +68,8 @@
       --accent-amber: #D97706;        /* Warm Amber */
       --accent-amber-soft: rgba(217, 119, 6, 0.10);
       --accent-danger: #DC2626;
+      --danger-text: #B91C1C;
+      --chip-tint: rgba(15, 23, 42, 0.05);
       --grid-line: rgba(15, 23, 42, 0.04);
       --nav-glass: rgba(248, 250, 252, 0.90);
       --modal-backdrop: rgba(15, 23, 42, 0.55);
@@ -97,6 +101,36 @@
     :focus-visible {
       outline: 2px solid var(--accent-primary);
       outline-offset: 2px;
+    }
+
+    /* Typographic wrapping: no orphaned words, no ragged single-word lines. */
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    /* Long-form prose stays in the 55-75 character measure. */
+    .measure {
+      max-width: 72ch;
+    }
+
+    /* Inline chips are labels: a tint and a hairline, never a third card layer. */
+    .chip-pill {
+      background-color: var(--chip-tint);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Skill chips read as palette pills, not as another card layer. */
+    .skill-tag-pill {
+      background-color: var(--accent-primary-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    html.light-theme .skill-tag-pill {
+      background-color: var(--bg-elevated);
     }
 
     .surface-card {
@@ -307,12 +341,12 @@
         </div>
         <div class="hidden sm:block">
           <div class="font-display font-bold text-sm tracking-tight leading-none">Smart Ayomide Ayodele</div>
-          <div class="font-mono text-[10px] text-secondary-custom mt-1">AI Automation &amp; Systems</div>
+          <div class="font-mono text-[11px] text-secondary-custom mt-1">AI Automation &amp; Systems</div>
         </div>
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 text-xs font-medium text-secondary-custom">
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-4 text-xs font-medium text-secondary-custom">
         <a href="#build-direction" class="hover:text-current transition-colors">Engagement</a>
         <a href="#projects" class="hover:text-current transition-colors">Projects</a>
         <a href="#execution" class="hover:text-current transition-colors">Execution</a>
@@ -325,11 +359,11 @@
       <!-- Action Controls -->
       <div class="flex items-center gap-2">
         <!-- Quick Copy Email -->
-        <button id="nav-copy-email" type="button" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-medium hover-tint inline-flex items-center gap-1.5" title="Copy ayosmart129@gmail.com">
-          <svg class="w-3.5 h-3.5 accent-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <button id="nav-copy-email" type="button" aria-label="Copy ayosmart129@gmail.com" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-medium hover-tint inline-flex items-center gap-1.5" title="Copy ayosmart129@gmail.com">
+          <svg class="w-3.5 h-3.5 accent-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
-          <span class="hidden sm:inline">Copy Email</span>
+          <span class="hidden sm:inline whitespace-nowrap">Copy Email</span>
         </button>
 
         <!-- Download / Print Brief -->
@@ -349,28 +383,28 @@
           <div id="print-menu" role="menu" aria-label="Choose document to print" class="hidden absolute right-0 mt-2 w-72 rounded-xl surface-card shadow-xl p-1.5 z-50 font-mono text-xs">
             <button type="button" role="menuitem" data-print="resume" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
               <span class="font-semibold">Resume</span>
-              <span class="text-[10px] text-secondary-custom">1 page</span>
+              <span class="text-[11px] text-secondary-custom">1 page</span>
             </button>
             <button type="button" role="menuitem" data-print="cv" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
               <span class="font-semibold">Curriculum Vitae</span>
-              <span class="text-[10px] text-secondary-custom">2 pages</span>
+              <span class="text-[11px] text-secondary-custom">2 pages</span>
             </button>
             <div class="my-1 border-t border-subtle"></div>
             <button type="button" role="menuitem" data-print="overview" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
               <span class="font-semibold">Portfolio Overview</span>
-              <span class="text-[10px] text-secondary-custom">1 page</span>
+              <span class="text-[11px] text-secondary-custom">1 page</span>
             </button>
           </div>
         </div>
 
         <!-- Theme Toggle -->
-        <button id="theme-toggle" type="button" aria-pressed="false" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-semibold hover-tint inline-flex items-center gap-2">
-          <span id="theme-indicator" class="w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>
+        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch interface theme" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-semibold hover-tint inline-flex items-center gap-2 whitespace-nowrap">
+          <span id="theme-indicator" class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--accent-amber);"></span>
           <span id="theme-label" class="hidden sm:inline">Oscilloscope Dark</span>
         </button>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden p-2 rounded-xl surface-elevated hover-tint">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer" class="xl:hidden p-2 rounded-xl surface-elevated hover-tint">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -379,7 +413,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <nav id="mobile-drawer" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-subtle px-4 py-3 space-y-1 text-xs font-mono" style="background-color: var(--bg-surface);">
+    <nav id="mobile-drawer" aria-label="Mobile Navigation" class="hidden xl:hidden border-t border-subtle px-4 py-3 space-y-1 text-xs font-mono" style="background-color: var(--bg-surface);">
       <a href="#build-direction" class="block px-3 py-2 rounded-lg hover-tint">01. Build Direction &amp; Engagement Matcher</a>
       <a href="#projects" class="block px-3 py-2 rounded-lg hover-tint">02. Proof-Backed Engineering Projects</a>
       <a href="#execution" class="block px-3 py-2 rounded-lg hover-tint">03. Five-Move Delivery Lifecycle</a>
@@ -394,7 +428,7 @@
 
     <!-- 1. HERO SECTION -->
     <section id="hero" class="py-12 md:py-20 border-b border-subtle">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:items-start">
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-card font-mono text-xs">
             <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
@@ -539,15 +573,15 @@
               </g>
             </svg>
 
-            <p id="topo-caption" class="font-mono text-[11px] text-secondary-custom">ESP32 · Zephyr · certificate-verified OTA</p>
+            <p id="topo-caption" class="font-mono text-[12px] text-secondary-custom leading-relaxed">ESP32 · Zephyr · certificate-verified OTA</p>
 
             <div class="grid grid-cols-2 gap-3 pt-3 border-t border-subtle font-mono text-xs">
               <div>
-                <div class="text-[10px] text-secondary-custom">CURRENT ROLE</div>
+                <div class="text-[11px] text-secondary-custom">CURRENT ROLE</div>
                 <div class="font-semibold mt-0.5">Lead EE &amp; Embedded, Vectar</div>
               </div>
               <div>
-                <div class="text-[10px] text-secondary-custom">COORDINATES</div>
+                <div class="text-[11px] text-secondary-custom">COORDINATES</div>
                 <div class="font-semibold mt-0.5">Abuja, Nigeria (WAT)</div>
               </div>
             </div>
@@ -559,25 +593,25 @@
       <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="surface-card rounded-2xl p-5">
           <div class="font-mono text-[11px] text-secondary-custom">AUTOMATION STACK</div>
-          <div class="font-display font-bold text-2xl sm:text-3xl accent-emerald mt-1">n8n · MCP · Docker</div>
+          <div class="font-display font-bold text-2xl leading-tight text-balance accent-emerald mt-1">n8n · MCP · Docker</div>
           <p class="text-xs text-secondary-custom mt-1.5">Self-hosted workflows, tool servers and lead pipelines</p>
         </div>
 
         <div class="surface-card rounded-2xl p-5">
           <div class="font-mono text-[11px] text-secondary-custom">CONVERSATIONAL COMMERCE</div>
-          <div class="font-display font-bold text-2xl sm:text-3xl accent-amber mt-1">Telegram &rarr; Paystack</div>
+          <div class="font-display font-bold text-2xl leading-tight text-balance accent-amber mt-1">Telegram &rarr; Paystack</div>
           <p class="text-xs text-secondary-custom mt-1.5">Enquiry to checkout handled by an n8n workflow</p>
         </div>
 
         <div class="surface-card rounded-2xl p-5">
           <div class="font-mono text-[11px] text-secondary-custom">ENGINEERING BACKGROUND</div>
-          <div class="font-display font-bold text-2xl sm:text-3xl accent-emerald mt-1">ESP32 · Zephyr</div>
+          <div class="font-display font-bold text-2xl leading-tight text-balance accent-emerald mt-1">ESP32 · Zephyr</div>
           <p class="text-xs text-secondary-custom mt-1.5">Industrial solar dMRV, PCB design and clinical hardware</p>
         </div>
 
         <div class="surface-card rounded-2xl p-5">
           <div class="font-mono text-[11px] text-secondary-custom">ACADEMIC STANDING</div>
-          <div class="font-display font-bold text-2xl sm:text-3xl accent-amber mt-1">4.44 / 5.00</div>
+          <div class="font-display font-bold text-2xl leading-tight text-balance accent-amber mt-1">4.44 / 5.00</div>
           <p class="text-xs text-secondary-custom mt-1.5">CGPA · B.Eng. Biomedical Engineering, University of Ilorin</p>
         </div>
       </div>
@@ -598,23 +632,23 @@
       <!-- Direction Selector Pills -->
       <div role="tablist" aria-label="Select Build Direction" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <button type="button" role="tab" aria-selected="true" aria-controls="bd-panel" data-bd="ai" class="bd-tab p-4 rounded-2xl btn-primary text-left transition-all">
-          <div class="font-mono text-[10px] opacity-85">TRACK 01 · OPS &amp; AGENTS</div>
-          <div class="font-display font-bold text-base mt-1">AI &amp; Workflow Automation</div>
+          <div class="font-mono text-[11px] opacity-85">TRACK 01 · OPS &amp; AGENTS</div>
+          <div class="font-display font-bold text-lg leading-snug mt-1">AI &amp; Workflow Automation</div>
         </button>
 
         <button type="button" role="tab" aria-selected="false" aria-controls="bd-panel" data-bd="iot" class="bd-tab p-4 rounded-2xl surface-card text-left hover-tint transition-all">
-          <div class="font-mono text-[10px] text-secondary-custom">TRACK 02 · FLEET &amp; TELEMETRY</div>
-          <div class="font-display font-bold text-base mt-1">Industrial IoT &amp; dMRV</div>
+          <div class="font-mono text-[11px] text-secondary-custom">TRACK 02 · FLEET &amp; TELEMETRY</div>
+          <div class="font-display font-bold text-lg leading-snug mt-1">Industrial IoT &amp; dMRV</div>
         </button>
 
         <button type="button" role="tab" aria-selected="false" aria-controls="bd-panel" data-bd="role" class="bd-tab p-4 rounded-2xl surface-card text-left hover-tint transition-all">
-          <div class="font-mono text-[10px] text-secondary-custom">TRACK 03 · FULL-TIME / R&amp;D</div>
-          <div class="font-display font-bold text-base mt-1">Embedded &amp; Firmware Role</div>
+          <div class="font-mono text-[11px] text-secondary-custom">TRACK 03 · FULL-TIME / R&amp;D</div>
+          <div class="font-display font-bold text-lg leading-snug mt-1">Embedded &amp; Firmware Role</div>
         </button>
 
         <button type="button" role="tab" aria-selected="false" aria-controls="bd-panel" data-bd="pcb" class="bd-tab p-4 rounded-2xl surface-card text-left hover-tint transition-all">
-          <div class="font-mono text-[10px] text-secondary-custom">TRACK 04 · SILICON TO GERBER</div>
-          <div class="font-display font-bold text-base mt-1">PCB &amp; Medical Hardware</div>
+          <div class="font-mono text-[11px] text-secondary-custom">TRACK 04 · SILICON TO GERBER</div>
+          <div class="font-display font-bold text-lg leading-snug mt-1">PCB &amp; Medical Hardware</div>
         </button>
       </div>
 
@@ -622,13 +656,13 @@
       <div id="bd-panel" role="tabpanel" class="surface-card rounded-2xl p-6 sm:p-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg surface-elevated font-mono text-xs accent-emerald font-semibold" id="bd-badge">
+            <div class="inline-flex items-center gap-2 font-mono text-xs accent-emerald font-semibold tracking-wider" id="bd-badge">
               AI OPERATIONS · N8N, MCP &amp; CRAWL4AI
             </div>
-            <h3 id="bd-title" class="font-display font-bold text-2xl">
+            <h3 id="bd-title" class="font-display font-bold text-2xl text-balance">
               Autonomous Multi-Agent Workflows &amp; Self-Hosted Data Pipelines
             </h3>
-            <p id="bd-desc" class="text-sm sm:text-base text-secondary-custom leading-relaxed">
+            <p id="bd-desc" class="text-sm sm:text-base text-secondary-custom leading-relaxed measure">
               Production AI automation systems integrating n8n orchestration, Model Context Protocol (MCP) tool servers, Crawl4AI extraction, and self-hosted CRM/database infrastructure.
             </p>
             <div class="pt-2 flex flex-wrap gap-3 no-print">
@@ -643,8 +677,8 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5 p-5 rounded-xl surface-elevated space-y-3">
-            <div class="font-mono text-xs accent-amber font-bold">KEY DELIVERABLES &amp; PROOF</div>
+          <div class="lg:col-span-5 lg:border-l lg:border-subtle lg:pl-8 space-y-3">
+            <div class="font-mono text-xs accent-amber font-bold tracking-wider">KEY DELIVERABLES &amp; PROOF</div>
             <ul id="bd-deliverables" class="space-y-2.5 text-xs sm:text-sm text-secondary-custom list-disc list-inside">
               <li>Self-hosted Docker infrastructure running n8n, PostgreSQL, Crawl4AI, and Twenty CRM</li>
               <li>Custom MCP server integrations connecting LLMs directly to internal tools and APIs</li>
@@ -714,12 +748,12 @@
             <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">01</span>
             <span class="text-secondary-custom">FRAME</span>
           </div>
-          <h3 class="font-display font-bold text-base">Frame the constraints</h3>
+          <h3 class="font-display font-bold text-lg leading-snug">Frame the constraints</h3>
           <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
             <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Voltage, current and thermal limits, before a single trace is drawn.</span></p>
             <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>What the system must decide, and what it must never do.</span></p>
           </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: a spec you can build against</div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: a spec you can build against</div>
         </div>
 
         <!-- 02 -->
@@ -728,12 +762,12 @@
             <span class="px-2.5 py-1 rounded-md bg-amber-soft border accent-amber font-bold">02</span>
             <span class="text-secondary-custom">ARCHITECT</span>
           </div>
-          <h3 class="font-display font-bold text-base">Architect the parts</h3>
+          <h3 class="font-display font-bold text-lg leading-snug">Architect the parts</h3>
           <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
             <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Schematic, isolation and memory map decided before the board exists.</span></p>
             <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Workflow graph, tool contracts and the data schema between them.</span></p>
           </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: a design a stranger can review</div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: a design a stranger can review</div>
         </div>
 
         <!-- 03 -->
@@ -742,12 +776,12 @@
             <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">03</span>
             <span class="text-secondary-custom">PROVE</span>
           </div>
-          <h3 class="font-display font-bold text-base">Prove it breaks well</h3>
+          <h3 class="font-display font-bold text-lg leading-snug">Prove it breaks well</h3>
           <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
             <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Fault-inject power loss until recovery becomes boring.</span></p>
             <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Feed it bad data until it fails loudly, never silently.</span></p>
           </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: evidence, not a demo</div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: evidence, not a demo</div>
         </div>
 
         <!-- 04 -->
@@ -756,12 +790,12 @@
             <span class="px-2.5 py-1 rounded-md bg-amber-soft border accent-amber font-bold">04</span>
             <span class="text-secondary-custom">SHIP</span>
           </div>
-          <h3 class="font-display font-bold text-base">Ship in stages</h3>
+          <h3 class="font-display font-bold text-lg leading-snug">Ship in stages</h3>
           <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
             <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>One site, then a cohort, then the fleet, with a way back at every step.</span></p>
             <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Shadow the live traffic first, switch over once the output agrees.</span></p>
           </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: something running in the field</div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: something running in the field</div>
         </div>
 
         <!-- 05 -->
@@ -770,12 +804,12 @@
             <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">05</span>
             <span class="text-secondary-custom">OPERATE</span>
           </div>
-          <h3 class="font-display font-bold text-base">Operate it for years</h3>
+          <h3 class="font-display font-bold text-lg leading-snug">Operate it for years</h3>
           <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
             <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Signed updates, live telemetry, and no site visit to fix a line of code.</span></p>
             <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Versioned changes, alerts on silence, and a log of every decision.</span></p>
           </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[10px] text-secondary-custom">Out: uptime you can prove</div>
+          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: uptime you can prove</div>
         </div>
       </div>
     </section>
@@ -792,7 +826,7 @@
         </p>
       </div>
 
-      <div class="mb-6 p-3.5 rounded-xl surface-elevated border border-subtle flex items-start gap-3 text-xs text-secondary-custom font-mono" role="note">
+      <div class="mb-6 p-3.5 rounded-xl border border-subtle flex items-start gap-3 text-xs text-secondary-custom font-mono" role="note">
         <span class="accent-amber font-bold shrink-0">SIMULATION</span>
         <span>Everything below runs entirely in your browser. No hardware is connected. The OTA, rollback and telemetry behaviour shown is a scripted illustration of the real firmware design, not a live device feed.</span>
       </div>
@@ -811,7 +845,7 @@
             style="border-bottom-color: var(--accent-primary); background-color: var(--bg-elevated);"
           >
             <span class="font-bold accent-emerald">Mode A: Secure OTA &amp; Rollback Fault Simulator</span>
-            <span class="px-2 py-0.5 rounded surface-card text-[10px]">BOOTLOADER</span>
+            <span class="px-2 py-0.5 rounded surface-card text-[11px]">BOOTLOADER</span>
           </button>
 
           <button
@@ -824,7 +858,7 @@
             class="tb-tab px-6 py-4 text-left border-b-2 border-transparent text-secondary-custom hover:text-current flex items-center justify-between transition-colors"
           >
             <span class="font-bold">Mode B: Dual-Channel Solar dMRV &amp; Edge Telemetry</span>
-            <span class="px-2 py-0.5 rounded surface-card text-[10px]">RS485 / NVS</span>
+            <span class="px-2 py-0.5 rounded surface-card text-[11px]">RS485 / NVS</span>
           </button>
         </div>
 
@@ -848,7 +882,7 @@
                 <button id="btn-ota-power" type="button" class="btn-amber px-4 py-2.5 rounded-xl font-bold">
                   Simulate Power Loss Mid-Flash
                 </button>
-                <button id="btn-ota-corrupt" type="button" class="px-4 py-2.5 rounded-xl surface-elevated font-bold hover-tint" style="color: var(--accent-danger);">
+                <button id="btn-ota-corrupt" type="button" class="px-4 py-2.5 rounded-xl surface-elevated font-bold hover-tint" style="color: var(--danger-text);">
                   Inject Corrupted Binary
                 </button>
               </div>
@@ -856,27 +890,27 @@
               <!-- Partition State Indicator (Factory / OTA_0 / OTA_1) -->
               <div class="space-y-2.5">
                 <div class="font-mono text-[11px] text-secondary-custom">FLASH PARTITION TABLE (16MB NVS + DUAL OTA)</div>
-                <div class="grid grid-cols-3 gap-3 font-mono text-xs">
-                  <div id="part-factory" class="p-3.5 rounded-xl surface-elevated">
-                    <div class="text-[10px] text-secondary-custom">0x010000</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] font-mono text-xs">
+                  <div id="part-factory" class="p-3.5">
+                    <div class="text-[11px] text-secondary-custom">0x010000</div>
                     <div class="font-bold mt-0.5">Factory</div>
-                    <div class="text-[10px] text-secondary-custom mt-1">v1.0.0-rescue</div>
+                    <div class="text-[11px] text-secondary-custom mt-1">v1.0.0-rescue</div>
                   </div>
-                  <div id="part-ota0" class="p-3.5 rounded-xl bg-emerald-soft border">
-                    <div class="text-[10px] accent-emerald font-semibold">ACTIVE BOOT</div>
+                  <div id="part-ota0" class="p-3.5" style="background-color: var(--accent-primary-soft);">
+                    <div class="text-[11px] accent-emerald font-semibold">ACTIVE BOOT</div>
                     <div class="font-bold mt-0.5">OTA_0</div>
-                    <div id="part-ota0-ver" class="text-[10px] mt-1">v3.4.2-verified</div>
+                    <div id="part-ota0-ver" class="text-[11px] mt-1">v3.4.2-verified</div>
                   </div>
-                  <div id="part-ota1" class="p-3.5 rounded-xl surface-elevated">
-                    <div id="part-ota1-badge" class="text-[10px] text-secondary-custom">STANDBY SLOT</div>
+                  <div id="part-ota1" class="p-3.5">
+                    <div id="part-ota1-badge" class="text-[11px] text-secondary-custom">STANDBY SLOT</div>
                     <div class="font-bold mt-0.5">OTA_1</div>
-                    <div id="part-ota1-ver" class="text-[10px] text-secondary-custom mt-1">empty / idle</div>
+                    <div id="part-ota1-ver" class="text-[11px] text-secondary-custom mt-1">empty / idle</div>
                   </div>
                 </div>
               </div>
 
               <!-- Progress Bar & SHA-256 Checksum Verifier -->
-              <div class="p-4 rounded-xl surface-elevated space-y-3 font-mono text-xs">
+              <div class="pt-4 border-t border-subtle space-y-3 font-mono text-xs">
                 <div class="flex items-center justify-between">
                   <span class="text-secondary-custom">FLASH STREAM PROGRESS</span>
                   <span id="ota-pct-text" class="font-bold accent-emerald">100% // READY</span>
@@ -886,12 +920,12 @@
                 </div>
                 <div class="pt-2 border-t border-subtle space-y-1 text-[11px]">
                   <div class="flex justify-between gap-2">
-                    <span class="text-secondary-custom">MANIFEST SHA-256:</span>
-                    <span class="truncate">e3b0c44298fc1c149afbf4c8996fb924</span>
+                    <span class="text-secondary-custom shrink-0">MANIFEST SHA-256:</span>
+                    <span class="truncate text-[12px]">e3b0c44298fc1c149afbf4c8996fb924</span>
                   </div>
                   <div class="flex justify-between gap-2">
                     <span class="text-secondary-custom">COMPUTED DIGEST:</span>
-                    <span id="ota-sha-computed" class="accent-emerald truncate">e3b0c44298fc1c149afbf4c8996fb924 [MATCH]</span>
+                    <span id="ota-sha-computed" class="accent-emerald truncate text-[12px]">e3b0c44298fc1c149afbf4c8996fb924 [MATCH]</span>
                   </div>
                 </div>
               </div>
@@ -903,7 +937,7 @@
                 <span class="text-secondary-custom">UART0 SERIAL CONSOLE (115200 BAUD)</span>
                 <button id="btn-clear-uart" type="button" class="text-[11px] text-secondary-custom hover:text-current underline">Clear Log</button>
               </div>
-              <div id="uart-console" aria-live="polite" class="rounded-xl p-4 font-mono text-[11px] leading-relaxed h-80 overflow-y-auto space-y-1.5 border border-subtle" style="background-color: var(--bg-terminal); color: #E2E8F0;">
+              <div id="uart-console" aria-live="polite" class="rounded-xl p-4 font-mono text-[12px] leading-relaxed h-80 overflow-y-auto space-y-1.5" style="background-color: var(--bg-terminal); color: #E2E8F0;">
                 <div style="color: #94A3B8;">[00:00.014] boot: ESP-ROM:esp32s3-20210327 | Zephyr RTOS v3.7</div>
                 <div style="color: #94A3B8;">[00:00.108] mcuboot: Image index=0, Swap type=none (booting OTA_0)</div>
                 <div style="color: #10B981;">[00:00.412] ota_mgr: Partition OTA_0 confirmed valid (SHA-256 OK)</div>
@@ -929,7 +963,7 @@
               </div>
 
               <!-- String A Controls -->
-              <div class="p-4 rounded-xl surface-elevated space-y-4">
+              <div class="p-4 rounded-xl border border-subtle space-y-4">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold accent-amber">STRING A // PV ARRAY BUS</span>
                   <span id="str-a-kw" class="font-bold">240.00 kW</span>
@@ -953,7 +987,7 @@
               </div>
 
               <!-- String B Controls -->
-              <div class="p-4 rounded-xl surface-elevated space-y-4">
+              <div class="p-4 rounded-xl border border-subtle space-y-4">
                 <div class="flex items-center justify-between font-mono text-xs">
                   <span class="font-bold accent-emerald">STRING B // STORAGE / INVERTER BUS</span>
                   <span id="str-b-kw" class="font-bold">156.00 kW</span>
@@ -989,21 +1023,21 @@
 
             <!-- Right Live Telemetry Readouts & Anomaly Flagging -->
             <div class="lg:col-span-6 space-y-4">
-              <div class="grid grid-cols-2 gap-4 font-mono">
-                <div class="p-4 rounded-xl surface-elevated">
-                  <div class="text-[10px] text-secondary-custom">COMBINED REAL-TIME POWER</div>
+              <div class="grid grid-cols-2 gap-px font-mono rounded-xl overflow-hidden border border-subtle" style="background-color: var(--border-subtle);">
+                <div class="p-4" style="background-color: var(--bg-surface);">
+                  <div class="text-[11px] text-secondary-custom">COMBINED REAL-TIME POWER</div>
                   <div id="dmrv-total-kw" class="text-2xl font-bold accent-emerald mt-1">396.00 kW</div>
                 </div>
-                <div class="p-4 rounded-xl surface-elevated">
-                  <div class="text-[10px] text-secondary-custom">NVS CUMULATIVE ENERGY</div>
+                <div class="p-4" style="background-color: var(--bg-surface);">
+                  <div class="text-[11px] text-secondary-custom">NVS CUMULATIVE ENERGY</div>
                   <div id="dmrv-nvs-kwh" class="text-2xl font-bold accent-amber mt-1">142,860.5 kWh</div>
                 </div>
-                <div class="p-4 rounded-xl surface-elevated">
-                  <div class="text-[10px] text-secondary-custom">METER REGISTER DELTA</div>
+                <div class="p-4" style="background-color: var(--bg-surface);">
+                  <div class="text-[11px] text-secondary-custom">METER REGISTER DELTA</div>
                   <div id="dmrv-delta" class="text-lg font-bold mt-1">+1.84 kWh</div>
                 </div>
-                <div class="p-4 rounded-xl surface-elevated">
-                  <div class="text-[10px] text-secondary-custom">dMRV INTEGRITY FLAG</div>
+                <div class="p-4" style="background-color: var(--bg-surface);">
+                  <div class="text-[11px] text-secondary-custom">dMRV INTEGRITY FLAG</div>
                   <div id="dmrv-flag" class="text-lg font-bold accent-emerald mt-1">NOMINAL // SYNCED</div>
                 </div>
               </div>
@@ -1044,20 +1078,26 @@
 
       <!-- TAB 1: EXPERIENCE -->
       <div id="tl-panel-experience" role="tabpanel" aria-labelledby="tl-tab-experience" class="tl-panel space-y-5">
-        <div class="surface-card rounded-2xl p-6 sm:p-8 border-l-4" style="border-left-color: var(--accent-primary);">
+        <div class="surface-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span class="accent-emerald font-bold">Nov 2025 – Present</span>
+            <span class="flex items-center gap-2">
+              <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+              <span class="accent-emerald font-bold">Nov 2025 – Present</span>
+            </span>
             <span class="text-secondary-custom">Innov8 Hub, Abuja</span>
           </div>
           <h3 class="font-display font-bold text-xl mt-1">Lead Electrical &amp; Embedded Systems Engineer · Vectar Energy</h3>
-          <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed">
+          <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed measure">
             Sole tech representative in Vectar's 9-month All On Innovation Ecosystem Development Programme (AO-IEDP). Leading ESP32-S3 hardware V2/V3 architecture (1000V/500A DC sensing), Zephyr RTOS migration, certificate-verified OTA pipelines, BLE provisioning, and dMRV telemetry across 59 solar sites.
           </p>
         </div>
 
-        <div class="surface-card rounded-2xl p-6 sm:p-8 border-l-4" style="border-left-color: var(--accent-amber);">
+        <div class="surface-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span class="accent-amber font-bold">Apr 2024 – Sep 2024 (6 Months)</span>
+            <span class="flex items-center gap-2">
+              <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>
+              <span class="accent-amber font-bold">Apr 2024 – Sep 2024 (6 Months)</span>
+            </span>
             <span class="text-secondary-custom">Ado-Ekiti, Nigeria</span>
           </div>
           <h3 class="font-display font-bold text-xl mt-1">Clinical Engineering Intern · Ekiti State University Teaching Hospital</h3>
@@ -1066,9 +1106,12 @@
           </p>
         </div>
 
-        <div class="surface-card rounded-2xl p-6 sm:p-8 border-l-4" style="border-left-color: var(--accent-primary);">
+        <div class="surface-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span class="accent-emerald font-bold">Jul 2023 – Oct 2023 (4 Months)</span>
+            <span class="flex items-center gap-2">
+              <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+              <span class="accent-emerald font-bold">Jul 2023 – Oct 2023 (4 Months)</span>
+            </span>
             <span class="text-secondary-custom">Ido-Ekiti, Nigeria</span>
           </div>
           <h3 class="font-display font-bold text-xl mt-1">Biomedical Engineering Intern · Federal Teaching Hospital</h3>
@@ -1077,9 +1120,12 @@
           </p>
         </div>
 
-        <div class="surface-card rounded-2xl p-6 sm:p-8 border-l-4" style="border-left-color: var(--accent-amber);">
+        <div class="surface-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span class="accent-amber font-bold">2024 – Present</span>
+            <span class="flex items-center gap-2">
+              <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>
+              <span class="accent-amber font-bold">2024 – Present</span>
+            </span>
             <span class="text-secondary-custom">Ilorin, Nigeria</span>
           </div>
           <h3 class="font-display font-bold text-xl mt-1">Founder &amp; Electronics Engineer · Smart Fix</h3>
@@ -1099,33 +1145,33 @@
               <p class="text-sm text-secondary-custom mt-1">Second Class Honours, Upper Division (First-Class Calibre)</p>
             </div>
             <div class="px-4 py-3 rounded-xl bg-emerald-soft border text-right font-mono">
-              <div class="text-[10px] text-secondary-custom">CUMULATIVE GPA</div>
+              <div class="text-[11px] text-secondary-custom">CUMULATIVE GPA</div>
               <div class="text-2xl font-bold accent-emerald">4.44 / 5.00</div>
             </div>
           </div>
 
           <div>
             <div class="font-mono text-xs text-secondary-custom mb-3">KEY COURSEWORK &amp; VERIFIED HIGHLIGHTS</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-mono">
-              <div class="p-3.5 rounded-xl surface-elevated flex items-center justify-between">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px text-xs font-mono rounded-xl overflow-hidden border border-subtle" style="background-color: var(--border-subtle);">
+              <div class="p-3.5 flex items-center justify-between" style="background-color: var(--bg-surface);">
                 <span>Engineering Economics</span>
                 <span class="accent-emerald font-bold">92%</span>
               </div>
-              <div class="p-3.5 rounded-xl surface-elevated flex items-center justify-between">
+              <div class="p-3.5 flex items-center justify-between" style="background-color: var(--bg-surface);">
                 <span>SIWES Industrial Training</span>
                 <span class="accent-emerald font-bold">85%</span>
               </div>
-              <div class="p-3.5 rounded-xl surface-elevated flex items-center justify-between">
+              <div class="p-3.5 flex items-center justify-between" style="background-color: var(--bg-surface);">
                 <span>Biomedical Engineering Design</span>
                 <span class="accent-emerald font-bold">81%</span>
               </div>
-              <div class="p-3.5 rounded-xl surface-elevated">
+              <div class="p-3.5" style="background-color: var(--bg-surface);">
                 <span>Biomedical Instrumentation</span>
               </div>
-              <div class="p-3.5 rounded-xl surface-elevated">
+              <div class="p-3.5" style="background-color: var(--bg-surface);">
                 <span>Medical Device Design</span>
               </div>
-              <div class="p-3.5 rounded-xl surface-elevated">
+              <div class="p-3.5" style="background-color: var(--bg-surface);">
                 <span>Systems Bioengineering &amp; Electronic Circuits</span>
               </div>
             </div>
@@ -1139,7 +1185,7 @@
           <div class="surface-card rounded-2xl p-5 flex items-start justify-between gap-3">
             <div>
               <div class="font-mono text-[11px] accent-amber font-semibold">Oct 2025 · Leadership</div>
-              <h4 class="font-display font-bold text-base mt-1">Engineering Mentor, NSBE University of Ilorin Chapter</h4>
+              <h4 class="font-display font-bold text-lg leading-snug mt-1">Engineering Mentor, NSBE University of Ilorin Chapter</h4>
               <p class="text-xs text-secondary-custom mt-1">Certificate of Service for technical mentorship and student engineering development.</p>
             </div>
           </div>
@@ -1147,44 +1193,44 @@
           <div class="surface-card rounded-2xl p-5 flex items-start justify-between gap-3">
             <div>
               <div class="font-mono text-[11px] accent-emerald font-semibold">Apr 2026 · 73/100 (CEFR C2 Proficient)</div>
-              <h4 class="font-display font-bold text-base mt-1">EF SET English Certificate</h4>
+              <h4 class="font-display font-bold text-lg leading-snug mt-1">EF SET English Certificate</h4>
               <p class="text-xs text-secondary-custom mt-1">Verified C2 mastery in technical writing, documentation, and executive communication.</p>
             </div>
           </div>
 
           <div class="surface-card rounded-2xl p-5">
             <div class="font-mono text-[11px] accent-emerald font-semibold">AI Engineering &amp; Agents</div>
-            <h4 class="font-display font-bold text-base mt-1">Anthropic Certifications</h4>
+            <h4 class="font-display font-bold text-lg leading-snug mt-1">Anthropic Certifications</h4>
             <p class="text-xs text-secondary-custom mt-1">AI Fluency for Educators, Introduction to Agent Skills, and Claude Code in Action.</p>
           </div>
 
           <div class="surface-card rounded-2xl p-5">
             <div class="font-mono text-[11px] accent-amber font-semibold">Nov 2024 · Connected Systems</div>
-            <h4 class="font-display font-bold text-base mt-1">Cisco Introduction to IoT</h4>
+            <h4 class="font-display font-bold text-lg leading-snug mt-1">Cisco Introduction to IoT</h4>
             <p class="text-xs text-secondary-custom mt-1">IoT architectures, edge sensor networking, and industrial digital transformation.</p>
           </div>
 
           <div class="surface-card rounded-2xl p-5">
             <div class="font-mono text-[11px] accent-emerald font-semibold">Innovation &amp; Venture</div>
-            <h4 class="font-display font-bold text-base mt-1">Unistream &amp; Innov8Hub: AI for Entrepreneurs Bootcamp</h4>
+            <h4 class="font-display font-bold text-lg leading-snug mt-1">Unistream &amp; Innov8Hub: AI for Entrepreneurs Bootcamp</h4>
             <p class="text-xs text-secondary-custom mt-1">Applied AI productization and venture engineering at Innov8 Hub, Abuja.</p>
           </div>
 
           <div class="surface-card rounded-2xl p-5">
             <div class="font-mono text-[11px] accent-amber font-semibold">Oct 2025</div>
-            <h4 class="font-display font-bold text-base mt-1">McGeorge Consulting: Integrated Marketing, Media &amp; Strategy Bootcamp</h4>
+            <h4 class="font-display font-bold text-lg leading-snug mt-1">McGeorge Consulting: Integrated Marketing, Media &amp; Strategy Bootcamp</h4>
             <p class="text-xs text-secondary-custom mt-1">Product positioning, technical storytelling, and go-to-market strategy.</p>
           </div>
 
           <div class="surface-card rounded-2xl p-5">
             <div class="font-mono text-[11px] accent-emerald font-semibold">Jan 2024</div>
-            <h4 class="font-display font-bold text-base mt-1">YALI Network Certifications</h4>
+            <h4 class="font-display font-bold text-lg leading-snug mt-1">YALI Network Certifications</h4>
             <p class="text-xs text-secondary-custom mt-1">Effective Communication for Healthy Outcomes &amp; Management Strategies for People and Resources.</p>
           </div>
 
           <div class="surface-card rounded-2xl p-5">
             <div class="font-mono text-[11px] accent-amber font-semibold">Oct 2023</div>
-            <h4 class="font-display font-bold text-base mt-1">Jobberman Soft Skills Certification</h4>
+            <h4 class="font-display font-bold text-lg leading-snug mt-1">Jobberman Soft Skills Certification</h4>
             <p class="text-xs text-secondary-custom mt-1">Workplace collaboration, analytical problem-solving, and professional leadership.</p>
           </div>
         </div>
@@ -1203,7 +1249,7 @@
         <div class="w-full md:w-80 no-print">
           <label for="skill-search" class="sr-only">Filter skills by keyword</label>
           <div class="relative">
-            <input id="skill-search" type="search" placeholder="Filter skills (e.g., Zephyr, KiCad, Modbus)..." class="w-full pl-9 pr-4 py-2.5 rounded-xl surface-card text-xs font-mono focus:outline-none" />
+            <input id="skill-search" type="search" placeholder="Filter skills (e.g. Zephyr, KiCad)" class="w-full pl-9 pr-4 py-2.5 rounded-xl text-xs font-mono focus:outline-none" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle);" />
             <svg class="w-4 h-4 text-secondary-custom absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
@@ -1216,14 +1262,14 @@
         <div class="skill-group surface-card rounded-2xl p-6 space-y-3">
           <h3 class="font-mono text-xs font-bold accent-emerald">EMBEDDED &amp; RTOS</h3>
           <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">C / C++</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">ESP32-S3 / ESP32-C3</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Zephyr RTOS</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">FreeRTOS</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">ESP-IDF</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">MCUboot / OTA Rollback</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">NVS Flash Storage</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">STM32 / Raspberry Pi</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">C / C++</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">ESP32-S3 / ESP32-C3</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Zephyr RTOS</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">FreeRTOS</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">ESP-IDF</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">MCUboot / OTA Rollback</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">NVS Flash Storage</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">STM32 / Raspberry Pi</span>
           </div>
         </div>
 
@@ -1231,13 +1277,13 @@
         <div class="skill-group surface-card rounded-2xl p-6 space-y-3">
           <h3 class="font-mono text-xs font-bold accent-amber">PCB &amp; POWER ELECTRONICS</h3>
           <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">KiCad Schematic &amp; PCB</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">1000V/500A DC Sensing</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">TPS2116 Power Mux</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">PMOS Ideal Diode</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Mornsun Isolated DC-DC</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">JLCPCB Gerber &amp; BOM</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Analog Front-End (ECG/SpO2)</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">KiCad Schematic &amp; PCB</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">1000V/500A DC Sensing</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">TPS2116 Power Mux</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">PMOS Ideal Diode</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Mornsun Isolated DC-DC</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">JLCPCB Gerber &amp; BOM</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Analog Front-End (ECG/SpO2)</span>
           </div>
         </div>
 
@@ -1245,12 +1291,12 @@
         <div class="skill-group surface-card rounded-2xl p-6 space-y-3">
           <h3 class="font-mono text-xs font-bold accent-emerald">INDUSTRIAL &amp; WIRELESS PROTOCOLS</h3>
           <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Modbus RTU / RS485</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">DJSF1352 DC Meters</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Encrypted BLE Passkey</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">MQTT / HTTPS / TLS</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">UART / SPI / I2C</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">GSM SMS &amp; Voice</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Modbus RTU / RS485</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">DJSF1352 DC Meters</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Encrypted BLE Passkey</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">MQTT / HTTPS / TLS</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">UART / SPI / I2C</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">GSM SMS &amp; Voice</span>
           </div>
         </div>
 
@@ -1258,12 +1304,12 @@
         <div class="skill-group surface-card rounded-2xl p-6 space-y-3">
           <h3 class="font-mono text-xs font-bold accent-amber">EDGE AI &amp; PYTHON</h3>
           <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">TinyML / TFLite Micro</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">INT8 CNN Quantization</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Python</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Pandas / NumPy / SciPy</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Signal Processing</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Arrhythmia &amp; IMU ML</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">TinyML / TFLite Micro</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">INT8 CNN Quantization</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Python</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Pandas / NumPy / SciPy</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Signal Processing</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Arrhythmia &amp; IMU ML</span>
           </div>
         </div>
 
@@ -1271,13 +1317,13 @@
         <div class="skill-group surface-card rounded-2xl p-6 space-y-3 md:col-span-2 lg:col-span-2">
           <h3 class="font-mono text-xs font-bold accent-emerald">AUTOMATION &amp; DEVOPS</h3>
           <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">n8n Workflow Orchestration</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Model Context Protocol (MCP)</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Crawl4AI Structured Scrapers</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">GitHub Actions CI/CD</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">Docker Infrastructure</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">SHA-256 Artifact Verification</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg surface-elevated">AWS IoT / dMRV Schemas</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">n8n Workflow Orchestration</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Model Context Protocol (MCP)</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Crawl4AI Structured Scrapers</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">GitHub Actions CI/CD</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Docker Infrastructure</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">SHA-256 Artifact Verification</span>
+            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">AWS IoT / dMRV Schemas</span>
           </div>
         </div>
       </div>
@@ -1288,8 +1334,8 @@
 
     <!-- 8. WORK WITH ME / DIRECT WHATSAPP, CALL & STRUCTURED INQUIRY -->
     <section id="contact" class="py-16 md:py-24">
-      <div class="surface-card rounded-2xl p-6 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:items-start">
           <!-- Left Direct Contact Card -->
           <div class="lg:col-span-5 space-y-6">
             <div>
@@ -1315,10 +1361,10 @@
               </a>
             </div>
 
-            <div class="space-y-3 font-mono text-xs">
-              <div class="p-4 rounded-xl surface-elevated flex items-center justify-between gap-3">
+            <div class="font-mono text-xs divide-y divide-[var(--border-subtle)] border-y border-subtle">
+              <div class="py-3.5 flex items-center justify-between gap-3">
                 <div>
-                  <div class="text-[10px] text-secondary-custom">EMAIL</div>
+                  <div class="text-[11px] text-secondary-custom">EMAIL</div>
                   <div class="font-semibold mt-0.5" data-contact="email">ayosmart129@gmail.com</div>
                 </div>
                 <button type="button" id="contact-copy-email" class="px-3 py-1.5 rounded-lg surface-card accent-emerald font-semibold hover-tint">
@@ -1326,9 +1372,9 @@
                 </button>
               </div>
 
-              <div class="p-4 rounded-xl surface-elevated flex items-center justify-between gap-3">
+              <div class="py-3.5 flex items-center justify-between gap-3">
                 <div>
-                  <div class="text-[10px] text-secondary-custom">PHONE / WHATSAPP</div>
+                  <div class="text-[11px] text-secondary-custom">PHONE / WHATSAPP</div>
                   <div class="font-semibold mt-0.5" data-contact="phone">+234 903 664 4559</div>
                 </div>
                 <button type="button" id="contact-copy-phone" class="px-3 py-1.5 rounded-lg surface-card accent-amber font-semibold hover-tint">
@@ -1336,8 +1382,8 @@
                 </button>
               </div>
 
-              <div class="p-4 rounded-xl surface-elevated">
-                <div class="text-[10px] text-secondary-custom">LOCATION &amp; TIMEZONE</div>
+              <div class="py-3.5">
+                <div class="text-[11px] text-secondary-custom">LOCATION &amp; TIMEZONE</div>
                 <div class="font-semibold mt-0.5">Abuja, Nigeria (GMT+1 / WAT)</div>
               </div>
             </div>
@@ -1364,22 +1410,22 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="inq-name" class="block font-mono text-[11px] text-secondary-custom mb-1.5">2. YOUR NAME / TEAM</label>
-                <input id="inq-name" type="text" placeholder="e.g., Dr. Amina Bello / GridCore" class="w-full px-4 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none" />
+                <input id="inq-name" type="text" placeholder="e.g., Dr. Amina Bello / GridCore" class="w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle);" />
               </div>
               <div>
                 <label for="inq-email" class="block font-mono text-[11px] text-secondary-custom mb-1.5">3. YOUR RETURN EMAIL</label>
-                <input id="inq-email" type="email" placeholder="you@organization.com" class="w-full px-4 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none" />
+                <input id="inq-email" type="email" placeholder="you@organization.com" class="w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle);" />
               </div>
             </div>
 
             <div>
               <label for="inq-notes" class="block font-mono text-[11px] text-secondary-custom mb-1.5">4. TECHNICAL SCOPE / REQUIREMENTS</label>
-              <textarea id="inq-notes" rows="3" placeholder="Briefly describe target hardware, RTOS/firmware requirements, PCB specs, or AI workflow goals..." class="w-full px-4 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none"></textarea>
+              <textarea id="inq-notes" rows="3" placeholder="Briefly describe target hardware, RTOS/firmware requirements, PCB specs, or AI workflow goals..." class="w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle);"></textarea>
             </div>
 
             <!-- Live Preview Box -->
-            <div class="p-4 rounded-xl surface-elevated space-y-1.5">
-              <div class="font-mono text-[10px] text-secondary-custom">STRUCTURED INQUIRY PREVIEW</div>
+            <div class="p-4 rounded-xl border border-subtle space-y-1.5">
+              <div class="font-mono text-[11px] text-secondary-custom">STRUCTURED INQUIRY PREVIEW</div>
               <pre id="inq-preview" class="font-mono text-[11px] whitespace-pre-wrap break-words leading-relaxed"></pre>
             </div>
 
@@ -1388,11 +1434,11 @@
                 <span>Open Pre-Formatted Mailto</span>
                 <span aria-hidden="true">-&gt;</span>
               </a>
-              <a id="btn-launch-whatsapp-scope" href="https://wa.me/2349036644559" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl surface-elevated font-semibold hover-tint accent-emerald inline-flex items-center gap-2">
+              <a id="btn-launch-whatsapp-scope" href="https://wa.me/2349036644559" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-subtle font-semibold hover-tint accent-emerald inline-flex items-center gap-2">
                 <span>Send Scope via WhatsApp</span>
                 <span aria-hidden="true">-&gt;</span>
               </a>
-              <button id="btn-copy-inquiry" type="button" class="px-5 py-3 rounded-xl surface-elevated font-semibold hover-tint text-secondary-custom hover:text-current">
+              <button id="btn-copy-inquiry" type="button" class="px-5 py-3 rounded-xl border border-subtle font-semibold hover-tint text-secondary-custom hover:text-current">
                 Copy Inquiry
               </button>
             </div>

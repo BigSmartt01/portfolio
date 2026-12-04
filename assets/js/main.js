@@ -301,16 +301,16 @@
 
   function cardHtml(p) {
     const tech = (p.technologies || [])
-      .map((t) => `<span class="px-2 py-1 rounded surface-elevated">${escapeHtml(t)}</span>`)
+      .map((t) => `<span class="px-2 py-1 rounded chip-pill">${escapeHtml(t)}</span>`)
       .join('');
 
     return `
       <article data-project-id="${escapeHtml(p.id)}" data-category="${escapeHtml(p.category)}" data-featured="${p.featured ? 'true' : 'false'}"
         class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3 font-mono text-[10px]">
-            <span class="px-2.5 py-1 rounded-md surface-elevated ${typeChipClass(p.projectType)} font-semibold">${escapeHtml(CATEGORIES[p.category] || p.category)}</span>
-            <span class="px-2.5 py-1 rounded-md surface-elevated border border-subtle ${typeChipClass(p.projectType)} font-bold">${escapeHtml(TYPE_LABELS[p.projectType] || p.projectType)}</span>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3 font-mono text-[11px] leading-none">
+            <span class="px-2.5 py-1 rounded-md chip-pill ${typeChipClass(p.projectType)} font-semibold">${escapeHtml(CATEGORIES[p.category] || p.category)}</span>
+            <span class="px-2.5 py-1 rounded-md chip-pill ${typeChipClass(p.projectType)} font-bold">${escapeHtml(TYPE_LABELS[p.projectType] || p.projectType)}</span>
           </div>
           <h3 class="font-display font-bold text-xl leading-snug">
             ${escapeHtml(p.title)}${p.subtitle ? ` <span class="text-sm font-normal text-secondary-custom">(${escapeHtml(p.subtitle)})</span>` : ''}
@@ -318,8 +318,8 @@
           <p class="text-sm text-secondary-custom mt-3 leading-relaxed">${escapeHtml(p.shortDescription)}</p>
         </div>
         <div class="pt-5 mt-6 border-t border-subtle space-y-4">
-          <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-secondary-custom">${tech}</div>
-          <button type="button" data-project="${escapeHtml(p.id)}" class="inspect-btn w-full py-2.5 px-4 rounded-xl surface-elevated font-mono text-xs font-semibold accent-emerald hover-tint flex items-center justify-between no-print">
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-secondary-custom">${tech}</div>
+          <button type="button" data-project="${escapeHtml(p.id)}" class="inspect-btn w-full py-2.5 px-4 rounded-xl border border-subtle font-mono text-xs font-semibold accent-emerald hover-tint flex items-center justify-between no-print">
             <span>Inspect Architecture</span>
             <span aria-hidden="true">-&gt;</span>
           </button>
@@ -399,7 +399,7 @@
   function listBlock(label, items, accent) {
     if (!items || !items.length) return '';
     return `
-      <div class="p-4 rounded-xl surface-elevated">
+      <div class="py-4 border-t border-subtle">
         <div class="font-mono text-[11px] ${accent} font-semibold mb-2">${label}</div>
         <ul class="space-y-2 text-secondary-custom list-disc list-inside">
           ${items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}
@@ -420,7 +420,7 @@
     if (p.demoUrl) links.push(`<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="underline accent-emerald">Demo</a>`);
 
     archContent.innerHTML = `
-      <div class="p-4 rounded-xl surface-elevated">
+      <div class="pb-4">
         <div class="font-mono text-[11px] accent-amber font-semibold mb-1">OVERVIEW</div>
         <p class="text-secondary-custom">${escapeHtml(p.fullDescription || p.shortDescription)}</p>
         ${links.length ? `<p class="mt-3 font-mono text-[11px]"><span class="text-secondary-custom">Links:</span> ${links.join(' · ')}</p>` : ''}
@@ -552,10 +552,12 @@
   }
 
   function resetPartitionVisuals() {
-    partOta0.className = 'p-3.5 rounded-xl bg-emerald-soft border';
+    partOta0.className = 'p-3.5 rounded-xl';
+    partOta0.style.background = 'var(--accent-primary-soft)';
+    partOta0.style.boxShadow = 'inset 0 -2px 0 var(--accent-primary)';
     partOta0Ver.textContent = 'v3.4.2-verified';
-    partOta1.className = 'p-3.5 rounded-xl surface-elevated';
-    partOta1Badge.className = 'text-[10px] text-secondary-custom';
+    partOta1.className = 'p-3.5';
+    partOta1Badge.className = 'text-[11px] text-secondary-custom';
     partOta1Badge.textContent = 'STANDBY SLOT';
     partOta1Ver.textContent = 'receiving...';
   }
@@ -591,9 +593,11 @@
     setTimeout(() => {
       otaBar.style.width = '100%';
       otaPctText.textContent = '100% // SWAP CONFIRMED';
-      partOta0.className = 'p-3.5 rounded-xl surface-elevated';
-      partOta1.className = 'p-3.5 rounded-xl bg-emerald-soft border';
-      partOta1Badge.className = 'text-[10px] accent-emerald font-semibold';
+      partOta0.className = 'p-3.5';
+      partOta0.style.background = '';
+      partOta0.style.boxShadow = '';
+      partOta1.className = 'p-3.5';
+      partOta1Badge.className = 'text-[11px] accent-emerald font-semibold';
       partOta1Badge.textContent = 'ACTIVE BOOT';
       partOta1Ver.textContent = 'v3.5.0-verified';
       logUart('00:05.600', 'mcuboot: Rebooted into OTA_1 (v3.5.0). Health self-test passed -> image confirmed.', '#10B981');
@@ -618,8 +622,8 @@
       otaPctText.textContent = '48% // BROWNOUT RESET';
       otaShaComputed.textContent = 'INCOMPLETE IMAGE (TRUNCATED @ 595 KB)';
       otaShaComputed.className = 'accent-amber truncate';
-      partOta1.className = 'p-3.5 rounded-xl bg-amber-soft border';
-      partOta1Badge.className = 'text-[10px] accent-amber font-semibold';
+      partOta1.className = 'p-3.5';
+      partOta1Badge.className = 'text-[11px] accent-amber font-semibold';
       partOta1Badge.textContent = 'INCOMPLETE';
       partOta1Ver.textContent = 'partial write';
       logUart('00:06.840', 'pwr_mon: Brownout detected! Input rail dropped mid-flash at 48%.', '#F59E0B');
@@ -644,8 +648,8 @@
     otaPctText.style.color = 'var(--accent-danger)';
     otaShaComputed.textContent = '9f86d081884c7d659a2feaa0c55ad015 [MISMATCH]';
     otaShaComputed.style.color = 'var(--accent-danger)';
-    partOta1.className = 'p-3.5 rounded-xl bg-amber-soft border';
-    partOta1Badge.className = 'text-[10px] accent-amber font-semibold';
+    partOta1.className = 'p-3.5';
+    partOta1Badge.className = 'text-[11px] accent-amber font-semibold';
     partOta1Badge.textContent = 'REJECTED';
     partOta1Ver.textContent = 'corrupt digest';
 
@@ -1117,10 +1121,11 @@
     if (first) first.focus();
   }
 
-  function closePrintMenu() {
+  function closePrintMenu(restoreFocus) {
     if (!printMenu || printMenu.classList.contains('hidden')) return;
     printMenu.classList.add('hidden');
     printBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) printBtn.focus();
   }
 
   function printDocument(kind) {
@@ -1150,7 +1155,10 @@
       if (printMenuWrap && !printMenuWrap.contains(e.target)) closePrintMenu();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePrintMenu();
+      if (e.key === 'Escape' && printMenu && !printMenu.classList.contains('hidden')) {
+        e.preventDefault();
+        closePrintMenu(true);
+      }
     });
     window.addEventListener('afterprint', () => {
       document.body.removeAttribute('data-print-mode');
