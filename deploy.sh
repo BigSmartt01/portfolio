@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Build the static bundle and publish it to Cloudflare.
+set -euo pipefail
+cd "$(dirname "$0")"
+rm -rf dist
+mkdir -p dist
+cp index.html dist/
+cp -r assets dist/
+npx --yes wrangler@latest deploy

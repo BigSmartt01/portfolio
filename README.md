@@ -1,15 +1,122 @@
-# Smart Ayodele — Engineering Portfolio
+# Smart Ayodele — Portfolio
 
-Static portfolio for Smart Ayomide Ayodele: electrical & embedded systems engineering,
-industrial IoT/dMRV, edge AI, and AI automation.
+Static portfolio for Smart Ayomide Ayodele: AI automation (n8n, AI agents, MCP,
+lead pipelines) with an electrical and embedded engineering background.
 
-**Live:** https://smartayodele.smart-portfolio.workers.dev (custom domain pending: smartayodele.is-a.dev)
+No build step, no framework, no backend. Plain HTML, CSS (Tailwind via CDN) and
+vanilla JavaScript.
 
-## Edit
-Single file: `index.html` (Tailwind CDN + vanilla JS, no build step).
-Preview locally with `python -m http.server 8080`.
+---
 
-## Deploy
+## Run it locally
+
 ```bash
-cp index.html dist/index.html && npx wrangler deploy
+python -m http.server 8080
 ```
+
+Then open <http://127.0.0.1:8080/>.
+
+Do not test by double-clicking `index.html`. The `file://` protocol blocks the
+relative script and font loads, so the page will look broken.
+
+---
+
+## Files
+
+```
+index.html              page structure, styles, section copy
+assets/js/projects.js   every project (the only place project content lives)
+assets/js/main.js       all behaviour: filters, modals, simulations, forms
+deploy.sh               builds dist/ and publishes to Cloudflare
+```
+
+---
+
+## Add a project
+
+Open `assets/js/projects.js` and append an object to the array:
+
+```js
+{
+  id: 'my-new-build',              // unique slug, used for #project=my-new-build
+  title: 'My New Build',
+  subtitle: 'Short qualifier',
+  category: 'automation',          // automation | embedded | biomedical | hardware
+  projectType: 'self-initiated',   // professional | self-initiated | academic |
+                                   // prototype | engineering
+  status: 'Demonstration build',
+  shortDescription: 'One or two sentences for the card.',
+  fullDescription: 'Longer framing shown in the modal.',
+  technologies: ['n8n', 'Postgres'],
+  responsibilities: ['What you personally owned'],
+  architecture: ['Technical deep-dive bullet'],
+  evidence: ['Link or note proving the work'],
+  githubUrl: '',                   // '' if none
+  demoUrl: '',                     // '' if none
+  featured: true,                  // true = shows in the compact default view
+  visible: true                    // false = keep the file, hide the project
+}
+```
+
+That is the only edit needed. The card, the filter tab, the counts, the modal
+and the featured toggle all regenerate from the data. A category with no
+projects does not render a tab.
+
+## Remove or hide a project
+
+- **Hide:** set `visible: false`. The object stays in the file and disappears
+  from the site.
+- **Remove:** delete the object from the array.
+
+## Update images and evidence
+
+The design has no image slots yet. Evidence is a list of strings shown in the
+project modal, so the fastest path is:
+
+1. Drop screenshots into `assets/img/`.
+2. Add a link in the project's `evidence` array, e.g.
+   `'<a href="assets/img/ecomini-flow.png">Workflow screenshot</a>'`.
+
+`evidence` is inserted as HTML, so plain links work. Keep external evidence on
+GitHub or Drive if you do not want it in the repo.
+
+## Update contact details
+
+Contact data appears in three places:
+
+| What | Where |
+|---|---|
+| Email and phone (links, copy buttons) | `index.html` — search `ayosmart129@gmail.com` and `+234 903 664 4559` |
+| WhatsApp deep links | `index.html` — search `wa.me/2349036644559` |
+| Inquiry composer (mailto + WhatsApp) | `assets/js/main.js`, section 9 |
+
+Change all of them together, or the composer and the header will disagree.
+
+---
+
+## Publish
+
+```bash
+./deploy.sh
+```
+
+That copies `index.html` and `assets/` into `dist/` and pushes it to Cloudflare.
+The site is live at <https://smartayodele.smart-portfolio.workers.dev>.
+
+Then commit the change itself:
+
+```bash
+git add -A
+git commit -m "Add <project name>"
+git push
+```
+
+Pushing to GitHub keeps the source safe. Deploying to Cloudflare publishes it.
+They are separate steps on purpose, so a commit never goes live by accident.
+
+### Custom domain
+
+`smartayodele.is-a.dev` is claimed via [is-a.dev](https://is-a.dev). Once that
+pull request merges, the domain CNAMEs to the Cloudflare host above. A paid
+domain such as `smartayodele.ng` can be added later in the Cloudflare dashboard
+under Workers & Pages → smartayodele → Custom domains.
