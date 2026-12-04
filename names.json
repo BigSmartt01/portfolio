@@ -1,0 +1,30 @@
+[
+  {
+    "id": "nav-copy-email",
+    "innerText": "",
+    "ariaLabel": null,
+    "title": "Copy ayosmart129@gmail.com",
+    "textSpanDisplay": "none"
+  },
+  {
+    "id": "btn-print-brief",
+    "innerText": "",
+    "ariaLabel": null,
+    "title": "Choose a document to print or save as PDF",
+    "textSpanDisplay": "none"
+  },
+  {
+    "id": "theme-toggle",
+    "innerText": "",
+    "ariaLabel": null,
+    "title": null,
+    "textSpanDisplay": "none"
+  },
+  {
+    "id": "mobile-menu-btn",
+    "innerText": "",
+    "ariaLabel": "Toggle Menu",
+    "title": null,
+    "textSpanDisplay": null
+  }
+]

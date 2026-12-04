@@ -1,0 +1,13 @@
+{
+  "amberButton": {
+    "bg": "rgb(217, 119, 6)",
+    "color": "rgb(11, 14, 20)",
+    "fs": "12px"
+  },
+  "amberText": {
+    "color": "rgb(217, 119, 6)",
+    "fs": "11px",
+    "sample": ""
+  },
+  "headerBg": "rgba(248, 250, 252, 0.9)"
+}

@@ -1,0 +1,514 @@
+- generic [active] [ref=e1]:
+  - link "Skip to Main Content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: REV 2026.12
+      - generic [ref=e6]: "|"
+      - generic [ref=e7]: ABUJA, NIGERIA (GMT+1 / WAT)
+    - generic [ref=e8]:
+      - generic [ref=e9]: N8N · AI AGENTS · MCP · CRAWL4AI · ESP32 / ZEPHYR
+      - generic [ref=e10]: SYSTEMS READY
+  - banner [ref=e13]:
+    - generic [ref=e14]:
+      - link "SA / EE Smart Ayomide Ayodele AI Automation & Systems" [ref=e15] [cursor=pointer]:
+        - /url: "#hero"
+        - generic [ref=e16]:
+          - generic [ref=e17]: SA
+          - generic [ref=e18]: /
+          - generic [ref=e19]: EE
+        - generic [ref=e20]:
+          - generic [ref=e21]: Smart Ayomide Ayodele
+          - generic [ref=e22]: AI Automation & Systems
+      - generic [ref=e23]:
+        - button "Copy Email" [ref=e24] [cursor=pointer]
+        - button "Download / Print Brief" [ref=e30] [cursor=pointer]
+        - button "Datasheet Clean" [pressed] [ref=e36] [cursor=pointer]
+        - button "Toggle Menu" [ref=e39] [cursor=pointer]
+  - main [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: Open to AI Automation, n8n & AI Agent Builds
+          - generic [ref=e49]:
+            - heading "Smart Ayomide Ayodele" [level=1] [ref=e50]
+            - paragraph [ref=e51]: AI Automation Specialist · n8n, AI Agents & Business Systems
+            - paragraph [ref=e52]: Electrical & embedded systems engineer by background
+          - paragraph [ref=e53]: "I build the automation layer small businesses run on: n8n workflows, AI agents and MCP integrations that answer customers, qualify leads, and move data between the tools you already pay for. Behind that sits a grounding in electrical and embedded engineering, so the systems I automate are ones I understand all the way down to the sensor."
+          - generic [ref=e54]:
+            - link "See Automation Builds" [ref=e55] [cursor=pointer]:
+              - /url: "#testbench"
+            - link "Browse All Projects" [ref=e59] [cursor=pointer]:
+              - /url: "#projects"
+            - link "WhatsApp Direct" [ref=e61] [cursor=pointer]:
+              - /url: https://wa.me/2349036644559?text=Hello%20Smart%20Ayomide%2C%20I%20reviewed%20your%20engineering%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.
+          - generic [ref=e65]:
+            - button "ayosmart129@gmail.com" [ref=e66] [cursor=pointer]
+            - link "+234 903 664 4559" [ref=e70] [cursor=pointer]:
+              - /url: tel:+2349036644559
+            - link "github.com/BigSmartt01" [ref=e74] [cursor=pointer]:
+              - /url: https://github.com/BigSmartt01
+            - link "linkedin.com/in/bigsmartt" [ref=e78] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/bigsmartt
+        - generic [ref=e83]:
+          - generic [ref=e84]:
+            - generic [ref=e85]: SYSTEMS TOPOLOGY
+            - generic [ref=e86]: EMBEDDED
+          - tablist "Topology view" [ref=e87]:
+            - tab "Embedded" [selected] [ref=e88] [cursor=pointer]
+            - tab "Automation" [ref=e89] [cursor=pointer]
+          - 'img "Systems topology: embedded sensing or AI automation, from input to action" [ref=e90]':
+            - generic:
+              - generic: Energy field
+              - generic: 1000 V · 500 A
+              - generic: DC metering
+              - generic: Controller
+              - generic: senses · decides
+              - generic: local decisions
+              - generic: survives power loss
+              - generic: Fleet
+              - generic: signed
+              - generic: telemetry
+              - generic: 59 sites reporting
+            - generic:
+              - generic: Inbound
+              - generic: forms · chats
+              - generic: leads · quotes
+              - generic: Agent runtime
+              - generic: reads · decides
+              - generic: calls your tools
+              - generic: runs unattended
+              - generic: Action
+              - generic: CRM · sheets
+              - generic: WhatsApp
+              - generic: your current stack
+          - paragraph [ref=e92]: ESP32 · Zephyr · certificate-verified OTA
+          - generic [ref=e93]:
+            - generic [ref=e94]:
+              - generic [ref=e95]: CURRENT ROLE
+              - generic [ref=e96]: Lead EE & Embedded, Vectar
+            - generic [ref=e97]:
+              - generic [ref=e98]: COORDINATES
+              - generic [ref=e99]: Abuja, Nigeria (WAT)
+      - generic [ref=e100]:
+        - generic [ref=e101]:
+          - generic [ref=e102]: AUTOMATION STACK
+          - generic [ref=e103]: n8n · MCP · Docker
+          - paragraph [ref=e104]: Self-hosted workflows, tool servers and lead pipelines
+        - generic [ref=e105]:
+          - generic [ref=e106]: CONVERSATIONAL COMMERCE
+          - generic [ref=e107]: Telegram → Paystack
+          - paragraph [ref=e108]: Enquiry to checkout handled by an n8n workflow
+        - generic [ref=e109]:
+          - generic [ref=e110]: ENGINEERING BACKGROUND
+          - generic [ref=e111]: ESP32 · Zephyr
+          - paragraph [ref=e112]: Industrial solar dMRV, PCB design and clinical hardware
+        - generic [ref=e113]:
+          - generic [ref=e114]: ACADEMIC STANDING
+          - generic [ref=e115]: 4.44 / 5.00
+          - paragraph [ref=e116]: CGPA · B.Eng. Biomedical Engineering, University of Ilorin
+    - generic [ref=e117]:
+      - generic [ref=e118]:
+        - generic [ref=e119]:
+          - generic [ref=e120]: 01 // BUILD DIRECTION & ENGAGEMENT MATCHER
+          - heading "Choose the Build. See the Focus." [level=2] [ref=e121]
+        - paragraph [ref=e122]: Select an engagement track to inspect exact engineering deliverables, core hardware/software stack, and pre-configure your inquiry below.
+      - tablist "Select Build Direction" [ref=e123]:
+        - tab "TRACK 01 · OPS & AGENTS AI & Workflow Automation" [selected] [ref=e124] [cursor=pointer]:
+          - generic [ref=e125]: TRACK 01 · OPS & AGENTS
+          - generic [ref=e126]: AI & Workflow Automation
+        - tab "TRACK 02 · FLEET & TELEMETRY Industrial IoT & dMRV" [ref=e127] [cursor=pointer]:
+          - generic [ref=e128]: TRACK 02 · FLEET & TELEMETRY
+          - generic [ref=e129]: Industrial IoT & dMRV
+        - tab "TRACK 03 · FULL-TIME / R&D Embedded & Firmware Role" [ref=e130] [cursor=pointer]:
+          - generic [ref=e131]: TRACK 03 · FULL-TIME / R&D
+          - generic [ref=e132]: Embedded & Firmware Role
+        - tab "TRACK 04 · SILICON TO GERBER PCB & Medical Hardware" [ref=e133] [cursor=pointer]:
+          - generic [ref=e134]: TRACK 04 · SILICON TO GERBER
+          - generic [ref=e135]: PCB & Medical Hardware
+      - tabpanel [ref=e136]:
+        - generic [ref=e137]:
+          - generic [ref=e138]:
+            - generic [ref=e139]: AI OPERATIONS · N8N, MCP & CRAWL4AI
+            - heading "Autonomous Multi-Agent Workflows & Self-Hosted Data Pipelines" [level=3] [ref=e140]
+            - paragraph [ref=e141]: Production AI automation systems integrating n8n orchestration, Model Context Protocol (MCP) tool servers, Crawl4AI extraction, and self-hosted CRM/database infrastructure.
+            - generic [ref=e142]:
+              - link "View Matching Projects" [ref=e143] [cursor=pointer]:
+                - /url: "#projects"
+                - generic [aria-hidden] [ref=e145]: "->"
+              - link "Pre-Fill Full-Time Inquiry" [ref=e146] [cursor=pointer]:
+                - /url: "#contact"
+                - generic [aria-hidden] [ref=e148]: "->"
+          - generic [ref=e149]:
+            - generic [ref=e150]: KEY DELIVERABLES & PROOF
+            - list [ref=e151]:
+              - listitem [ref=e152]: Self-hosted Docker infrastructure running n8n, PostgreSQL, Crawl4AI, and Twenty CRM
+              - listitem [ref=e153]: Custom MCP server integrations connecting LLMs directly to internal tools and APIs
+              - listitem [ref=e154]: Conversational sales & checkout workflows (Telegram/WhatsApp + Paystack + automated email)
+              - listitem [ref=e155]: Automated B2B contact scraping, verification, deduplication, and scheduled cloud backups
+    - generic [ref=e156]:
+      - generic [ref=e157]:
+        - generic [ref=e158]:
+          - generic [ref=e159]: 02 // PROJECT ARCHIVE
+          - heading "AI Automation Systems & Engineering Builds" [level=2] [ref=e160]
+          - paragraph [ref=e161]: Showing 4 featured of 10 builds · All Projects
+        - group "Filter projects by discipline" [ref=e162]:
+          - button "All Projects (10)" [pressed] [ref=e163] [cursor=pointer]
+          - button "AI & Automation" [ref=e164] [cursor=pointer]
+          - button "Embedded & Industrial IoT" [ref=e165] [cursor=pointer]
+          - button "Biomedical & Edge AI" [ref=e166] [cursor=pointer]
+          - button "PCB & Hardware" [ref=e167] [cursor=pointer]
+      - generic [ref=e168]:
+        - article [ref=e169]:
+          - generic [ref=e170]:
+            - generic [ref=e171]:
+              - generic [ref=e172]: AI & Automation
+              - generic [ref=e173]: Self-Initiated Build
+            - heading "EcoMini AutoCloser (Conversational Commerce Engine)" [level=3] [ref=e174]
+            - paragraph [ref=e175]: End-to-end n8n assistant that answers inbound Telegram product questions, generates a Paystack checkout link, and dispatches order confirmation emails. A working demonstration of automated conversational selling.
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - generic [ref=e178]: n8n
+              - generic [ref=e179]: Telegram Bot API
+              - generic [ref=e180]: Paystack
+              - generic [ref=e181]: Gmail API
+              - generic [ref=e182]: Docker
+            - button "Inspect Architecture" [ref=e183] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e185]: "->"
+        - article [ref=e186]:
+          - generic [ref=e187]:
+            - generic [ref=e188]:
+              - generic [ref=e189]: AI & Automation
+              - generic [ref=e190]: Self-Initiated Build
+            - heading "Crawl4AI Lead Intelligence (Self-Hosted Twenty CRM Sync)" [level=3] [ref=e191]
+            - paragraph [ref=e192]: Automated B2B prospect research and ingestion pipeline combining Crawl4AI headless extraction, Google Places discovery, email verification and deduplication into a self-hosted Twenty CRM.
+          - generic [ref=e193]:
+            - generic [ref=e194]:
+              - generic [ref=e195]: Crawl4AI
+              - generic [ref=e196]: Twenty CRM
+              - generic [ref=e197]: PostgreSQL
+              - generic [ref=e198]: Python
+              - generic [ref=e199]: Docker
+              - generic [ref=e200]: rclone
+            - button "Inspect Architecture" [ref=e201] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e203]: "->"
+        - article [ref=e204]:
+          - generic [ref=e205]:
+            - generic [ref=e206]:
+              - generic [ref=e207]: AI & Automation
+              - generic [ref=e208]: Self-Initiated Build
+            - heading "Autonomous AI & Workflow Infrastructure (n8n · MCP · Docker)" [level=3] [ref=e209]
+            - paragraph [ref=e210]: "The self-hosted foundation underneath the automation work: n8n orchestration, custom Model Context Protocol tool servers, Crawl4AI scrapers and CI/CD release workflows running in Docker."
+          - generic [ref=e211]:
+            - generic [ref=e212]:
+              - generic [ref=e213]: n8n
+              - generic [ref=e214]: MCP Servers
+              - generic [ref=e215]: Crawl4AI
+              - generic [ref=e216]: Docker
+              - generic [ref=e217]: Python
+              - generic [ref=e218]: Cloudflare Tunnel
+            - button "Inspect Architecture" [ref=e219] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e221]: "->"
+        - article [ref=e222]:
+          - generic [ref=e223]:
+            - generic [ref=e224]:
+              - generic [ref=e225]: Embedded & Industrial IoT
+              - generic [ref=e226]: Professional Work
+            - heading "ecoWise Industrial Solar dMRV Platform (Vectar Energy)" [level=3] [ref=e227]
+            - paragraph [ref=e228]: Lead electrical and firmware engineering on an ESP32-S3 industrial solar monitoring platform built for digital Monitoring, Reporting and Verification (dMRV) across a multi-site solar fleet.
+          - generic [ref=e229]:
+            - generic [ref=e230]:
+              - generic [ref=e231]: ESP32-S3
+              - generic [ref=e232]: Zephyr RTOS
+              - generic [ref=e233]: FreeRTOS
+              - generic [ref=e234]: Modbus RTU
+              - generic [ref=e235]: SHA-256 OTA
+              - generic [ref=e236]: KiCad
+            - button "Inspect Architecture" [ref=e237] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e239]: "->"
+      - button "View All 10 Builds (+6 more)" [ref=e241] [cursor=pointer]
+    - generic [ref=e245]:
+      - generic [ref=e246]:
+        - generic [ref=e247]:
+          - generic [ref=e248]: 03 // DELIVERY LIFECYCLE
+          - heading "Five Moves. Two Materials." [level=2] [ref=e249]
+        - paragraph [ref=e250]: A physical product and an automated operation travel the same path, from hard constraints to something running in the field. Read both lanes, or isolate one.
+      - generic [ref=e251]:
+        - generic [ref=e252]:
+          - generic [ref=e253]: Hardware
+          - generic [ref=e255]: Automation
+        - group "Filter pipeline lanes" [ref=e257]:
+          - button "Both" [pressed] [ref=e258] [cursor=pointer]
+          - button "Hardware" [ref=e259] [cursor=pointer]
+          - button "Automation" [ref=e260] [cursor=pointer]
+      - generic [ref=e261]:
+        - generic [ref=e262]:
+          - generic [ref=e263]:
+            - generic [ref=e264]: "01"
+            - generic [ref=e265]: FRAME
+          - heading "Frame the constraints" [level=3] [ref=e266]
+          - generic [ref=e267]:
+            - paragraph [ref=e268]:
+              - generic [ref=e270]: Voltage, current and thermal limits, before a single trace is drawn.
+            - paragraph [ref=e271]:
+              - generic [ref=e273]: What the system must decide, and what it must never do.
+          - generic [ref=e274]: "Out: a spec you can build against"
+        - generic [ref=e275]:
+          - generic [ref=e276]:
+            - generic [ref=e277]: "02"
+            - generic [ref=e278]: ARCHITECT
+          - heading "Architect the parts" [level=3] [ref=e279]
+          - generic [ref=e280]:
+            - paragraph [ref=e281]:
+              - generic [ref=e283]: Schematic, isolation and memory map decided before the board exists.
+            - paragraph [ref=e284]:
+              - generic [ref=e286]: Workflow graph, tool contracts and the data schema between them.
+          - generic [ref=e287]: "Out: a design a stranger can review"
+        - generic [ref=e288]:
+          - generic [ref=e289]:
+            - generic [ref=e290]: "03"
+            - generic [ref=e291]: PROVE
+          - heading "Prove it breaks well" [level=3] [ref=e292]
+          - generic [ref=e293]:
+            - paragraph [ref=e294]:
+              - generic [ref=e296]: Fault-inject power loss until recovery becomes boring.
+            - paragraph [ref=e297]:
+              - generic [ref=e299]: Feed it bad data until it fails loudly, never silently.
+          - generic [ref=e300]: "Out: evidence, not a demo"
+        - generic [ref=e301]:
+          - generic [ref=e302]:
+            - generic [ref=e303]: "04"
+            - generic [ref=e304]: SHIP
+          - heading "Ship in stages" [level=3] [ref=e305]
+          - generic [ref=e306]:
+            - paragraph [ref=e307]:
+              - generic [ref=e309]: One site, then a cohort, then the fleet, with a way back at every step.
+            - paragraph [ref=e310]:
+              - generic [ref=e312]: Shadow the live traffic first, switch over once the output agrees.
+          - generic [ref=e313]: "Out: something running in the field"
+        - generic [ref=e314]:
+          - generic [ref=e315]:
+            - generic [ref=e316]: "05"
+            - generic [ref=e317]: OPERATE
+          - heading "Operate it for years" [level=3] [ref=e318]
+          - generic [ref=e319]:
+            - paragraph [ref=e320]:
+              - generic [ref=e322]: Signed updates, live telemetry, and no site visit to fix a line of code.
+            - paragraph [ref=e323]:
+              - generic [ref=e325]: Versioned changes, alerts on silence, and a log of every decision.
+          - generic [ref=e326]: "Out: uptime you can prove"
+    - generic [ref=e327]:
+      - generic [ref=e328]:
+        - generic [ref=e329]:
+          - generic [ref=e330]: 04 // HANDS-ON ENGINEERING SIMULATOR
+          - heading "Interactive Engineering Simulations" [level=2] [ref=e331]
+        - paragraph [ref=e332]: Walk through fault-tolerant bootloader rollback and dual-channel RS485/Modbus dMRV telemetry handling in your browser.
+      - note [ref=e333]:
+        - generic [ref=e334]: SIMULATION
+        - generic [ref=e335]: Everything below runs entirely in your browser. No hardware is connected. The OTA, rollback and telemetry behaviour shown is a scripted illustration of the real firmware design, not a live device feed.
+      - generic [ref=e336]:
+        - tablist "Engineering simulation modes" [ref=e337]:
+          - 'tab "Mode A: Secure OTA & Rollback Fault Simulator BOOTLOADER" [selected] [ref=e338] [cursor=pointer]':
+            - generic [ref=e339]: "Mode A: Secure OTA & Rollback Fault Simulator"
+            - generic [ref=e340]: BOOTLOADER
+          - 'tab "Mode B: Dual-Channel Solar dMRV & Edge Telemetry RS485 / NVS" [ref=e341] [cursor=pointer]':
+            - generic [ref=e342]: "Mode B: Dual-Channel Solar dMRV & Edge Telemetry"
+            - generic [ref=e343]: RS485 / NVS
+        - 'tabpanel "Mode A: Secure OTA & Rollback Fault Simulator BOOTLOADER" [ref=e344]':
+          - generic [ref=e345]:
+            - generic [ref=e346]:
+              - generic [ref=e347]:
+                - heading "Certificate-Verified OTA & Bootloader Recovery" [level=3] [ref=e348]
+                - paragraph [ref=e349]: Trigger a staged firmware update or inject mid-flash power loss / binary corruption to observe SHA-256 verification and automatic partition rollback.
+              - generic [ref=e350]:
+                - button "Normal Staged Rollout" [ref=e351] [cursor=pointer]
+                - button "Simulate Power Loss Mid-Flash" [ref=e352] [cursor=pointer]
+                - button "Inject Corrupted Binary" [ref=e353] [cursor=pointer]
+              - generic [ref=e354]:
+                - generic [ref=e355]: FLASH PARTITION TABLE (16MB NVS + DUAL OTA)
+                - generic [ref=e356]:
+                  - generic [ref=e357]:
+                    - generic [ref=e358]: "0x010000"
+                    - generic [ref=e359]: Factory
+                    - generic [ref=e360]: v1.0.0-rescue
+                  - generic [ref=e361]:
+                    - generic [ref=e362]: ACTIVE BOOT
+                    - generic [ref=e363]: OTA_0
+                    - generic [ref=e364]: v3.4.2-verified
+                  - generic [ref=e365]:
+                    - generic [ref=e366]: STANDBY SLOT
+                    - generic [ref=e367]: OTA_1
+                    - generic [ref=e368]: empty / idle
+              - generic [ref=e369]:
+                - generic [ref=e370]:
+                  - generic [ref=e371]: FLASH STREAM PROGRESS
+                  - generic [ref=e372]: 100% // READY
+                - generic [ref=e375]:
+                  - generic [ref=e376]:
+                    - generic [ref=e377]: "MANIFEST SHA-256:"
+                    - generic [ref=e378]: e3b0c44298fc1c149afbf4c8996fb924
+                  - generic [ref=e379]:
+                    - generic [ref=e380]: "COMPUTED DIGEST:"
+                    - generic [ref=e381]: e3b0c44298fc1c149afbf4c8996fb924 [MATCH]
+            - generic [ref=e382]:
+              - generic [ref=e383]:
+                - generic [ref=e384]: UART0 SERIAL CONSOLE (115200 BAUD)
+                - button "Clear Log" [ref=e385] [cursor=pointer]
+              - generic [ref=e386]:
+                - generic [ref=e387]: "[00:00.014] boot: ESP-ROM:esp32s3-20210327 | Zephyr RTOS v3.7"
+                - generic [ref=e388]: "[00:00.108] mcuboot: Image index=0, Swap type=none (booting OTA_0)"
+                - generic [ref=e389]: "[00:00.412] ota_mgr: Partition OTA_0 confirmed valid (SHA-256 OK)"
+                - generic [ref=e390]: "[00:01.020] modbus: DJSF1352 CH-A & CH-B polling active @ 9600bps"
+                - generic [ref=e391]: "[00:01.350] sys: Ready. Select an OTA test scenario on the left..."
+    - generic [ref=e392]:
+      - generic [ref=e393]:
+        - generic [ref=e394]:
+          - generic [ref=e395]: 05 // CAREER, ACADEMICS & CREDENTIALS
+          - heading "Experience & Education Timeline" [level=2] [ref=e396]
+        - tablist "Career and Education Sections" [ref=e397]:
+          - tab "Experience" [selected] [ref=e398] [cursor=pointer]
+          - tab "Education" [ref=e399] [cursor=pointer]
+          - tab "Certifications & Leadership" [ref=e400] [cursor=pointer]
+      - tabpanel "Experience" [ref=e401]:
+        - generic [ref=e402]:
+          - generic [ref=e403]:
+            - generic [ref=e404]: Nov 2025 – Present
+            - generic [ref=e405]: Innov8 Hub, Abuja
+          - heading "Lead Electrical & Embedded Systems Engineer · Vectar Energy" [level=3] [ref=e406]
+          - paragraph [ref=e407]: Sole tech representative in Vectar's 9-month All On Innovation Ecosystem Development Programme (AO-IEDP). Leading ESP32-S3 hardware V2/V3 architecture (1000V/500A DC sensing), Zephyr RTOS migration, certificate-verified OTA pipelines, BLE provisioning, and dMRV telemetry across 59 solar sites.
+        - generic [ref=e408]:
+          - generic [ref=e409]:
+            - generic [ref=e410]: Apr 2024 – Sep 2024 (6 Months)
+            - generic [ref=e411]: Ado-Ekiti, Nigeria
+          - heading "Clinical Engineering Intern · Ekiti State University Teaching Hospital" [level=3] [ref=e412]
+          - paragraph [ref=e413]: Installation, calibration, preventive maintenance, and electrical/functional safety checks on patient monitors, infusion pumps, and diagnostic systems across critical hospital units.
+        - generic [ref=e414]:
+          - generic [ref=e415]:
+            - generic [ref=e416]: Jul 2023 – Oct 2023 (4 Months)
+            - generic [ref=e417]: Ido-Ekiti, Nigeria
+          - heading "Biomedical Engineering Intern · Federal Teaching Hospital" [level=3] [ref=e418]
+          - paragraph [ref=e419]: Calibration, servicing, and readiness documentation for patient-care devices, ensuring clinical uptime and safety compliance.
+        - generic [ref=e420]:
+          - generic [ref=e421]:
+            - generic [ref=e422]: 2024 – Present
+            - generic [ref=e423]: Ilorin, Nigeria
+          - heading "Founder & Electronics Engineer · Smart Fix" [level=3] [ref=e424]
+          - paragraph [ref=e425]: Component-level diagnostics, hardware repair, and custom embedded prototyping for consumer and institutional electronics.
+    - generic [ref=e426]:
+      - generic [ref=e427]:
+        - generic [ref=e428]:
+          - generic [ref=e429]: 06 // CAPABILITY & TOOLCHAIN INDEX
+          - heading "Interactive Skills Matrix" [level=2] [ref=e430]
+        - generic [ref=e431]:
+          - generic [ref=e432]: Filter skills by keyword
+          - searchbox "Filter skills by keyword" [ref=e434]
+      - generic [ref=e437]:
+        - generic [ref=e438]:
+          - heading "EMBEDDED & RTOS" [level=3] [ref=e439]
+          - generic [ref=e440]:
+            - generic [ref=e441]: C / C++
+            - generic [ref=e442]: ESP32-S3 / ESP32-C3
+            - generic [ref=e443]: Zephyr RTOS
+            - generic [ref=e444]: FreeRTOS
+            - generic [ref=e445]: ESP-IDF
+            - generic [ref=e446]: MCUboot / OTA Rollback
+            - generic [ref=e447]: NVS Flash Storage
+            - generic [ref=e448]: STM32 / Raspberry Pi
+        - generic [ref=e449]:
+          - heading "PCB & POWER ELECTRONICS" [level=3] [ref=e450]
+          - generic [ref=e451]:
+            - generic [ref=e452]: KiCad Schematic & PCB
+            - generic [ref=e453]: 1000V/500A DC Sensing
+            - generic [ref=e454]: TPS2116 Power Mux
+            - generic [ref=e455]: PMOS Ideal Diode
+            - generic [ref=e456]: Mornsun Isolated DC-DC
+            - generic [ref=e457]: JLCPCB Gerber & BOM
+            - generic [ref=e458]: Analog Front-End (ECG/SpO2)
+        - generic [ref=e459]:
+          - heading "INDUSTRIAL & WIRELESS PROTOCOLS" [level=3] [ref=e460]
+          - generic [ref=e461]:
+            - generic [ref=e462]: Modbus RTU / RS485
+            - generic [ref=e463]: DJSF1352 DC Meters
+            - generic [ref=e464]: Encrypted BLE Passkey
+            - generic [ref=e465]: MQTT / HTTPS / TLS
+            - generic [ref=e466]: UART / SPI / I2C
+            - generic [ref=e467]: GSM SMS & Voice
+        - generic [ref=e468]:
+          - heading "EDGE AI & PYTHON" [level=3] [ref=e469]
+          - generic [ref=e470]:
+            - generic [ref=e471]: TinyML / TFLite Micro
+            - generic [ref=e472]: INT8 CNN Quantization
+            - generic [ref=e473]: Python
+            - generic [ref=e474]: Pandas / NumPy / SciPy
+            - generic [ref=e475]: Signal Processing
+            - generic [ref=e476]: Arrhythmia & IMU ML
+        - generic [ref=e477]:
+          - heading "AUTOMATION & DEVOPS" [level=3] [ref=e478]
+          - generic [ref=e479]:
+            - generic [ref=e480]: n8n Workflow Orchestration
+            - generic [ref=e481]: Model Context Protocol (MCP)
+            - generic [ref=e482]: Crawl4AI Structured Scrapers
+            - generic [ref=e483]: GitHub Actions CI/CD
+            - generic [ref=e484]: Docker Infrastructure
+            - generic [ref=e485]: SHA-256 Artifact Verification
+            - generic [ref=e486]: AWS IoT / dMRV Schemas
+    - generic [ref=e489]:
+      - generic [ref=e490]:
+        - generic [ref=e491]:
+          - generic [ref=e492]: 07 // WORK WITH ME
+          - heading "Direct Channels & Inquiry" [level=2] [ref=e493]
+          - paragraph [ref=e494]: Reach out immediately via WhatsApp or direct phone call for fast technical scoping, or generate a structured inquiry email below.
+        - generic [ref=e495]:
+          - link "Message on WhatsApp" [ref=e496] [cursor=pointer]:
+            - /url: https://wa.me/2349036644559?text=Hello%20Smart%20Ayomide%2C%20I'd%20like%20to%20discuss%20an%20engineering%20engagement.
+          - link "Call Directly" [ref=e500] [cursor=pointer]:
+            - /url: tel:+2349036644559
+        - generic [ref=e504]:
+          - generic [ref=e505]:
+            - generic [ref=e506]:
+              - generic [ref=e507]: EMAIL
+              - generic [ref=e508]: ayosmart129@gmail.com
+            - button "Copy" [ref=e509] [cursor=pointer]
+          - generic [ref=e510]:
+            - generic [ref=e511]:
+              - generic [ref=e512]: PHONE / WHATSAPP
+              - generic [ref=e513]: +234 903 664 4559
+            - button "Copy" [ref=e514] [cursor=pointer]
+          - generic [ref=e515]:
+            - generic [ref=e516]: LOCATION & TIMEZONE
+            - generic [ref=e517]: Abuja, Nigeria (GMT+1 / WAT)
+      - generic [ref=e518]:
+        - generic [ref=e519]:
+          - generic [ref=e520]: 1. SELECT ENGAGEMENT TRACK
+          - group "Select engagement type" [ref=e521]:
+            - button "Full-Time Role" [pressed] [ref=e522] [cursor=pointer]
+            - button "Embedded / PCB Consulting" [ref=e523] [cursor=pointer]
+            - button "AI Automation Build" [ref=e524] [cursor=pointer]
+        - generic [ref=e525]:
+          - generic [ref=e526]:
+            - generic [ref=e527]: 2. YOUR NAME / TEAM
+            - textbox "2. YOUR NAME / TEAM" [ref=e528]:
+              - /placeholder: e.g., Dr. Amina Bello / GridCore
+          - generic [ref=e529]:
+            - generic [ref=e530]: 3. YOUR RETURN EMAIL
+            - textbox "3. YOUR RETURN EMAIL" [ref=e531]:
+              - /placeholder: you@organization.com
+        - generic [ref=e532]:
+          - generic [ref=e533]: 4. TECHNICAL SCOPE / REQUIREMENTS
+          - textbox "4. TECHNICAL SCOPE / REQUIREMENTS" [ref=e534]:
+            - /placeholder: Briefly describe target hardware, RTOS/firmware requirements, PCB specs, or AI workflow goals...
+        - generic [ref=e535]:
+          - generic [ref=e536]: STRUCTURED INQUIRY PREVIEW
+          - generic [ref=e537]: "To: ayosmart129@gmail.com Subject: [Full-Time Role] Engineering Inquiry · [Your Name / Organization] Hello Smart Ayomide Ayodele, Engagement Track : Full-Time Role From : [Your Name / Organization] Return Email : [Your Return Email] Technical Scope: Interested in discussing AI automation, embedded systems, or PCB hardware collaboration. Best regards, [Your Name / Organization]"
+        - generic [ref=e538]:
+          - link "Open Pre-Formatted Mailto" [ref=e539] [cursor=pointer]:
+            - /url: mailto:ayosmart129@gmail.com?subject=%5BFull-Time%20Role%5D%20Engineering%20Inquiry%20%C2%B7%20%5BYour%20Name%20%2F%20Organization%5D&body=Hello%20Smart%20Ayomide%20Ayodele%2C%0A%0AEngagement%20Track%20%3A%20Full-Time%20Role%0AFrom%20%20%20%20%20%20%20%20%20%20%20%20%20%3A%20%5BYour%20Name%20%2F%20Organization%5D%0AReturn%20Email%20%20%20%20%20%3A%20%5BYour%20Return%20Email%5D%0A%0ATechnical%20Scope%3A%0AInterested%20in%20discussing%20AI%20automation%2C%20embedded%20systems%2C%20or%20PCB%20hardware%20collaboration.%0A%0ABest%20regards%2C%0A%5BYour%20Name%20%2F%20Organization%5D
+            - generic [aria-hidden] [ref=e541]: "->"
+          - link "Send Scope via WhatsApp" [ref=e542] [cursor=pointer]:
+            - /url: https://wa.me/2349036644559?text=Hello%20Smart%20Ayomide%20Ayodele%2C%0A%0AEngagement%20Track%20%3A%20Full-Time%20Role%0AFrom%20%20%20%20%20%20%20%20%20%20%20%20%20%3A%20%5BYour%20Name%20%2F%20Organization%5D%0AReturn%20Email%20%20%20%20%20%3A%20%5BYour%20Return%20Email%5D%0A%0ATechnical%20Scope%3A%0AInterested%20in%20discussing%20AI%20automation%2C%20embedded%20systems%2C%20or%20PCB%20hardware%20collaboration.%0A%0ABest%20regards%2C%0A%5BYour%20Name%20%2F%20Organization%5D
+            - generic [aria-hidden] [ref=e544]: "->"
+          - button "Copy Inquiry" [ref=e545] [cursor=pointer]
+  - contentinfo [ref=e546]:
+    - generic [ref=e547]:
+      - generic [ref=e548]: Smart Ayomide Ayodele · AI Automation Specialist
+      - generic [ref=e549]: Abuja, Nigeria · Built for Deterministic Clarity

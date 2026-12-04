@@ -1,0 +1,10 @@
+{
+  "theme": "dark",
+  "base": "",
+  "surface": "#121722",
+  "text": "#F1F5F9",
+  "sec": "#94A3B8",
+  "accent": "#10B981",
+  "amber": "#F59E0B",
+  "label": "Oscilloscope Dark"
+}

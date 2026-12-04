@@ -1,0 +1,26 @@
+{
+  "pressed": "true",
+  "lane": "automation",
+  "p": [
+    {
+      "cls": "pip-lane pip-lane-hardware flex gap-2 items-start",
+      "op": "1",
+      "disp": "flex"
+    },
+    {
+      "cls": "pip-lane pip-lane-automation flex gap-2 items-start",
+      "op": "1",
+      "disp": "flex"
+    },
+    {
+      "cls": "pip-lane pip-lane-hardware flex gap-2 items-start",
+      "op": "1",
+      "disp": "flex"
+    },
+    {
+      "cls": "pip-lane pip-lane-automation flex gap-2 items-start",
+      "op": "1",
+      "disp": "flex"
+    }
+  ]
+}

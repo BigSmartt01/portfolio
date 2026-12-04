@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "DIV",
+    "txt": "01\n            FRAME\n         ",
+    "attrs": "id=pipeline data-lane=both class=grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
+  }
+]
