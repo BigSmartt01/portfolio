@@ -4,3 +4,10 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# Scratch/debug artifacts
+.playwright-mcp/
+.impeccable/
+a-*.png
+critique-*.jpeg
+*.tmp.json
