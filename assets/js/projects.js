@@ -33,15 +33,15 @@ window.PORTFOLIO_PROJECTS = [
   /* ----------------------------- AI AUTOMATION ---------------------------- */
   {
     id: 'ecomini',
-    title: 'EcoMini AutoCloser',
-    subtitle: 'Conversational Commerce Engine',
+    title: 'Vectar Energy Sales Autocloser',
+    subtitle: 'Conversational Commerce',
     category: 'automation',
-    projectType: 'self-initiated',
-    status: 'Demonstration build',
+    projectType: 'professional',
+    status: 'Production system',
     shortDescription:
-      'End-to-end n8n assistant that answers inbound Telegram product questions, generates a Paystack checkout link, and dispatches order confirmation emails. A working demonstration of automated conversational selling.',
+      'End-to-end n8n assistant that answers inbound Telegram product questions, generates a Paystack checkout link, and dispatches order confirmation emails.',
     fullDescription:
-      'A self-initiated demonstration of conversational commerce: an n8n workflow that receives Telegram enquiries for the EcoMini solar generator, answers specification and pricing questions from a fixed product sheet, creates a Paystack checkout link, and sends confirmation email once payment is verified. It is not a paid client deployment and the figures shown are not claimed business results.',
+      'A production conversational commerce workflow for Vectar Energy: n8n receives Telegram enquiries for the EcoMini solar generator, answers specification and pricing questions from a fixed product sheet, creates a Paystack checkout link, and sends confirmation email once payment is verified.',
     technologies: ['n8n', 'Telegram Bot API', 'Paystack', 'Gmail API', 'Docker'],
     responsibilities: [
       'Designed the conversation state machine and product knowledge sheet',
@@ -67,7 +67,7 @@ window.PORTFOLIO_PROJECTS = [
     subtitle: 'Self-Hosted Twenty CRM Sync',
     category: 'automation',
     projectType: 'self-initiated',
-    status: 'Operating pipeline',
+    status: 'Reference architecture',
     shortDescription:
       'Automated B2B prospect research and ingestion pipeline combining Crawl4AI headless extraction, Google Places discovery, email verification and deduplication into a self-hosted Twenty CRM.',
     fullDescription:
@@ -96,8 +96,8 @@ window.PORTFOLIO_PROJECTS = [
     title: 'Autonomous AI & Workflow Infrastructure',
     subtitle: 'n8n · MCP · Docker',
     category: 'automation',
-    projectType: 'self-initiated',
-    status: 'Running environment',
+    projectType: 'professional',
+    status: 'Production system',
     shortDescription:
       'The self-hosted foundation underneath the automation work: n8n orchestration, custom Model Context Protocol tool servers, Crawl4AI scrapers and CI/CD release workflows running in Docker.',
     fullDescription:

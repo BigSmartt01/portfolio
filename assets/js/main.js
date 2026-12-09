@@ -65,15 +65,15 @@
     if (mode === 'light') {
       htmlEl.classList.add('light-theme');
       htmlEl.classList.remove('dark');
-      themeLabel.textContent = 'Datasheet Clean';
-      themeIndicator.style.backgroundColor = 'var(--accent-primary)';
-      themeToggleBtn.setAttribute('aria-pressed', 'true');
+      if (themeLabel) themeLabel.textContent = 'Datasheet Clean';
+      if (themeIndicator) themeIndicator.style.backgroundColor = 'var(--accent-primary)';
+      if (themeToggleBtn) themeToggleBtn.setAttribute('aria-pressed', 'true');
     } else {
       htmlEl.classList.remove('light-theme');
       htmlEl.classList.add('dark');
-      themeLabel.textContent = 'Oscilloscope Dark';
-      themeIndicator.style.backgroundColor = 'var(--accent-amber)';
-      themeToggleBtn.setAttribute('aria-pressed', 'false');
+      if (themeLabel) themeLabel.textContent = 'Oscilloscope Dark';
+      if (themeIndicator) themeIndicator.style.backgroundColor = 'var(--accent-amber)';
+      if (themeToggleBtn) themeToggleBtn.setAttribute('aria-pressed', 'false');
     }
     try { localStorage.setItem('smart_ayodele_theme', mode); } catch (_) {}
   }
@@ -83,10 +83,12 @@
     if (saved === 'light' || saved === 'dark') applyTheme(saved);
   } catch (_) {}
 
-  themeToggleBtn.addEventListener('click', () => {
-    const isLight = htmlEl.classList.contains('light-theme');
-    applyTheme(isLight ? 'dark' : 'light');
-  });
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const isLight = htmlEl.classList.contains('light-theme');
+      applyTheme(isLight ? 'dark' : 'light');
+    });
+  }
 
   /* --------------------------------------------------------------------------
      2. CLIPBOARD HELPER & TOAST FEEDBACK
@@ -95,6 +97,7 @@
   let toastTimeout = null;
 
   function showToast(message) {
+    if (!toastEl) return;
     toastEl.textContent = message;
     toastEl.classList.remove('hidden');
     clearTimeout(toastTimeout);
@@ -127,10 +130,14 @@
     }
   }
 
-  document.getElementById('nav-copy-email').addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
-  document.getElementById('hero-copy-email').addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
-  document.getElementById('contact-copy-email').addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
-  document.getElementById('contact-copy-phone').addEventListener('click', () => copyToClipboard(CONTACT.phoneDisplay, 'Phone'));
+  const navCopyEmail = document.getElementById('nav-copy-email');
+  const heroCopyEmail = document.getElementById('hero-copy-email');
+  const contactCopyEmail = document.getElementById('contact-copy-email');
+  const contactCopyPhone = document.getElementById('contact-copy-phone');
+  if (navCopyEmail) navCopyEmail.addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
+  if (heroCopyEmail) heroCopyEmail.addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
+  if (contactCopyEmail) contactCopyEmail.addEventListener('click', () => copyToClipboard(CONTACT.email, 'Email'));
+  if (contactCopyPhone) contactCopyPhone.addEventListener('click', () => copyToClipboard(CONTACT.phoneDisplay, 'Phone'));
 
   /* --------------------------------------------------------------------------
      3. MOBILE NAVIGATION DRAWER
@@ -264,11 +271,11 @@
   };
 
   const TYPE_LABELS = {
-    professional: 'Professional Work',
-    'self-initiated': 'Self-Initiated Build',
+    professional: 'Production System',
+    'self-initiated': 'Reference Architecture',
     academic: 'Academic Project',
-    prototype: 'Prototype',
-    engineering: 'Engineering Build'
+    prototype: 'Reference Architecture',
+    engineering: 'Production System'
   };
 
   const grid = document.getElementById('projects-grid');
@@ -279,7 +286,11 @@
   const toggleMoreLabel = document.getElementById('toggle-more-label');
   const toggleMoreIcon = document.getElementById('toggle-more-icon');
 
-  const PROJECTS = (window.PORTFOLIO_PROJECTS || []).filter((p) => p.visible !== false);
+  const PAGE_MODE = document.body.getAttribute('data-page') || 'ops';
+  const ALL_PROJECTS = (window.PORTFOLIO_PROJECTS || []).filter((p) => p.visible !== false);
+  const PROJECTS = PAGE_MODE === 'ops'
+    ? ALL_PROJECTS.filter((p) => p.category === 'automation')
+    : ALL_PROJECTS;
 
   let activeDomain = 'all';
   let showAllProjects = false;
@@ -327,6 +338,7 @@
   }
 
   function renderTabs() {
+    if (!tabsEl || PAGE_MODE === 'ops') return;
     const counts = { all: PROJECTS.length };
     Object.keys(CATEGORIES).forEach((key) => {
       if (key !== 'all') counts[key] = PROJECTS.filter((p) => p.category === key).length;
@@ -344,6 +356,7 @@
   }
 
   function renderProjects() {
+    if (!grid) return;
     let visible = 0;
     let domainMatches = 0;
 
@@ -358,19 +371,29 @@
       if (shouldShow) visible++;
     });
 
+    if (PAGE_MODE === 'ops') {
+      if (disclosureBar) disclosureBar.classList.add('hidden');
+      if (countEl) countEl.textContent = `${visible} AI automation system${visible === 1 ? '' : 's'}`;
+      return;
+    }
+
     if (activeDomain === 'all') {
-      disclosureBar.classList.remove('hidden');
-      toggleMoreBtn.setAttribute('aria-expanded', showAllProjects ? 'true' : 'false');
-      toggleMoreLabel.textContent = showAllProjects
-        ? `Show Featured View (${PROJECTS.filter((p) => p.featured).length} systems)`
-        : `View All ${PROJECTS.length} Builds (+${PROJECTS.length - PROJECTS.filter((p) => p.featured).length} more)`;
-      toggleMoreIcon.style.transform = showAllProjects ? 'rotate(180deg)' : 'rotate(0deg)';
-      countEl.textContent = showAllProjects
-        ? `Showing all ${visible} of ${PROJECTS.length} build${PROJECTS.length === 1 ? '' : 's'} · All Projects`
-        : `Showing ${visible} featured of ${PROJECTS.length} builds · All Projects`;
+      if (disclosureBar) disclosureBar.classList.remove('hidden');
+      if (toggleMoreBtn) toggleMoreBtn.setAttribute('aria-expanded', showAllProjects ? 'true' : 'false');
+      if (toggleMoreLabel) {
+        toggleMoreLabel.textContent = showAllProjects
+          ? `Show Featured View (${PROJECTS.filter((p) => p.featured).length} systems)`
+          : `View All ${PROJECTS.length} Builds (+${PROJECTS.length - PROJECTS.filter((p) => p.featured).length} more)`;
+      }
+      if (toggleMoreIcon) toggleMoreIcon.style.transform = showAllProjects ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (countEl) {
+        countEl.textContent = showAllProjects
+          ? `Showing all ${visible} of ${PROJECTS.length} build${PROJECTS.length === 1 ? '' : 's'} · All Projects`
+          : `Showing ${visible} featured of ${PROJECTS.length} builds · All Projects`;
+      }
     } else {
-      disclosureBar.classList.add('hidden');
-      countEl.textContent = `Showing ${visible} of ${domainMatches} matching build${domainMatches === 1 ? '' : 's'} · ${CATEGORIES[activeDomain]}`;
+      if (disclosureBar) disclosureBar.classList.add('hidden');
+      if (countEl) countEl.textContent = `Showing ${visible} of ${domainMatches} matching build${domainMatches === 1 ? '' : 's'} · ${CATEGORIES[activeDomain]}`;
     }
   }
 
@@ -382,6 +405,7 @@
   }
 
   function bindTabHandlers() {
+    if (!tabsEl) return;
     tabsEl.querySelectorAll('.domain-tab').forEach((tab) => {
       tab.addEventListener('click', () => selectDomain(tab.getAttribute('data-domain')));
     });
@@ -396,7 +420,7 @@
   let lastTrigger = null;
 
   function listBlock(label, items, accent) {
-    if (!items || !items.length) return '';
+    if (!Array.isArray(items) || !items.length) return '';
     return `
       <div class="py-4 border-t border-subtle">
         <div class="font-mono text-[11px] ${accent} font-semibold mb-2">${label}</div>
@@ -408,7 +432,7 @@
 
   function openProject(id) {
     const p = PROJECTS.find((x) => x.id === id);
-    if (!p) return;
+    if (!p || !archModal) return;
 
     lastTrigger = document.activeElement;
     archTitle.textContent = p.title + (p.subtitle ? ` · ${p.subtitle}` : '');
@@ -437,7 +461,7 @@
   }
 
   function closeArchModal() {
-    if (archModal.classList.contains('hidden')) return;
+    if (!archModal || archModal.classList.contains('hidden')) return;
     archModal.classList.add('hidden');
     archModal.classList.remove('flex');
     document.body.style.overflow = '';
@@ -448,23 +472,29 @@
   }
 
   function bindCardHandlers() {
+    if (!grid) return;
     grid.querySelectorAll('.inspect-btn').forEach((btn) => {
       btn.addEventListener('click', () => openProject(btn.getAttribute('data-project')));
     });
   }
 
-  toggleMoreBtn.addEventListener('click', () => {
-    showAllProjects = !showAllProjects;
-    renderProjects();
-  });
+  if (toggleMoreBtn) {
+    toggleMoreBtn.addEventListener('click', () => {
+      showAllProjects = !showAllProjects;
+      renderProjects();
+    });
+  }
 
-  bdFilterJump.addEventListener('click', () => {
-    selectDomain(bdFilterJump.getAttribute('data-jump-domain') || 'all');
-    document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
-  });
+  if (bdFilterJump) {
+    bdFilterJump.addEventListener('click', () => {
+      selectDomain(bdFilterJump.getAttribute('data-jump-domain') || 'all');
+      const projectsSection = document.getElementById('projects');
+      if (projectsSection) projectsSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
 
-  closeArchBtn.addEventListener('click', closeArchModal);
-  archModal.addEventListener('click', (e) => { if (e.target === archModal) closeArchModal(); });
+  if (closeArchBtn) closeArchBtn.addEventListener('click', closeArchModal);
+  if (archModal) archModal.addEventListener('click', (e) => { if (e.target === archModal) closeArchModal(); });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeArchModal();
     if (e.key === 'Tab' && !archModal.classList.contains('hidden')) {
@@ -478,7 +508,9 @@
   });
 
   /* ---- Initial render ---- */
-  grid.innerHTML = PROJECTS.map(cardHtml).join('');
+  if (grid && grid.getAttribute('data-static-projects') !== 'true') {
+    grid.innerHTML = PROJECTS.map(cardHtml).join('');
+  }
   renderTabs();
   bindTabHandlers();
   bindCardHandlers();
@@ -495,6 +527,7 @@
   /* --------------------------------------------------------------------------
      6. INTERACTIVE ENGINEERING SIMULATIONS (browser-only, no hardware)
   -------------------------------------------------------------------------- */
+  if (document.getElementById('testbench')) {
   const tbTabs = Array.from(document.querySelectorAll('.tb-tab'));
   const tbPanels = Array.from(document.querySelectorAll('.tb-panel'));
 
@@ -736,6 +769,101 @@
     dmrvFlag.className = 'text-lg font-bold accent-emerald mt-1';
     appendDmrvLog(`[NVS] Committed snapshot: ${nvsBaselineKwh.toLocaleString('en-US', { minimumFractionDigits: 1 })} kWh | CRC32 verified | dMRV packet queued.`, '#10B981');
   });
+  }
+
+  /* --------------------------------------------------------------------------
+     6b. OPERATIONAL & REVENUE LEAK CALCULATOR
+  -------------------------------------------------------------------------- */
+  const leakRoot = document.getElementById('leak-calc');
+  if (leakRoot) {
+    const CURRENCIES = {
+      NGN: {
+        hourly: 15000,
+        avgDefault: 150000,
+        avgMin: 10000,
+        avgMax: 2000000,
+        avgStep: 10000,
+        symbol: '₦',
+        avgLabel: 'Average deal / order value (NGN)',
+        labourNote: 'Labour is valued at ₦15,000 per hour. That is an assumption so you can sanity-check the hours line. Change the sliders; the naira follow.'
+      },
+      USD: {
+        hourly: 20,
+        avgDefault: 250,
+        avgMin: 20,
+        avgMax: 2000,
+        avgStep: 10,
+        symbol: '$',
+        avgLabel: 'Average deal / order value (USD)',
+        labourNote: 'Labour is valued at $20 per hour. That is an assumption so you can sanity-check the hours line. Change the sliders; the dollars follow.'
+      }
+    };
+
+    const hoursEl = document.getElementById('leak-hours');
+    const missedEl = document.getElementById('leak-missed');
+    const avgEl = document.getElementById('leak-avg');
+    const hoursVal = document.getElementById('leak-hours-val');
+    const missedVal = document.getElementById('leak-missed-val');
+    const avgVal = document.getElementById('leak-avg-val');
+    const avgLabel = document.getElementById('leak-avg-label');
+    const labourNote = document.getElementById('leak-labour-note');
+    const annualEl = document.getElementById('leak-annual');
+    const investEl = document.getElementById('leak-invest');
+    const paybackEl = document.getElementById('leak-payback');
+    const ccyBtns = Array.from(leakRoot.querySelectorAll('[data-ccy]'));
+    let currency = leakRoot.getAttribute('data-currency') === 'USD' ? 'USD' : 'NGN';
+
+    function fmtMoney(n, ccy) {
+      return CURRENCIES[ccy].symbol + Math.round(n).toLocaleString('en-US');
+    }
+
+    function applyCurrency(next, resetAvg) {
+      currency = next;
+      leakRoot.setAttribute('data-currency', currency);
+      const cfg = CURRENCIES[currency];
+      if (avgEl) {
+        avgEl.min = String(cfg.avgMin);
+        avgEl.max = String(cfg.avgMax);
+        avgEl.step = String(cfg.avgStep);
+        if (resetAvg) avgEl.value = String(cfg.avgDefault);
+      }
+      if (avgLabel) avgLabel.textContent = cfg.avgLabel;
+      if (labourNote) labourNote.textContent = cfg.labourNote;
+      ccyBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-ccy') === currency ? 'true' : 'false');
+      });
+      updateLeak();
+    }
+
+    function updateLeak() {
+      const cfg = CURRENCIES[currency];
+      const hours = Number(hoursEl.value) || 0;
+      const missed = Number(missedEl.value) || 0;
+      const avg = Number(avgEl.value) || 0;
+      if (hoursVal) hoursVal.textContent = hours + ' hrs';
+      if (missedVal) missedVal.textContent = String(missed);
+      if (avgVal) avgVal.textContent = fmtMoney(avg, currency);
+
+      const annual = hours * 52 * cfg.hourly + missed * 12 * avg;
+      const investLow = annual * 0.10;
+      const investHigh = annual * 0.20;
+      const midpoint = annual * 0.15;
+      const daily = annual / 365;
+      const paybackDays = daily > 0 ? Math.round(midpoint / daily) : 0;
+
+      if (annualEl) annualEl.textContent = fmtMoney(annual, currency);
+      if (investEl) investEl.textContent = fmtMoney(investLow, currency) + ' – ' + fmtMoney(investHigh, currency);
+      if (paybackEl) paybackEl.textContent = annual === 0 ? '—' : paybackDays + ' days';
+    }
+
+    [hoursEl, missedEl, avgEl].forEach((el) => {
+      if (el) el.addEventListener('input', updateLeak);
+    });
+    ccyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyCurrency(btn.getAttribute('data-ccy'), true));
+    });
+    applyCurrency(currency, false);
+  }
 
   /* --------------------------------------------------------------------------
      7. EXPERIENCE & EDUCATION TIMELINE TABS
@@ -767,24 +895,26 @@
   const skillGroups = Array.from(document.querySelectorAll('.skill-group'));
   const skillsEmpty = document.getElementById('skills-empty');
 
-  skillSearch.addEventListener('input', (e) => {
-    const q = e.target.value.toLowerCase().trim();
-    let visibleGroups = 0;
+  if (skillSearch) {
+    skillSearch.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      let visibleGroups = 0;
 
-    skillGroups.forEach((group) => {
-      const tags = Array.from(group.querySelectorAll('.skill-tag'));
-      let groupMatches = 0;
-      tags.forEach((tag) => {
-        const match = !q || tag.textContent.toLowerCase().includes(q);
-        tag.classList.toggle('hidden', !match);
-        if (match) groupMatches++;
+      skillGroups.forEach((group) => {
+        const tags = Array.from(group.querySelectorAll('.skill-tag'));
+        let groupMatches = 0;
+        tags.forEach((tag) => {
+          const match = !q || tag.textContent.toLowerCase().includes(q);
+          tag.classList.toggle('hidden', !match);
+          if (match) groupMatches++;
+        });
+        group.classList.toggle('hidden', groupMatches === 0);
+        if (groupMatches > 0) visibleGroups++;
       });
-      group.classList.toggle('hidden', groupMatches === 0);
-      if (groupMatches > 0) visibleGroups++;
-    });
 
-    skillsEmpty.classList.toggle('hidden', visibleGroups > 0);
-  });
+      if (skillsEmpty) skillsEmpty.classList.toggle('hidden', visibleGroups > 0);
+    });
+  }
 
   /* --------------------------------------------------------------------------
      9. STRUCTURED INQUIRY COMPOSER
@@ -812,9 +942,10 @@
   }
 
   function updateInquiryComposer() {
-    const sender = inqName.value.trim() || '[Your Name / Organization]';
-    const retEmail = inqEmail.value.trim() || '[Your Return Email]';
-    const scope = inqNotes.value.trim() || 'Interested in discussing AI automation, embedded systems, or PCB hardware collaboration.';
+    if (!inqPreview || !mailtoLink || !whatsappScopeLink) return '';
+    const sender = (inqName && inqName.value.trim()) || '[Your Name / Organization]';
+    const retEmail = (inqEmail && inqEmail.value.trim()) || '[Your Return Email]';
+    const scope = (inqNotes && inqNotes.value.trim()) || 'Interested in discussing AI automation, embedded systems, or PCB hardware collaboration.';
 
     const subject = `[${selectedTrack}] Engineering Inquiry · ${sender}`;
     const body = [
@@ -843,22 +974,28 @@
     });
   });
 
-  bdInquireJump.addEventListener('click', () => {
-    const track = bdInquireJump.getAttribute('data-set-track') || 'Full-Time Role';
-    selectEngagementTrack(track);
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  });
+  if (bdInquireJump) {
+    bdInquireJump.addEventListener('click', () => {
+      const track = bdInquireJump.getAttribute('data-set-track') || 'Full-Time Role';
+      selectEngagementTrack(track);
+      const contactSection = document.getElementById('contact');
+      if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
 
   [inqName, inqEmail, inqNotes].forEach((el) => {
-    el.addEventListener('input', updateInquiryComposer);
+    if (el) el.addEventListener('input', updateInquiryComposer);
   });
 
-  document.getElementById('btn-copy-inquiry').addEventListener('click', () => {
-    const formatted = updateInquiryComposer();
-    copyToClipboard(formatted, 'Structured Inquiry');
-  });
+  const copyInquiryBtn = document.getElementById('btn-copy-inquiry');
+  if (copyInquiryBtn) {
+    copyInquiryBtn.addEventListener('click', () => {
+      const formatted = updateInquiryComposer();
+      copyToClipboard(formatted, 'Structured Inquiry');
+    });
+  }
 
-  updateInquiryComposer();
+  if (inqPreview) updateInquiryComposer();
 
   /* --------------------------------------------------------------------------
      10. SYSTEMS TOPOLOGY: ONE GEOMETRY, TWO SYSTEMS
@@ -1025,8 +1162,9 @@
     }).join('');
   }
 
-  function listBlock(items) {
-    return `<ul>${(items || []).map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
+  function docListBlock(items) {
+    const list = Array.isArray(items) ? items : [];
+    return `<ul>${list.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
   }
 
   function docTokens(kind) {
@@ -1040,9 +1178,9 @@
       EXPERIENCE: experienceBlock(kind === 'resume' ? (j) => j.resumeBullets || 1 : kind === 'overview' ? 1 : 99),
       SKILLS: skillsBlock(kind),
       PROJECTS: projectsBlock(kind),
-      RESEARCH_ACHIEVEMENTS: listBlock(profile.research),
-      CERTIFICATIONS: listBlock(profile.certifications),
-      LEADERSHIP_ACTIVITIES: listBlock(profile.leadership),
+      RESEARCH_ACHIEVEMENTS: docListBlock(profile.research),
+      CERTIFICATIONS: docListBlock(profile.certifications),
+      LEADERSHIP_ACTIVITIES: docListBlock(profile.leadership),
       CAPABILITIES: skillsBlock('resume')
     };
     return tokens;

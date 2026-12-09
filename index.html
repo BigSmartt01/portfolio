@@ -3,322 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Ayomide Ayodele · AI Automation Specialist | n8n, AI Agents & Business Systems</title>
-  <meta name="description" content="AI automation specialist building n8n workflows, AI agents, MCP integrations and lead intelligence pipelines. Electrical and embedded systems engineer by background." />
-  <meta property="og:title" content="Smart Ayomide Ayodele · AI Automation Specialist" />
-  <meta property="og:description" content="n8n workflows, AI agents, MCP integrations, and the embedded engineering background behind them." />
+  <title>Smart Ayodele · AI Automation &amp; Business Operations Systems</title>
+  <meta name="description" content="Self-hosted n8n, AI agent, and workflow systems across sales, onboarding, invoicing, and reporting. Book a free 20-minute operational leak check." />
+  <meta property="og:title" content="Smart Ayodele · AI Automation &amp; Business Operations Systems" />
+  <meta property="og:description" content="Stop losing hours and customers to manual operations. Book a free 20-minute leak check." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230B0E14%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2713%27 font-weight=%27bold%27 fill=%27%2310B981%27 text-anchor=%27middle%27%3ESA%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/jpeg" href="assets/img/smart_automations_logo.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="templates/document.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Space Grotesk', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    :root {
-      /* Oscilloscope Dark (Default) */
-      --bg-primary: #0B0E14;
-      --bg-surface: #121722;
-      --bg-elevated: #19202E;
-      --bg-terminal: #080B10;
-      --text-primary: #F1F5F9;
-      --text-secondary: #94A3B8;
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --accent-primary: #10B981;      /* Emerald Telemetry */
-      --accent-primary-soft: rgba(16, 185, 129, 0.12);
-      --accent-primary-text: #062419;
-      --accent-amber: #F59E0B;        /* Oscilloscope Amber */
-      --accent-amber-soft: rgba(245, 158, 11, 0.12);
-      --accent-danger: #EF4444;
-      --danger-text: #F87171;         /* legible on elevated surfaces (4.6:1) */
-      --chip-tint: rgba(148, 163, 184, 0.10);
-      --grid-line: rgba(148, 163, 184, 0.045);
-      --nav-glass: rgba(11, 14, 20, 0.86);
-      --modal-backdrop: rgba(6, 9, 14, 0.82);
-      --hover-tint: rgba(241, 245, 249, 0.06);
-    }
-
-    html.light-theme {
-      /* Datasheet Clean */
-      --bg-primary: #F8FAFC;
-      --bg-surface: #FFFFFF;
-      --bg-elevated: #F1F5F9;
-      --bg-terminal: #0F172A;
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --border-subtle: rgba(15, 23, 42, 0.10);
-      --border-strong: rgba(15, 23, 42, 0.22);
-      --accent-primary: #0F766E;      /* Deep Teal */
-      --accent-primary-soft: rgba(15, 118, 110, 0.10);
-      --accent-primary-text: #FFFFFF;
-      --accent-amber: #D97706;        /* Warm Amber */
-      --accent-amber-soft: rgba(217, 119, 6, 0.10);
-      --accent-danger: #DC2626;
-      --danger-text: #B91C1C;
-      --chip-tint: rgba(15, 23, 42, 0.05);
-      --grid-line: rgba(15, 23, 42, 0.04);
-      --nav-glass: rgba(248, 250, 252, 0.90);
-      --modal-backdrop: rgba(15, 23, 42, 0.55);
-      --hover-tint: rgba(15, 23, 42, 0.05);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: 'Inter', sans-serif;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent-primary);
-      outline-offset: 2px;
-    }
-
-    /* Typographic wrapping: no orphaned words, no ragged single-word lines. */
-    h1, h2, h3, h4 {
-      text-wrap: balance;
-    }
-
-    p, li {
-      text-wrap: pretty;
-    }
-
-    /* Long-form prose stays in the 55-75 character measure. */
-    .measure {
-      max-width: 72ch;
-    }
-
-    /* Inline chips are labels: a tint and a hairline, never a third card layer. */
-    .chip-pill {
-      background-color: var(--chip-tint);
-      border: 1px solid var(--border-subtle);
-    }
-
-    /* Skill chips read as palette pills, not as another card layer. */
-    .skill-tag-pill {
-      background-color: var(--accent-primary-soft);
-      border: 1px solid var(--border-subtle);
-    }
-
-    html.light-theme .skill-tag-pill {
-      background-color: var(--bg-elevated);
-    }
-
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .surface-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .surface-elevated {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .text-secondary-custom {
-      color: var(--text-secondary);
-    }
-
-    .border-subtle {
-      border-color: var(--border-subtle);
-    }
-
-    .accent-emerald {
-      color: var(--accent-primary);
-    }
-
-    .accent-amber {
-      color: var(--accent-amber);
-    }
-
-    .bg-emerald-soft {
-      background-color: var(--accent-primary-soft);
-      border-color: var(--accent-primary);
-    }
-
-    .bg-amber-soft {
-      background-color: var(--accent-amber-soft);
-      border-color: var(--accent-amber);
-    }
-
-    .btn-primary {
-      background-color: var(--accent-primary);
-      color: var(--accent-primary-text);
-      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-      opacity: 0.94;
-    }
-
-    .btn-primary:disabled,
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-amber {
-      background-color: var(--accent-amber);
-      color: #0B0E14;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-amber:hover:not(:disabled) {
-      transform: translateY(-1px);
-      opacity: 0.94;
-    }
-
-    .nav-glass {
-      background-color: var(--nav-glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .hover-tint:hover {
-      background-color: var(--hover-tint);
-    }
-
-    .modal-backdrop {
-      background-color: var(--modal-backdrop);
-    }
-
-    /* Custom Sliders */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      cursor: pointer;
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      cursor: pointer;
-      border: none;
-    }
-
-    /* Systems topology state switcher */
-    .topo-state { opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
-    .topo-state.is-active { opacity: 1; }
-    .topo-tab { transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
-    .topo-tab[aria-selected="true"] { background-color: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); }
-    .topo-tab[aria-selected="false"] { background-color: transparent; color: var(--text-secondary); border: 1px solid transparent; }
-
-    /* Execution pipeline lanes */
-    .pip-lane { transition: opacity 0.22s ease; }
-    #pipeline[data-lane="hardware"] .pip-lane-automation,
-    #pipeline[data-lane="automation"] .pip-lane-hardware { opacity: 0.3; }
-    .pip-stage { transition: border-color 0.2s ease, transform 0.2s ease; }
-    .pip-stage:hover { border-color: var(--border-strong); }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition-duration: 0.01ms !important; }
-      .topo-state { transition: none; }
-    }
-  </style>
 </head>
-<body class="antialiased">
+<body class="antialiased" data-page="ops">
 
-  <!-- Skip Link -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary px-4 py-2 rounded-lg font-mono text-xs font-bold">
     Skip to Main Content
   </a>
 
-  <!-- Top Telemetry Bar -->
   <div class="border-b border-subtle text-[11px] font-mono py-1.5 px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2" style="background-color: var(--bg-surface);">
     <div class="flex items-center gap-3">
-      <span class="accent-emerald font-semibold">REV 2026.12</span>
+      <span class="accent-emerald font-semibold">AVAILABLE FOR SYSTEMS BUILDS</span>
       <span class="text-secondary-custom hidden sm:inline">|</span>
-      <span class="text-secondary-custom">REMOTE-FIRST · ASYNC-FRIENDLY</span>
+      <span class="text-secondary-custom">ABUJA, NIGERIA · REMOTE-FIRST</span>
     </div>
     <div class="hidden sm:flex items-center gap-3">
-      <span class="hidden md:inline text-secondary-custom">N8N · AI AGENTS · MCP · CRAWL4AI · ESP32 / ZEPHYR</span>
+      <span class="hidden md:inline text-secondary-custom">N8N · AI AGENTS · SALES · ONBOARDING · REPORTING</span>
       <span class="inline-flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+        <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-verified);"></span>
         <span>SYSTEMS READY</span>
       </span>
     </div>
   </div>
 
-  <!-- Sticky Navigation Bar -->
   <header class="sticky top-0 z-40 nav-glass">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 min-w-0">
-      <!-- Brand Identity -->
-      <a href="#hero" class="flex items-center gap-3 group shrink-0 min-w-0">
-        <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center font-mono font-bold text-xs">
-          <span class="accent-emerald">SA</span><span class="text-secondary-custom mx-0.5">/</span><span>EE</span>
-        </div>
+      <a href="#hero" class="flex items-center gap-3 group shrink-0 min-w-0" aria-label="Smart Ayodele home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/img/smart_automations_logo.jpeg" alt="" width="36" height="36" />
+        </span>
         <div class="hidden sm:block">
-          <div class="font-display font-bold text-sm tracking-tight leading-none">Smart Ayomide Ayodele</div>
-          <div class="font-mono text-[11px] text-secondary-custom mt-1">AI Automation &amp; Systems</div>
+          <div class="font-display font-bold text-sm tracking-tight leading-none">Smart Ayodele</div>
+          <div class="font-mono text-[11px] text-secondary-custom mt-1">AI Automation &amp; Ops Systems</div>
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
       <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-4 text-xs font-medium text-secondary-custom">
-        <a href="#build-direction" class="hover:text-current transition-colors">Engagement</a>
-        <a href="#projects" class="hover:text-current transition-colors">Projects</a>
-        <a href="#execution" class="hover:text-current transition-colors">Execution</a>
-        <a href="#testbench" class="hover:text-current transition-colors">Simulations</a>
-        <a href="#timeline" class="hover:text-current transition-colors">Experience</a>
-        <a href="#skills" class="hover:text-current transition-colors">Skills</a>
-        <a href="#contact" class="hover:text-current transition-colors">Contact</a>
+        <a href="#outcomes" class="hover:text-current transition-colors">Outcomes</a>
+        <a href="#calculator" class="hover:text-current transition-colors">Leak Calculator</a>
+        <a href="#projects" class="hover:text-current transition-colors">Systems</a>
+        <a href="#about" class="hover:text-current transition-colors">About</a>
+        <a href="#book" class="hover:text-current transition-colors">Book</a>
+        <a href="hardware.html" class="nav-quiet hover:text-current transition-colors">Hardware &amp; R&amp;D -&gt;</a>
       </nav>
 
-      <!-- Action Controls -->
       <div class="flex items-center gap-2">
-        <!-- Quick Copy Email -->
         <button id="nav-copy-email" type="button" aria-label="Copy ayosmart129@gmail.com" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-medium hover-tint inline-flex items-center gap-1.5" title="Copy ayosmart129@gmail.com">
           <svg class="w-3.5 h-3.5 accent-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -326,7 +66,6 @@
           <span class="hidden lg:inline whitespace-nowrap">Copy Email</span>
         </button>
 
-        <!-- Download / Print Brief -->
         <div class="relative" id="print-menu-wrap">
           <div class="flex items-stretch rounded-xl surface-elevated overflow-hidden">
             <button id="btn-print-brief" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="print-menu" class="pl-3 pr-2.5 py-2 font-mono text-[11px] font-medium hover-tint inline-flex items-center gap-1.5" title="Choose a document to print or save as PDF">
@@ -339,31 +78,19 @@
               </svg>
             </button>
           </div>
-
           <div id="print-menu" role="menu" aria-label="Choose document to print" class="hidden absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl surface-card shadow-xl p-1.5 z-50 font-mono text-xs">
-            <button type="button" role="menuitem" data-print="resume" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
-              <span class="font-semibold">Resume</span>
-              <span class="text-[11px] text-secondary-custom">1 page</span>
-            </button>
-            <button type="button" role="menuitem" data-print="cv" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
-              <span class="font-semibold">Curriculum Vitae</span>
-              <span class="text-[11px] text-secondary-custom">2 pages</span>
-            </button>
-            <div class="my-1 border-t border-subtle"></div>
             <button type="button" role="menuitem" data-print="overview" class="w-full text-left px-3 py-2.5 rounded-lg hover-tint flex items-center justify-between gap-3">
-              <span class="font-semibold">Portfolio Overview</span>
+              <span class="font-semibold">Capabilities Brief</span>
               <span class="text-[11px] text-secondary-custom">1 page</span>
             </button>
           </div>
         </div>
 
-        <!-- Theme Toggle -->
         <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch interface theme" class="px-3 py-2 rounded-xl surface-elevated font-mono text-[11px] font-semibold hover-tint inline-flex items-center gap-2 whitespace-nowrap">
           <span id="theme-indicator" class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--accent-amber);"></span>
           <span id="theme-label" class="hidden lg:inline">Oscilloscope Dark</span>
         </button>
 
-        <!-- Mobile Menu Button -->
         <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer" class="xl:hidden p-2 rounded-xl surface-elevated hover-tint">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -372,301 +99,238 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <nav id="mobile-drawer" aria-label="Mobile Navigation" class="hidden xl:hidden border-t border-subtle px-4 py-3 space-y-1 text-xs font-mono" style="background-color: var(--bg-surface);">
-      <a href="#build-direction" class="block px-3 py-2 rounded-lg hover-tint">01. Build Direction &amp; Engagement Matcher</a>
-      <a href="#projects" class="block px-3 py-2 rounded-lg hover-tint">02. Proof-Backed Engineering Projects</a>
-      <a href="#execution" class="block px-3 py-2 rounded-lg hover-tint">03. Five-Move Delivery Lifecycle</a>
-      <a href="#testbench" class="block px-3 py-2 rounded-lg hover-tint">04. Interactive Engineering Simulations</a>
-      <a href="#timeline" class="block px-3 py-2 rounded-lg hover-tint">05. Experience, Education &amp; Credentials</a>
-      <a href="#skills" class="block px-3 py-2 rounded-lg hover-tint">06. Interactive Skills Matrix</a>
-      <a href="#contact" class="block px-3 py-2 rounded-lg hover-tint">07. Work With Me / WhatsApp &amp; Inquiry</a>
+      <a href="#outcomes" class="block px-3 py-2 rounded-lg hover-tint">Outcomes</a>
+      <a href="#calculator" class="block px-3 py-2 rounded-lg hover-tint">Leak Calculator</a>
+      <a href="#projects" class="block px-3 py-2 rounded-lg hover-tint">Production Systems</a>
+      <a href="#about" class="block px-3 py-2 rounded-lg hover-tint">About</a>
+      <a href="#book" class="block px-3 py-2 rounded-lg hover-tint">Book a Leak Check</a>
+      <a href="hardware.html" class="block px-3 py-2 rounded-lg hover-tint">Hardware &amp; R&amp;D -&gt;</a>
     </nav>
   </header>
 
   <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-8">
 
-    <!-- 1. HERO SECTION -->
     <section id="hero" class="py-12 md:py-20 border-b border-subtle">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:items-start">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-card font-mono text-xs">
-            <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
-            <span>Open to AI Automation, n8n &amp; AI Agent Builds</span>
-          </div>
-
-          <div class="space-y-3">
-            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.06]">
-              Smart Ayomide Ayodele
-            </h1>
-            <p class="font-display font-semibold text-lg sm:text-xl accent-emerald">
-              AI Automation Specialist · n8n, AI Agents &amp; Business Systems
-            </p>
-            <p class="font-mono text-xs text-secondary-custom">
-              Electrical &amp; embedded systems engineer by background
-            </p>
-          </div>
-
-          <p class="text-base sm:text-lg text-secondary-custom leading-relaxed max-w-2xl">
-            I build the automation layer small businesses run on: n8n workflows, AI agents and MCP integrations that answer customers, qualify leads, and move data between the tools you already pay for. Behind that sits a grounding in electrical and embedded engineering, so the systems I automate are ones I understand all the way down to the sensor.
-          </p>
-
-          <!-- Primary CTAs -->
-          <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
-            <a href="#testbench" class="btn-primary px-5 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
-              <span>See Automation Builds</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-            <a href="#projects" class="px-5 py-3 rounded-xl surface-card font-semibold text-sm hover-tint inline-flex items-center gap-2">
-              <span>Browse All Projects</span>
-            </a>
-            <a href="https://wa.me/2349036644559?text=Hello%20Smart%20Ayomide%2C%20I%20reviewed%20your%20engineering%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity." target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl surface-elevated font-mono text-xs font-semibold accent-emerald hover-tint inline-flex items-center gap-2">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              <span>WhatsApp Direct</span>
-            </a>
-          </div>
-
-          <!-- Direct Links & Contact Bar -->
-          <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs font-mono text-secondary-custom">
-            <button type="button" id="hero-copy-email" class="inline-flex items-center gap-2 hover:text-current transition-colors">
-              <svg class="w-4 h-4 accent-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <span data-contact="email">ayosmart129@gmail.com</span>
-            </button>
-
-            <a href="tel:+2349036644559" class="inline-flex items-center gap-2 hover:text-current transition-colors">
-              <svg class="w-4 h-4 accent-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              <span data-contact="phone">+234 903 664 4559</span>
-            </a>
-
-            <a href="https://github.com/BigSmartt01" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-current transition-colors">
-              <svg class="w-4 h-4 accent-emerald" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>github.com/BigSmartt01</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/bigsmartt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-current transition-colors">
-              <svg class="w-4 h-4 accent-amber" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              <span>linkedin.com/in/bigsmartt</span>
-            </a>
-          </div>
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-card font-mono text-xs">
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-verified);"></span>
+          <span>AI Automation &amp; Business Operations Systems</span>
         </div>
 
-        <!-- Right Schematic Overview Card -->
-        <div class="lg:col-span-5">
-          <div class="surface-card rounded-2xl p-6 space-y-4" id="topology-card">
-            <div class="flex items-center justify-between font-mono text-xs pb-3 border-b border-subtle">
-              <span class="text-secondary-custom">SYSTEMS TOPOLOGY</span>
-              <span id="topo-state-label" class="accent-amber font-semibold">EMBEDDED</span>
-            </div>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.06]">
+          Stop losing hours and customers to manual operations.
+        </h1>
 
-            <!-- State Switcher -->
-            <div role="tablist" aria-label="Topology view" class="grid grid-cols-2 gap-1 p-1 rounded-xl no-print" style="background-color: var(--bg-elevated);">
-              <button type="button" role="tab" aria-selected="true" data-topo="embedded" class="topo-tab py-1.5 rounded-lg font-mono text-[11px] font-semibold">Embedded</button>
-              <button type="button" role="tab" aria-selected="false" data-topo="automation" class="topo-tab py-1.5 rounded-lg font-mono text-[11px] font-semibold">Automation</button>
-            </div>
-
-            <!-- Theme-Reactive Block Diagram: one geometry, two systems -->
-            <svg viewBox="0 0 360 215" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Systems topology: embedded sensing or AI automation, from input to action">
-              <rect x="6" y="6" width="348" height="203" rx="12" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="4 4"/>
-
-              <!-- STATE: EMBEDDED -->
-              <g class="topo-state is-active" data-state="embedded">
-                <rect x="20" y="52" width="104" height="76" rx="10" style="fill: var(--accent-amber-soft); stroke: var(--accent-amber);" stroke-width="1.4"/>
-                <text x="30" y="76" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="10" font-weight="700">Energy field</text>
-                <text x="30" y="92" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.82">1000 V · 500 A</text>
-                <text x="30" y="106" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.66">DC metering</text>
-
-                <path d="M126 90 H146" style="stroke: var(--accent-amber);" stroke-width="1.4"/>
-                <circle cx="146" cy="90" r="2.6" style="fill: var(--accent-amber);"/>
-
-                <rect x="146" y="36" width="98" height="108" rx="12" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.4"/>
-                <text x="156" y="62" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Controller</text>
-                <text x="156" y="80" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.86">senses · decides</text>
-                <text x="156" y="94" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.86">local decisions</text>
-                <text x="156" y="112" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="8" opacity="0.9">survives power loss</text>
-
-                <path d="M244 90 H264" style="stroke: var(--accent-primary);" stroke-width="1.5"/>
-                <circle cx="264" cy="90" r="2.6" style="fill: var(--accent-primary);"/>
-
-                <rect x="264" y="52" width="76" height="76" rx="10" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.3"/>
-                <text x="272" y="76" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Fleet</text>
-                <text x="272" y="92" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">signed</text>
-                <text x="272" y="104" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">telemetry</text>
-
-                <path d="M195 144 V158" style="stroke: var(--accent-primary);" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
-                <rect x="142" y="158" width="106" height="26" rx="13" style="fill: var(--bg-elevated); stroke: var(--border-subtle);" stroke-width="1"/>
-                <text x="195" y="175" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.75">59 sites reporting</text>
-              </g>
-
-              <!-- STATE: AUTOMATION -->
-              <g class="topo-state" data-state="automation">
-                <rect x="20" y="52" width="104" height="76" rx="10" style="fill: var(--accent-primary-soft); stroke: var(--accent-primary);" stroke-width="1.4"/>
-                <text x="30" y="76" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="10" font-weight="700">Inbound</text>
-                <text x="30" y="92" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.82">forms · chats</text>
-                <text x="30" y="106" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.66">leads · quotes</text>
-
-                <path d="M126 90 H146" style="stroke: var(--accent-primary);" stroke-width="1.4"/>
-                <circle cx="146" cy="90" r="2.6" style="fill: var(--accent-primary);"/>
-
-                <rect x="146" y="36" width="98" height="108" rx="12" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.4"/>
-                <text x="156" y="62" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Agent runtime</text>
-                <text x="156" y="80" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.86">reads · decides</text>
-                <text x="156" y="94" fill="currentColor" font-family="JetBrains Mono" font-size="8.5" opacity="0.86">calls your tools</text>
-                <text x="156" y="112" style="fill: var(--accent-primary);" font-family="JetBrains Mono" font-size="8" opacity="0.9">runs unattended</text>
-
-                <path d="M244 90 H264" style="stroke: var(--accent-amber);" stroke-width="1.5"/>
-                <circle cx="264" cy="90" r="2.6" style="fill: var(--accent-amber);"/>
-
-                <rect x="264" y="52" width="76" height="76" rx="10" style="fill: var(--bg-elevated); stroke: var(--border-strong);" stroke-width="1.3"/>
-                <text x="272" y="76" style="fill: var(--accent-amber);" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Action</text>
-                <text x="272" y="92" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">CRM · sheets</text>
-                <text x="272" y="104" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.8">WhatsApp</text>
-
-                <path d="M195 144 V158" style="stroke: var(--accent-amber);" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
-                <rect x="142" y="158" width="106" height="26" rx="13" style="fill: var(--bg-elevated); stroke: var(--border-subtle);" stroke-width="1"/>
-                <text x="195" y="175" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="8" opacity="0.75">your current stack</text>
-              </g>
-            </svg>
-
-            <p id="topo-caption" class="font-mono text-[12px] text-secondary-custom leading-relaxed">ESP32 · Zephyr · certificate-verified OTA</p>
-
-            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-subtle font-mono text-xs">
-              <div>
-                <div class="text-[11px] text-secondary-custom">CURRENT ROLE</div>
-                <div class="font-semibold mt-0.5">Lead EE &amp; Embedded, Vectar</div>
-              </div>
-              <div>
-                <div class="text-[11px] text-secondary-custom">ENGAGEMENT MODEL</div>
-                <div class="font-semibold mt-0.5">Remote-first · async</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Key Metrics Strip -->
-      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="surface-card rounded-2xl p-5">
-          <div class="font-mono text-[11px] text-secondary-custom">AUTOMATION STACK</div>
-          <div class="font-display font-bold text-2xl leading-tight text-balance accent-emerald mt-1">n8n · MCP · Docker</div>
-          <p class="text-xs text-secondary-custom mt-1.5">Self-hosted workflows, tool servers and lead pipelines</p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-5">
-          <div class="font-mono text-[11px] text-secondary-custom">CONVERSATIONAL COMMERCE</div>
-          <div class="font-display font-bold text-2xl leading-tight text-balance accent-amber mt-1">Telegram &rarr; Paystack</div>
-          <p class="text-xs text-secondary-custom mt-1.5">Enquiry to checkout handled by an n8n workflow</p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-5">
-          <div class="font-mono text-[11px] text-secondary-custom">ENGINEERING BACKGROUND</div>
-          <div class="font-display font-bold text-2xl leading-tight text-balance accent-emerald mt-1">ESP32 · Zephyr</div>
-          <p class="text-xs text-secondary-custom mt-1.5">Industrial solar dMRV, PCB design and clinical hardware</p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-5">
-          <div class="font-mono text-[11px] text-secondary-custom">ACADEMIC STANDING</div>
-          <div class="font-display font-bold text-2xl leading-tight text-balance accent-amber mt-1">4.44 / 5.00</div>
-          <p class="text-xs text-secondary-custom mt-1.5">CGPA · B.Eng. Biomedical Engineering, University of Ilorin</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. BUILD DIRECTION / ENGAGEMENT MATCHER -->
-    <section id="build-direction" class="py-16 md:py-20 border-b border-subtle">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-        <div>
-          <div class="font-mono text-xs accent-amber tracking-wider mb-2">01 // BUILD DIRECTION &amp; ENGAGEMENT MATCHER</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Choose the Build. See the Focus.</h2>
-        </div>
-        <p class="text-sm text-secondary-custom max-w-md">
-          Select an engagement track to inspect exact engineering deliverables, core hardware/software stack, and pre-configure your inquiry below.
+        <p class="text-base sm:text-lg text-secondary-custom leading-relaxed measure">
+          I engineer self-hosted n8n, AI agent, and workflow systems across sales, onboarding, invoicing, and reporting, built on lean infrastructure you own. Book a 20-minute call and leave with the 3 operational leaks costing you the most.
         </p>
-      </div>
 
-      <!-- Direction Selector Pills -->
-      <div role="tablist" aria-label="Select Build Direction" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-        <button type="button" role="tab" aria-selected="true" aria-controls="bd-panel" data-bd="ai" class="bd-tab p-4 rounded-2xl btn-primary text-left transition-all">
-          <div class="font-mono text-[11px] opacity-85">TRACK 01 · OPS &amp; AGENTS</div>
-          <div class="font-display font-bold text-lg leading-snug mt-1">AI &amp; Workflow Automation</div>
-        </button>
+        <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+          <a href="#book" class="btn-primary px-5 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+            <span>Book a Free 20-Min Leak Check</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="https://wa.me/2349036644559?text=Hello%20Smart%2C%20I%20reviewed%20your%20ops%20systems%20and%20want%20a%2020-minute%20leak%20check." target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl surface-elevated font-mono text-xs font-semibold accent-emerald hover-tint inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span>WhatsApp Direct</span>
+          </a>
+        </div>
 
-        <button type="button" role="tab" aria-selected="false" aria-controls="bd-panel" data-bd="iot" class="bd-tab p-4 rounded-2xl surface-card text-left hover-tint transition-all">
-          <div class="font-mono text-[11px] text-secondary-custom">TRACK 02 · FLEET &amp; TELEMETRY</div>
-          <div class="font-display font-bold text-lg leading-snug mt-1">Industrial IoT &amp; dMRV</div>
-        </button>
-
-        <button type="button" role="tab" aria-selected="false" aria-controls="bd-panel" data-bd="role" class="bd-tab p-4 rounded-2xl surface-card text-left hover-tint transition-all">
-          <div class="font-mono text-[11px] text-secondary-custom">TRACK 03 · FULL-TIME / R&amp;D</div>
-          <div class="font-display font-bold text-lg leading-snug mt-1">Embedded &amp; Firmware Role</div>
-        </button>
-
-        <button type="button" role="tab" aria-selected="false" aria-controls="bd-panel" data-bd="pcb" class="bd-tab p-4 rounded-2xl surface-card text-left hover-tint transition-all">
-          <div class="font-mono text-[11px] text-secondary-custom">TRACK 04 · SILICON TO GERBER</div>
-          <div class="font-display font-bold text-lg leading-snug mt-1">PCB &amp; Medical Hardware</div>
-        </button>
-      </div>
-
-      <!-- Active Direction Focus Panel -->
-      <div id="bd-panel" role="tabpanel" class="surface-card rounded-2xl p-6 sm:p-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="inline-flex items-center gap-2 font-mono text-xs accent-emerald font-semibold tracking-wider" id="bd-badge">
-              AI OPERATIONS · N8N, MCP &amp; CRAWL4AI
-            </div>
-            <h3 id="bd-title" class="font-display font-bold text-2xl text-balance">
-              Autonomous Multi-Agent Workflows &amp; Self-Hosted Data Pipelines
-            </h3>
-            <p id="bd-desc" class="text-sm sm:text-base text-secondary-custom leading-relaxed measure">
-              Production AI automation systems integrating n8n orchestration, Model Context Protocol (MCP) tool servers, Crawl4AI extraction, and self-hosted CRM/database infrastructure.
-            </p>
-            <div class="pt-2 flex flex-wrap gap-3 no-print">
-              <a id="bd-filter-jump" href="#projects" data-jump-domain="automation" class="px-4 py-2.5 rounded-xl surface-elevated font-mono text-xs font-semibold accent-emerald hover-tint inline-flex items-center gap-2">
-                <span id="bd-filter-label">View Matching Projects</span>
-                <span aria-hidden="true">-&gt;</span>
-              </a>
-              <a id="bd-inquire-jump" href="#contact" data-set-track="Full-Time Role" class="btn-primary px-4 py-2.5 rounded-xl font-mono text-xs font-bold inline-flex items-center gap-2">
-                <span id="bd-inquire-label">Pre-Fill Full-Time Inquiry</span>
-                <span aria-hidden="true">-&gt;</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 lg:border-l lg:border-subtle lg:pl-8 space-y-3">
-            <div class="font-mono text-xs accent-amber font-bold tracking-wider">KEY DELIVERABLES &amp; PROOF</div>
-            <ul id="bd-deliverables" class="space-y-2.5 text-xs sm:text-sm text-secondary-custom list-disc list-inside">
-              <li>Self-hosted Docker infrastructure running n8n, PostgreSQL, Crawl4AI, and Twenty CRM</li>
-              <li>Custom MCP server integrations connecting LLMs directly to internal tools and APIs</li>
-              <li>Conversational sales &amp; checkout workflows (Telegram/WhatsApp + Paystack + automated email)</li>
-              <li>Automated B2B contact scraping, verification, deduplication, and scheduled cloud backups</li>
-            </ul>
-          </div>
+        <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs font-mono text-secondary-custom">
+          <button type="button" id="hero-copy-email" class="inline-flex items-center gap-2 hover:text-current transition-colors">
+            <span data-contact="email">ayosmart129@gmail.com</span>
+          </button>
+          <a href="tel:+2349036644559" class="inline-flex items-center gap-2 hover:text-current transition-colors">
+            <span data-contact="phone">+234 903 664 4559</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 3. PROJECT ARCHIVE (rendered from assets/js/projects.js) -->
+    <section id="outcomes" class="py-16 md:py-20 border-b border-subtle">
+      <div class="mb-8">
+        <div class="font-mono text-xs accent-amber tracking-wider mb-2">01 // PRODUCTION SYSTEMS &amp; REFERENCE ARCHITECTURES</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Before vs after, in the work that pays.</h2>
+        <p class="text-sm text-secondary-custom mt-3 max-w-2xl">Sales, onboarding, invoicing, and reporting. The same reliability bar used on a 59-site industrial fleet, applied to the operations that leak money when they stay manual.</p>
+      </div>
+
+      <div class="ba-grid">
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-4">
+          <div class="font-mono text-[11px] accent-emerald font-semibold">24/7 SALES &amp; INSTANT QUOTING</div>
+          <h3 class="font-display font-bold text-xl leading-snug">Vectar Energy Autocloser</h3>
+          <div class="space-y-3 text-sm text-secondary-custom leading-relaxed">
+            <p><span class="font-semibold text-[color:var(--text-primary)]">Before.</span> Late-night WhatsApp and Telegram enquiries sit until morning.</p>
+            <p><span class="font-semibold text-[color:var(--text-primary)]">After.</span> AI qualification, instant Paystack checkout, and CRM sync in under 90 seconds.</p>
+          </div>
+        </article>
+
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-4">
+          <div class="font-mono text-[11px] accent-amber font-semibold">CLIENT ONBOARDING &amp; INVOICE APPROVALS</div>
+          <h3 class="font-display font-bold text-xl leading-snug">Smart intake to live ledger</h3>
+          <div class="space-y-3 text-sm text-secondary-custom leading-relaxed">
+            <p><span class="font-semibold text-[color:var(--text-primary)]">Before.</span> Chasing signatures, emails, and manual approvals.</p>
+            <p><span class="font-semibold text-[color:var(--text-primary)]">After.</span> One intake form triggers contracts, Slack/WhatsApp alerts, and live ledger updates.</p>
+          </div>
+        </article>
+
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-4">
+          <div class="font-mono text-[11px] accent-emerald font-semibold">AUTOMATED REPORTING &amp; DATA PIPELINES</div>
+          <h3 class="font-display font-bold text-xl leading-snug">One dashboard you own</h3>
+          <div class="space-y-3 text-sm text-secondary-custom leading-relaxed">
+            <p><span class="font-semibold text-[color:var(--text-primary)]">Before.</span> Hours of weekly copy-paste across spreadsheets and tools.</p>
+            <p><span class="font-semibold text-[color:var(--text-primary)]">After.</span> Self-hosted Docker/n8n pipelines syncing into one live dashboard, with no bloated monthly SaaS fees.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="calculator" class="py-16 md:py-20 border-b border-subtle">
+      <div class="mb-8">
+        <div class="font-mono text-xs accent-emerald tracking-wider mb-2">02 // OPERATIONAL &amp; REVENUE LEAK CALCULATOR</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">What those leaks cost this year.</h2>
+        <p class="text-sm text-secondary-custom mt-3 max-w-2xl">Three sliders. Lost team hours plus missed enquiries. The investment range is 10 to 20 percent of the annual leak. Payback is that midpoint divided by daily leak.</p>
+      </div>
+
+      <div id="leak-calc" class="surface-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8" data-currency="NGN">
+        <div class="lg:col-span-12 flex flex-wrap items-center justify-between gap-3">
+          <span class="font-mono text-[11px] text-secondary-custom">OUTPUT CURRENCY</span>
+          <div class="currency-toggle" role="group" aria-label="Currency">
+            <button type="button" id="leak-ccy-ngn" data-ccy="NGN" aria-pressed="true">NGN (₦)</button>
+            <button type="button" id="leak-ccy-usd" data-ccy="USD" aria-pressed="false">USD ($)</button>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-2">
+              <label for="leak-hours">Weekly manual ops hours</label>
+              <span id="leak-hours-val" class="accent-signal font-semibold leak-stat">12 hrs</span>
+            </div>
+            <input id="leak-hours" type="range" min="0" max="40" step="1" value="12" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-2">
+              <label for="leak-missed">Missed enquiries / month</label>
+              <span id="leak-missed-val" class="accent-amber font-semibold leak-stat">20</span>
+            </div>
+            <input id="leak-missed" type="range" min="0" max="200" step="1" value="20" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-2">
+              <label for="leak-avg" id="leak-avg-label">Average deal / order value (NGN)</label>
+              <span id="leak-avg-val" class="accent-signal font-semibold leak-stat">₦150,000</span>
+            </div>
+            <input id="leak-avg" type="range" min="10000" max="2000000" step="10000" value="150000" />
+          </div>
+          <p id="leak-labour-note" class="font-mono text-[11px] text-secondary-custom">Labour is valued at ₦15,000 per hour. That is an assumption so you can sanity-check the hours line. Change the sliders; the naira follow.</p>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4 lg:border-l lg:border-subtle lg:pl-8">
+          <div>
+            <div class="font-mono text-[11px] text-secondary-custom">ESTIMATED ANNUAL LOSS</div>
+            <div id="leak-annual" class="font-display font-bold text-3xl leak-stat mt-1">₦45,360,000</div>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] text-secondary-custom">ESTIMATED SYSTEM INVESTMENT</div>
+            <div id="leak-invest" class="font-display font-bold text-2xl leak-stat mt-1">₦4,536,000 – ₦9,072,000</div>
+            <p class="text-xs text-secondary-custom mt-1">10–20% of the annual leak</p>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] text-secondary-custom">PAYBACK PERIOD</div>
+            <div id="leak-payback" class="font-display font-bold text-2xl leak-stat mt-1">55 days</div>
+          </div>
+          <a href="#book" class="btn-primary inline-flex items-center justify-center w-full px-4 py-3 rounded-xl font-semibold text-sm">Book a Free 20-Min Leak Check</a>
+        </div>
+      </div>
+    </section>
+
     <section id="projects" class="py-16 md:py-24 border-b border-subtle">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
-          <div class="font-mono text-xs accent-emerald tracking-wider mb-2">02 // PROJECT ARCHIVE</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">AI Automation Systems &amp; Engineering Builds</h2>
-          <p id="project-filter-count" aria-live="polite" class="font-mono text-xs text-secondary-custom mt-2">Loading projects...</p>
+          <div class="font-mono text-xs accent-emerald tracking-wider mb-2">03 // SYSTEMS IN PRODUCTION</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Production systems and reference architectures</h2>
+          <p id="project-filter-count" aria-live="polite" class="font-mono text-xs text-secondary-custom mt-2">3 AI automation systems</p>
         </div>
-
-        <!-- Filter tabs are generated from the project data -->
         <div id="project-filter-tabs" class="flex flex-wrap gap-2 text-xs font-medium no-print" role="group" aria-label="Filter projects by discipline"></div>
       </div>
 
-      <!-- Project cards are generated from assets/js/projects.js -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-static-projects="true">
+        <article data-project-id="ecomini" data-category="automation" data-featured="true" class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3 font-mono text-[11px] leading-none">
+              <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-semibold">AI &amp; Automation</span>
+              <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-bold">Production System</span>
+            </div>
+            <h3 class="font-display font-bold text-xl leading-snug">Vectar Energy Sales Autocloser <span class="text-sm font-normal text-secondary-custom">(Conversational Commerce)</span></h3>
+            <p class="text-sm text-secondary-custom mt-3 leading-relaxed">End-to-end n8n assistant that answers inbound Telegram product questions, generates a Paystack checkout link, and dispatches order confirmation emails.</p>
+          </div>
+          <div class="pt-5 mt-6 border-t border-subtle space-y-4">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-secondary-custom">
+              <span class="px-2 py-1 rounded chip-pill">n8n</span>
+              <span class="px-2 py-1 rounded chip-pill">Telegram Bot API</span>
+              <span class="px-2 py-1 rounded chip-pill">Paystack</span>
+              <span class="px-2 py-1 rounded chip-pill">Gmail API</span>
+              <span class="px-2 py-1 rounded chip-pill">Docker</span>
+            </div>
+            <button type="button" data-project="ecomini" class="inspect-btn w-full py-2.5 px-4 rounded-xl border border-subtle font-mono text-xs font-semibold accent-emerald hover-tint flex items-center justify-between no-print">
+              <span>Inspect Architecture</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+          </div>
+        </article>
 
-      <div id="projects-disclosure-bar" class="mt-8 flex justify-center no-print">
+        <article data-project-id="crmpipeline" data-category="automation" data-featured="true" class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3 font-mono text-[11px] leading-none">
+              <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-semibold">AI &amp; Automation</span>
+              <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-bold">Reference Architecture</span>
+            </div>
+            <h3 class="font-display font-bold text-xl leading-snug">Crawl4AI Lead Intelligence <span class="text-sm font-normal text-secondary-custom">(Self-Hosted Twenty CRM Sync)</span></h3>
+            <p class="text-sm text-secondary-custom mt-3 leading-relaxed">Automated B2B prospect research and ingestion combining Crawl4AI extraction, Google Places discovery, email verification and deduplication into a self-hosted Twenty CRM.</p>
+          </div>
+          <div class="pt-5 mt-6 border-t border-subtle space-y-4">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-secondary-custom">
+              <span class="px-2 py-1 rounded chip-pill">Crawl4AI</span>
+              <span class="px-2 py-1 rounded chip-pill">Twenty CRM</span>
+              <span class="px-2 py-1 rounded chip-pill">PostgreSQL</span>
+              <span class="px-2 py-1 rounded chip-pill">Python</span>
+              <span class="px-2 py-1 rounded chip-pill">Docker</span>
+            </div>
+            <button type="button" data-project="crmpipeline" class="inspect-btn w-full py-2.5 px-4 rounded-xl border border-subtle font-mono text-xs font-semibold accent-emerald hover-tint flex items-center justify-between no-print">
+              <span>Inspect Architecture</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+          </div>
+        </article>
+
+        <article data-project-id="automation" data-category="automation" data-featured="true" class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3 font-mono text-[11px] leading-none">
+              <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-semibold">AI &amp; Automation</span>
+              <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-bold">Production System</span>
+            </div>
+            <h3 class="font-display font-bold text-xl leading-snug">Autonomous AI &amp; Workflow Infrastructure <span class="text-sm font-normal text-secondary-custom">(n8n · MCP · Docker)</span></h3>
+            <p class="text-sm text-secondary-custom mt-3 leading-relaxed">The self-hosted foundation: n8n orchestration, custom MCP tool servers, Crawl4AI scrapers and CI/CD release workflows running in Docker.</p>
+          </div>
+          <div class="pt-5 mt-6 border-t border-subtle space-y-4">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-secondary-custom">
+              <span class="px-2 py-1 rounded chip-pill">n8n</span>
+              <span class="px-2 py-1 rounded chip-pill">MCP Servers</span>
+              <span class="px-2 py-1 rounded chip-pill">Crawl4AI</span>
+              <span class="px-2 py-1 rounded chip-pill">Docker</span>
+              <span class="px-2 py-1 rounded chip-pill">Cloudflare Tunnel</span>
+            </div>
+            <button type="button" data-project="automation" class="inspect-btn w-full py-2.5 px-4 rounded-xl border border-subtle font-mono text-xs font-semibold accent-emerald hover-tint flex items-center justify-between no-print">
+              <span>Inspect Architecture</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div id="projects-disclosure-bar" class="hidden mt-8 flex justify-center no-print">
         <button id="btn-toggle-more-projects" type="button" aria-expanded="false" class="px-6 py-3 rounded-xl surface-card font-mono text-xs font-bold accent-emerald hover-tint inline-flex items-center gap-2.5">
           <span id="toggle-more-label">View All Builds</span>
           <svg id="toggle-more-icon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -676,750 +340,52 @@
       </div>
     </section>
 
-    <!-- 4. FIVE-STEP DELIVERY PIPELINE, TWO LANES -->
-    <section id="execution" class="py-16 md:py-24 border-b border-subtle">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-        <div>
-          <div class="font-mono text-xs accent-amber tracking-wider mb-2">03 // DELIVERY LIFECYCLE</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Five Moves. Two Materials.</h2>
+    <section id="about" class="py-16 md:py-20 border-b border-subtle">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <img src="assets/img/Professional_Portrait.png" alt="Smart Ayodele, founder" class="founder-photo" width="224" height="224" />
         </div>
-        <p class="text-sm text-secondary-custom max-w-md">
-          A physical product and an automated operation travel the same path, from hard constraints to something running in the field. Read both lanes, or isolate one.
-        </p>
-      </div>
-
-      <!-- Lane control -->
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div class="flex items-center gap-4 font-mono text-[11px] text-secondary-custom">
-          <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>Hardware</span>
-          <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>Automation</span>
-        </div>
-        <div role="group" aria-label="Filter pipeline lanes" class="inline-flex p-1 rounded-xl gap-1 no-print" style="background-color: var(--bg-elevated);">
-          <button type="button" data-lane-filter="both" aria-pressed="true" class="lane-filter px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle);">Both</button>
-          <button type="button" data-lane-filter="hardware" aria-pressed="false" class="lane-filter px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold text-secondary-custom">Hardware</button>
-          <button type="button" data-lane-filter="automation" aria-pressed="false" class="lane-filter px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold text-secondary-custom">Automation</button>
-        </div>
-      </div>
-
-      <div id="pipeline" data-lane="both" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <!-- 01 -->
-        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
-          <div class="flex items-center justify-between font-mono text-xs mb-3">
-            <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">01</span>
-            <span class="text-secondary-custom">FRAME</span>
-          </div>
-          <h3 class="font-display font-bold text-lg leading-snug">Frame the constraints</h3>
-          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
-            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Voltage, current and thermal limits, before a single trace is drawn.</span></p>
-            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>What the system must decide, and what it must never do.</span></p>
-          </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: a spec you can build against</div>
-        </div>
-
-        <!-- 02 -->
-        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
-          <div class="flex items-center justify-between font-mono text-xs mb-3">
-            <span class="px-2.5 py-1 rounded-md bg-amber-soft border accent-amber font-bold">02</span>
-            <span class="text-secondary-custom">ARCHITECT</span>
-          </div>
-          <h3 class="font-display font-bold text-lg leading-snug">Architect the parts</h3>
-          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
-            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Schematic, isolation and memory map decided before the board exists.</span></p>
-            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Workflow graph, tool contracts and the data schema between them.</span></p>
-          </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: a design a stranger can review</div>
-        </div>
-
-        <!-- 03 -->
-        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
-          <div class="flex items-center justify-between font-mono text-xs mb-3">
-            <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">03</span>
-            <span class="text-secondary-custom">PROVE</span>
-          </div>
-          <h3 class="font-display font-bold text-lg leading-snug">Prove it breaks well</h3>
-          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
-            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Fault-inject power loss until recovery becomes boring.</span></p>
-            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Feed it bad data until it fails loudly, never silently.</span></p>
-          </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: evidence, not a demo</div>
-        </div>
-
-        <!-- 04 -->
-        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
-          <div class="flex items-center justify-between font-mono text-xs mb-3">
-            <span class="px-2.5 py-1 rounded-md bg-amber-soft border accent-amber font-bold">04</span>
-            <span class="text-secondary-custom">SHIP</span>
-          </div>
-          <h3 class="font-display font-bold text-lg leading-snug">Ship in stages</h3>
-          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
-            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>One site, then a cohort, then the fleet, with a way back at every step.</span></p>
-            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Shadow the live traffic first, switch over once the output agrees.</span></p>
-          </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: something running in the field</div>
-        </div>
-
-        <!-- 05 -->
-        <div class="pip-stage surface-card rounded-2xl p-5 flex flex-col">
-          <div class="flex items-center justify-between font-mono text-xs mb-3">
-            <span class="px-2.5 py-1 rounded-md bg-emerald-soft border accent-emerald font-bold">05</span>
-            <span class="text-secondary-custom">OPERATE</span>
-          </div>
-          <h3 class="font-display font-bold text-lg leading-snug">Operate it for years</h3>
-          <div class="mt-3 space-y-2.5 text-[11px] leading-relaxed">
-            <p class="pip-lane pip-lane-hardware flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-amber);"></span><span>Signed updates, live telemetry, and no site visit to fix a line of code.</span></p>
-            <p class="pip-lane pip-lane-automation flex gap-2 items-start"><span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color: var(--accent-primary);"></span><span>Versioned changes, alerts on silence, and a log of every decision.</span></p>
-          </div>
-          <div class="mt-auto pt-3 border-t border-subtle font-mono text-[11px] text-secondary-custom">Out: uptime you can prove</div>
+        <div class="lg:col-span-8 space-y-4">
+          <div class="font-mono text-xs accent-amber tracking-wider">04 // ABOUT SMART AYODELE</div>
+          <h2 class="font-display font-bold text-3xl tracking-tight">Abuja. Remote-first. Mission-critical ops.</h2>
+          <p class="text-sm sm:text-base text-secondary-custom leading-relaxed measure">
+            I build AI automation and business operations systems: sales, support, finance ops, onboarding, and data pipelines that run on infrastructure you own. Before that I led electrical and firmware work on industrial solar monitoring across a 59-site fleet, where a silent failure is lost energy data. That same reliability discipline (retries, explicit error paths, no silent drops) now sits under the workflows I ship for operators.
+          </p>
+          <p class="font-mono text-xs text-secondary-custom">n8n · AI agents · MCP · Docker · Paystack · Twenty CRM · WhatsApp / Telegram</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. INTERACTIVE LIVE HARDWARE & FIRMWARE TEST BENCH -->
-    <section id="testbench" class="py-16 md:py-24 border-b border-subtle">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <section id="book" class="py-16 md:py-24">
+      <div class="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
-          <div class="font-mono text-xs accent-amber tracking-wider mb-2">04 // HANDS-ON ENGINEERING SIMULATOR</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Interactive Engineering Simulations</h2>
+          <div class="font-mono text-xs accent-emerald tracking-wider mb-2">05 // 20-MINUTE WORKFLOW LEAK CHECK</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Pick a time. Leave with three leaks.</h2>
+          <p class="text-sm text-secondary-custom mt-3 max-w-xl">Google Meet, 20 minutes, Africa/Lagos (WAT). Prefer chat? WhatsApp is open.</p>
         </div>
-        <p class="text-sm text-secondary-custom max-w-md">
-          Walk through fault-tolerant bootloader rollback and dual-channel RS485/Modbus dMRV telemetry handling in your browser.
-        </p>
+        <a href="https://wa.me/2349036644559?text=Hello%20Smart%2C%20I%20want%20to%20book%20a%2020-minute%20Workflow%20Leak%20Check." target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl surface-elevated font-mono text-xs font-semibold accent-emerald hover-tint inline-flex items-center gap-2 self-start">
+          <span>WhatsApp Direct</span>
+        </a>
       </div>
 
-      <div class="mb-6 p-3.5 rounded-xl border border-subtle flex items-start gap-3 text-xs text-secondary-custom font-mono" role="note">
-        <span class="accent-amber font-bold shrink-0">SIMULATION</span>
-        <span>Everything below runs entirely in your browser. No hardware is connected. The OTA, rollback and telemetry behaviour shown is a scripted illustration of the real firmware design, not a live device feed.</span>
-      </div>
-
-      <div class="surface-card rounded-2xl overflow-hidden">
-        <!-- Mode Switcher Tabs -->
-        <div role="tablist" aria-label="Engineering simulation modes" class="grid grid-cols-1 sm:grid-cols-2 border-b border-subtle font-mono text-xs">
-          <button
-            id="tb-tab-ota"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="tb-panel-ota"
-            data-tb="ota"
-            class="tb-tab px-6 py-4 text-left border-b-2 flex items-center justify-between transition-colors"
-            style="border-bottom-color: var(--accent-primary); background-color: var(--bg-elevated);"
-          >
-            <span class="font-bold accent-emerald">Mode A: Secure OTA &amp; Rollback Fault Simulator</span>
-            <span class="px-2 py-0.5 rounded surface-card text-[11px]">BOOTLOADER</span>
-          </button>
-
-          <button
-            id="tb-tab-dmrv"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="tb-panel-dmrv"
-            data-tb="dmrv"
-            class="tb-tab px-6 py-4 text-left border-b-2 border-transparent text-secondary-custom hover:text-current flex items-center justify-between transition-colors"
-          >
-            <span class="font-bold">Mode B: Dual-Channel Solar dMRV &amp; Edge Telemetry</span>
-            <span class="px-2 py-0.5 rounded surface-card text-[11px]">RS485 / NVS</span>
-          </button>
-        </div>
-
-        <!-- MODE A: SECURE OTA & ROLLBACK FAULT SIMULATOR -->
-        <div id="tb-panel-ota" role="tabpanel" aria-labelledby="tb-tab-ota" class="tb-panel p-6 sm:p-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Left Controls & Partition Visualizer -->
-            <div class="lg:col-span-6 space-y-6">
-              <div>
-                <h3 class="font-display font-bold text-xl">Certificate-Verified OTA &amp; Bootloader Recovery</h3>
-                <p class="text-sm text-secondary-custom mt-1.5 leading-relaxed">
-                  Trigger a staged firmware update or inject mid-flash power loss / binary corruption to observe SHA-256 verification and automatic partition rollback.
-                </p>
-              </div>
-
-              <!-- Trigger Buttons -->
-              <div class="flex flex-wrap gap-2.5 font-mono text-xs">
-                <button id="btn-ota-normal" type="button" class="btn-primary px-4 py-2.5 rounded-xl font-bold">
-                  Normal Staged Rollout
-                </button>
-                <button id="btn-ota-power" type="button" class="btn-amber px-4 py-2.5 rounded-xl font-bold">
-                  Simulate Power Loss Mid-Flash
-                </button>
-                <button id="btn-ota-corrupt" type="button" class="px-4 py-2.5 rounded-xl surface-elevated font-bold hover-tint" style="color: var(--danger-text);">
-                  Inject Corrupted Binary
-                </button>
-              </div>
-
-              <!-- Partition State Indicator (Factory / OTA_0 / OTA_1) -->
-              <div class="space-y-2.5">
-                <div class="font-mono text-[11px] text-secondary-custom">FLASH PARTITION TABLE (16MB NVS + DUAL OTA)</div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] font-mono text-xs">
-                  <div id="part-factory" class="p-3.5">
-                    <div class="text-[11px] text-secondary-custom">0x010000</div>
-                    <div class="font-bold mt-0.5">Factory</div>
-                    <div class="text-[11px] text-secondary-custom mt-1">v1.0.0-rescue</div>
-                  </div>
-                  <div id="part-ota0" class="p-3.5" style="background-color: var(--accent-primary-soft);">
-                    <div class="text-[11px] accent-emerald font-semibold">ACTIVE BOOT</div>
-                    <div class="font-bold mt-0.5">OTA_0</div>
-                    <div id="part-ota0-ver" class="text-[11px] mt-1">v3.4.2-verified</div>
-                  </div>
-                  <div id="part-ota1" class="p-3.5">
-                    <div id="part-ota1-badge" class="text-[11px] text-secondary-custom">STANDBY SLOT</div>
-                    <div class="font-bold mt-0.5">OTA_1</div>
-                    <div id="part-ota1-ver" class="text-[11px] text-secondary-custom mt-1">empty / idle</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Progress Bar & SHA-256 Checksum Verifier -->
-              <div class="pt-4 border-t border-subtle space-y-3 font-mono text-xs">
-                <div class="flex items-center justify-between">
-                  <span class="text-secondary-custom">FLASH STREAM PROGRESS</span>
-                  <span id="ota-pct-text" class="font-bold accent-emerald">100% // READY</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--bg-primary);">
-                  <div id="ota-bar" class="h-full transition-all duration-300" style="width: 100%; background-color: var(--accent-primary);"></div>
-                </div>
-                <div class="pt-2 border-t border-subtle space-y-1 text-[11px]">
-                  <div class="flex justify-between gap-2">
-                    <span class="text-secondary-custom shrink-0">MANIFEST SHA-256:</span>
-                    <span class="truncate text-[12px]">e3b0c44298fc1c149afbf4c8996fb924</span>
-                  </div>
-                  <div class="flex justify-between gap-2">
-                    <span class="text-secondary-custom">COMPUTED DIGEST:</span>
-                    <span id="ota-sha-computed" class="accent-emerald truncate text-[12px]">e3b0c44298fc1c149afbf4c8996fb924 [MATCH]</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Live UART Serial Console Log -->
-            <div class="lg:col-span-6 space-y-2.5">
-              <div class="flex items-center justify-between font-mono text-xs">
-                <span class="text-secondary-custom">UART0 SERIAL CONSOLE (115200 BAUD)</span>
-                <button id="btn-clear-uart" type="button" class="text-[11px] text-secondary-custom hover:text-current underline">Clear Log</button>
-              </div>
-              <div id="uart-console" aria-live="polite" class="rounded-xl p-4 font-mono text-[12px] leading-relaxed h-80 overflow-y-auto space-y-1.5" style="background-color: var(--bg-terminal); color: #E2E8F0;">
-                <div style="color: #94A3B8;">[00:00.014] boot: ESP-ROM:esp32s3-20210327 | Zephyr RTOS v3.7</div>
-                <div style="color: #94A3B8;">[00:00.108] mcuboot: Image index=0, Swap type=none (booting OTA_0)</div>
-                <div style="color: #10B981;">[00:00.412] ota_mgr: Partition OTA_0 confirmed valid (SHA-256 OK)</div>
-                <div style="color: #F59E0B;">[00:01.020] modbus: DJSF1352 CH-A &amp; CH-B polling active @ 9600bps</div>
-                <div style="color: #94A3B8;">[00:01.350] sys: Ready. Select an OTA test scenario on the left...</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODE B: DUAL-CHANNEL SOLAR dMRV & EDGE TELEMETRY MONITOR -->
-        <div id="tb-panel-dmrv" role="tabpanel" aria-labelledby="tb-tab-dmrv" class="tb-panel hidden p-6 sm:p-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Left String Sliders & Fault Injection -->
-            <div class="lg:col-span-6 space-y-6">
-              <div class="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 class="font-display font-bold text-xl">Dual-Channel DJSF1352 DC Energy Accounting</h3>
-                  <p class="text-sm text-secondary-custom mt-1">
-                    Adjust String A and String B bus parameters (0–1000V / 0–500A) or simulate a meter reset / register drift event.
-                  </p>
-                </div>
-              </div>
-
-              <!-- String A Controls -->
-              <div class="p-4 rounded-xl border border-subtle space-y-4">
-                <div class="flex items-center justify-between font-mono text-xs">
-                  <span class="font-bold accent-amber">STRING A // PV ARRAY BUS</span>
-                  <span id="str-a-kw" class="font-bold">240.00 kW</span>
-                </div>
-                <div class="space-y-3 font-mono text-xs">
-                  <div>
-                    <div class="flex justify-between mb-1">
-                      <label for="slider-va" class="text-secondary-custom">String A Voltage (0–1000V)</label>
-                      <span id="val-va" class="font-semibold">800 V</span>
-                    </div>
-                    <input id="slider-va" type="range" min="0" max="1000" step="5" value="800" class="w-full" />
-                  </div>
-                  <div>
-                    <div class="flex justify-between mb-1">
-                      <label for="slider-ia" class="text-secondary-custom">String A Current (0–500A)</label>
-                      <span id="val-ia" class="font-semibold">300 A</span>
-                    </div>
-                    <input id="slider-ia" type="range" min="0" max="500" step="5" value="300" class="w-full" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- String B Controls -->
-              <div class="p-4 rounded-xl border border-subtle space-y-4">
-                <div class="flex items-center justify-between font-mono text-xs">
-                  <span class="font-bold accent-emerald">STRING B // STORAGE / INVERTER BUS</span>
-                  <span id="str-b-kw" class="font-bold">156.00 kW</span>
-                </div>
-                <div class="space-y-3 font-mono text-xs">
-                  <div>
-                    <div class="flex justify-between mb-1">
-                      <label for="slider-vb" class="text-secondary-custom">String B Voltage (0–1000V)</label>
-                      <span id="val-vb" class="font-semibold">780 V</span>
-                    </div>
-                    <input id="slider-vb" type="range" min="0" max="1000" step="5" value="780" class="w-full" />
-                  </div>
-                  <div>
-                    <div class="flex justify-between mb-1">
-                      <label for="slider-ib" class="text-secondary-custom">String B Current (0–500A)</label>
-                      <span id="val-ib" class="font-semibold">200 A</span>
-                    </div>
-                    <input id="slider-ib" type="range" min="0" max="500" step="5" value="200" class="w-full" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Drift / Reset Simulator Buttons -->
-              <div class="flex flex-wrap gap-3 font-mono text-xs">
-                <button id="btn-sim-drift" type="button" class="btn-amber px-4 py-2.5 rounded-xl font-bold">
-                  Simulate Meter Reset / Drift
-                </button>
-                <button id="btn-commit-nvs" type="button" class="btn-primary px-4 py-2.5 rounded-xl font-bold">
-                  Commit NVS Snapshot
-                </button>
-              </div>
-            </div>
-
-            <!-- Right Live Telemetry Readouts & Anomaly Flagging -->
-            <div class="lg:col-span-6 space-y-4">
-              <div class="grid grid-cols-2 gap-px font-mono rounded-xl overflow-hidden border border-subtle" style="background-color: var(--border-subtle);">
-                <div class="p-4" style="background-color: var(--bg-surface);">
-                  <div class="text-[11px] text-secondary-custom">COMBINED REAL-TIME POWER</div>
-                  <div id="dmrv-total-kw" class="text-2xl font-bold accent-emerald mt-1">396.00 kW</div>
-                </div>
-                <div class="p-4" style="background-color: var(--bg-surface);">
-                  <div class="text-[11px] text-secondary-custom">NVS CUMULATIVE ENERGY</div>
-                  <div id="dmrv-nvs-kwh" class="text-2xl font-bold accent-amber mt-1">142,860.5 kWh</div>
-                </div>
-                <div class="p-4" style="background-color: var(--bg-surface);">
-                  <div class="text-[11px] text-secondary-custom">METER REGISTER DELTA</div>
-                  <div id="dmrv-delta" class="text-lg font-bold mt-1">+1.84 kWh</div>
-                </div>
-                <div class="p-4" style="background-color: var(--bg-surface);">
-                  <div class="text-[11px] text-secondary-custom">dMRV INTEGRITY FLAG</div>
-                  <div id="dmrv-flag" class="text-lg font-bold accent-emerald mt-1">NOMINAL // SYNCED</div>
-                </div>
-              </div>
-
-              <div aria-live="polite" class="rounded-xl p-4 font-mono text-[11px] leading-relaxed h-56 overflow-y-auto space-y-1.5 border border-subtle" id="dmrv-log" style="background-color: var(--bg-terminal); color: #E2E8F0;">
-                <div style="color: #10B981;">[NVS] Loaded last committed baseline: 142,858.66 kWh (CRC32: 0x4B82E109)</div>
-                <div style="color: #94A3B8;">[RS485] Slave 01 (String A): 800.0V | 300.0A | PF=1.00</div>
-                <div style="color: #94A3B8;">[RS485] Slave 02 (String B): 780.0V | 200.0A | PF=1.00</div>
-                <div style="color: #10B981;">[dMRV] Monotonic energy check passed. Telemetry packet queued for TLS flush.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. EXPERIENCE & EDUCATION TIMELINE (INTERACTIVE TABS) -->
-    <section id="timeline" class="py-16 md:py-24 border-b border-subtle">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
-          <div class="font-mono text-xs accent-emerald tracking-wider mb-2">05 // CAREER, ACADEMICS &amp; CREDENTIALS</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Experience &amp; Education Timeline</h2>
-        </div>
-
-        <!-- Timeline Switcher Tabs -->
-        <div role="tablist" aria-label="Career and Education Sections" class="flex flex-wrap gap-2 text-xs font-medium no-print">
-          <button type="button" role="tab" aria-selected="true" aria-controls="tl-panel-experience" id="tl-tab-experience" data-tl="experience" class="tl-tab px-4 py-2.5 rounded-xl btn-primary font-semibold">
-            Experience
-          </button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="tl-panel-education" id="tl-tab-education" data-tl="education" class="tl-tab px-4 py-2.5 rounded-xl surface-card text-secondary-custom hover:text-current">
-            Education
-          </button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="tl-panel-certs" id="tl-tab-certs" data-tl="certs" class="tl-tab px-4 py-2.5 rounded-xl surface-card text-secondary-custom hover:text-current">
-            Certifications &amp; Leadership
-          </button>
-        </div>
-      </div>
-
-      <!-- TAB 1: EXPERIENCE -->
-      <div id="tl-panel-experience" role="tabpanel" aria-labelledby="tl-tab-experience" class="tl-panel space-y-5">
-        <div class="surface-card rounded-2xl p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span class="flex items-center gap-2">
-              <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
-              <span class="accent-emerald font-bold">Nov 2025 – Present</span>
-            </span>
-            <span class="text-secondary-custom">Innov8 Hub</span>
-          </div>
-          <h3 class="font-display font-bold text-xl mt-1">Lead Electrical &amp; Embedded Systems Engineer · Vectar Energy</h3>
-          <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed measure">
-            Sole tech representative in Vectar's 9-month All On Innovation Ecosystem Development Programme (AO-IEDP). Leading ESP32-S3 hardware V2/V3 architecture (1000V/500A DC sensing), Zephyr RTOS migration, certificate-verified OTA pipelines, BLE provisioning, and dMRV telemetry across 59 solar sites.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span class="flex items-center gap-2">
-              <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>
-              <span class="accent-amber font-bold">Apr 2024 – Sep 2024 (6 Months)</span>
-            </span>
-            <span class="text-secondary-custom">Clinical engineering</span>
-          </div>
-          <h3 class="font-display font-bold text-xl mt-1">Clinical Engineering Intern · Ekiti State University Teaching Hospital</h3>
-          <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed">
-            Installation, calibration, preventive maintenance, and electrical/functional safety checks on patient monitors, infusion pumps, and diagnostic systems across critical hospital units.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span class="flex items-center gap-2">
-              <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
-              <span class="accent-emerald font-bold">Jul 2023 – Oct 2023 (4 Months)</span>
-            </span>
-            <span class="text-secondary-custom">Biomedical engineering</span>
-          </div>
-          <h3 class="font-display font-bold text-xl mt-1">Biomedical Engineering Intern · Federal Teaching Hospital</h3>
-          <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed">
-            Calibration, servicing, and readiness documentation for patient-care devices, ensuring clinical uptime and safety compliance.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-            <span class="flex items-center gap-2">
-              <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-amber);"></span>
-              <span class="accent-amber font-bold">2024 – Present</span>
-            </span>
-            <span class="text-secondary-custom">Electronics &amp; repair</span>
-          </div>
-          <h3 class="font-display font-bold text-xl mt-1">Founder &amp; Electronics Engineer · Smart Fix</h3>
-          <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed">
-            Component-level diagnostics, hardware repair, and custom embedded prototyping for consumer and institutional electronics.
-          </p>
-        </div>
-      </div>
-
-      <!-- TAB 2: EDUCATION -->
-      <div id="tl-panel-education" role="tabpanel" aria-labelledby="tl-tab-education" class="tl-panel hidden">
-        <div class="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
-          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-subtle">
-            <div>
-              <div class="font-mono text-xs accent-emerald font-bold">Awarded August 14, 2025</div>
-              <h3 class="font-display font-bold text-2xl mt-1">B.Eng. in Biomedical Engineering · University of Ilorin</h3>
-              <p class="text-sm text-secondary-custom mt-1">Second Class Honours, Upper Division (First-Class Calibre)</p>
-            </div>
-            <div class="px-4 py-3 rounded-xl bg-emerald-soft border text-right font-mono">
-              <div class="text-[11px] text-secondary-custom">CUMULATIVE GPA</div>
-              <div class="text-2xl font-bold accent-emerald">4.44 / 5.00</div>
-            </div>
-          </div>
-
-          <div>
-            <div class="font-mono text-xs text-secondary-custom mb-3">KEY COURSEWORK &amp; VERIFIED HIGHLIGHTS</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px text-xs font-mono rounded-xl overflow-hidden border border-subtle" style="background-color: var(--border-subtle);">
-              <div class="p-3.5 flex items-center justify-between" style="background-color: var(--bg-surface);">
-                <span>Engineering Economics</span>
-                <span class="accent-emerald font-bold">92%</span>
-              </div>
-              <div class="p-3.5 flex items-center justify-between" style="background-color: var(--bg-surface);">
-                <span>SIWES Industrial Training</span>
-                <span class="accent-emerald font-bold">85%</span>
-              </div>
-              <div class="p-3.5 flex items-center justify-between" style="background-color: var(--bg-surface);">
-                <span>Biomedical Engineering Design</span>
-                <span class="accent-emerald font-bold">81%</span>
-              </div>
-              <div class="p-3.5" style="background-color: var(--bg-surface);">
-                <span>Biomedical Instrumentation</span>
-              </div>
-              <div class="p-3.5" style="background-color: var(--bg-surface);">
-                <span>Medical Device Design</span>
-              </div>
-              <div class="p-3.5" style="background-color: var(--bg-surface);">
-                <span>Systems Bioengineering &amp; Electronic Circuits</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: CERTIFICATIONS & LEADERSHIP -->
-      <div id="tl-panel-certs" role="tabpanel" aria-labelledby="tl-tab-certs" class="tl-panel hidden">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="surface-card rounded-2xl p-5 flex items-start justify-between gap-3">
-            <div>
-              <div class="font-mono text-[11px] accent-amber font-semibold">Oct 2025 · Leadership</div>
-              <h4 class="font-display font-bold text-lg leading-snug mt-1">Engineering Mentor, NSBE University of Ilorin Chapter</h4>
-              <p class="text-xs text-secondary-custom mt-1">Certificate of Service for technical mentorship and student engineering development.</p>
-            </div>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5 flex items-start justify-between gap-3">
-            <div>
-              <div class="font-mono text-[11px] accent-emerald font-semibold">Apr 2026 · 73/100 (CEFR C2 Proficient)</div>
-              <h4 class="font-display font-bold text-lg leading-snug mt-1">EF SET English Certificate</h4>
-              <p class="text-xs text-secondary-custom mt-1">Verified C2 mastery in technical writing, documentation, and executive communication.</p>
-            </div>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono text-[11px] accent-emerald font-semibold">AI Engineering &amp; Agents</div>
-            <h4 class="font-display font-bold text-lg leading-snug mt-1">Anthropic Certifications</h4>
-            <p class="text-xs text-secondary-custom mt-1">AI Fluency for Educators, Introduction to Agent Skills, and Claude Code in Action.</p>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono text-[11px] accent-amber font-semibold">Nov 2024 · Connected Systems</div>
-            <h4 class="font-display font-bold text-lg leading-snug mt-1">Cisco Introduction to IoT</h4>
-            <p class="text-xs text-secondary-custom mt-1">IoT architectures, edge sensor networking, and industrial digital transformation.</p>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono text-[11px] accent-emerald font-semibold">Innovation &amp; Venture</div>
-            <h4 class="font-display font-bold text-lg leading-snug mt-1">Unistream &amp; Innov8Hub: AI for Entrepreneurs Bootcamp</h4>
-            <p class="text-xs text-secondary-custom mt-1">Applied AI productization and venture engineering at Innov8 Hub.</p>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono text-[11px] accent-amber font-semibold">Oct 2025</div>
-            <h4 class="font-display font-bold text-lg leading-snug mt-1">McGeorge Consulting: Integrated Marketing, Media &amp; Strategy Bootcamp</h4>
-            <p class="text-xs text-secondary-custom mt-1">Product positioning, technical storytelling, and go-to-market strategy.</p>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono text-[11px] accent-emerald font-semibold">Jan 2024</div>
-            <h4 class="font-display font-bold text-lg leading-snug mt-1">YALI Network Certifications</h4>
-            <p class="text-xs text-secondary-custom mt-1">Effective Communication for Healthy Outcomes &amp; Management Strategies for People and Resources.</p>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono text-[11px] accent-amber font-semibold">Oct 2023</div>
-            <h4 class="font-display font-bold text-lg leading-snug mt-1">Jobberman Soft Skills Certification</h4>
-            <p class="text-xs text-secondary-custom mt-1">Workplace collaboration, analytical problem-solving, and professional leadership.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. INTERACTIVE SKILLS MATRIX -->
-    <section id="skills" class="py-16 md:py-24 border-b border-subtle">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-        <div>
-          <div class="font-mono text-xs accent-amber tracking-wider mb-2">06 // CAPABILITY &amp; TOOLCHAIN INDEX</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Interactive Skills Matrix</h2>
-        </div>
-
-        <!-- Searchable Filter Input -->
-        <div class="w-full md:w-80 no-print">
-          <label for="skill-search" class="sr-only">Filter skills by keyword</label>
-          <div class="relative">
-            <input id="skill-search" type="search" placeholder="Filter skills (e.g. Zephyr, KiCad)" class="w-full pl-9 pr-4 py-2.5 rounded-xl text-xs font-mono focus:outline-none" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle);" />
-            <svg class="w-4 h-4 text-secondary-custom absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Group 1 -->
-        <div class="skill-group surface-card rounded-2xl p-6 space-y-3">
-          <h3 class="font-mono text-xs font-bold accent-emerald">EMBEDDED &amp; RTOS</h3>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">C / C++</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">ESP32-S3 / ESP32-C3</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Zephyr RTOS</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">FreeRTOS</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">ESP-IDF</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">MCUboot / OTA Rollback</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">NVS Flash Storage</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">STM32 / Raspberry Pi</span>
-          </div>
-        </div>
-
-        <!-- Group 2 -->
-        <div class="skill-group surface-card rounded-2xl p-6 space-y-3">
-          <h3 class="font-mono text-xs font-bold accent-amber">PCB &amp; POWER ELECTRONICS</h3>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">KiCad Schematic &amp; PCB</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">1000V/500A DC Sensing</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">TPS2116 Power Mux</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">PMOS Ideal Diode</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Mornsun Isolated DC-DC</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">JLCPCB Gerber &amp; BOM</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Analog Front-End (ECG/SpO2)</span>
-          </div>
-        </div>
-
-        <!-- Group 3 -->
-        <div class="skill-group surface-card rounded-2xl p-6 space-y-3">
-          <h3 class="font-mono text-xs font-bold accent-emerald">INDUSTRIAL &amp; WIRELESS PROTOCOLS</h3>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Modbus RTU / RS485</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">DJSF1352 DC Meters</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Encrypted BLE Passkey</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">MQTT / HTTPS / TLS</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">UART / SPI / I2C</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">GSM SMS &amp; Voice</span>
-          </div>
-        </div>
-
-        <!-- Group 4 -->
-        <div class="skill-group surface-card rounded-2xl p-6 space-y-3">
-          <h3 class="font-mono text-xs font-bold accent-amber">EDGE AI &amp; PYTHON</h3>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">TinyML / TFLite Micro</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">INT8 CNN Quantization</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Python</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Pandas / NumPy / SciPy</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Signal Processing</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Arrhythmia &amp; IMU ML</span>
-          </div>
-        </div>
-
-        <!-- Group 5 -->
-        <div class="skill-group surface-card rounded-2xl p-6 space-y-3 md:col-span-2 lg:col-span-2">
-          <h3 class="font-mono text-xs font-bold accent-emerald">AUTOMATION &amp; DEVOPS</h3>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">n8n Workflow Orchestration</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Model Context Protocol (MCP)</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Crawl4AI Structured Scrapers</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">GitHub Actions CI/CD</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">Docker Infrastructure</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">SHA-256 Artifact Verification</span>
-            <span class="skill-tag px-2.5 py-1.5 rounded-lg skill-tag-pill">AWS IoT / dMRV Schemas</span>
-          </div>
-        </div>
-      </div>
-      <div id="skills-empty" class="hidden mt-4 font-mono text-xs text-secondary-custom">
-        No matching skills found for your filter query.
-      </div>
-    </section>
-
-    <!-- 8. WORK WITH ME / DIRECT WHATSAPP, CALL & STRUCTURED INQUIRY -->
-    <section id="contact" class="py-16 md:py-24">
-      <div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:items-start">
-          <!-- Left Direct Contact Card -->
-          <div class="lg:col-span-5 space-y-6">
-            <div>
-              <div class="font-mono text-xs accent-emerald tracking-wider mb-2">07 // WORK WITH ME</div>
-              <h2 class="font-display font-bold text-3xl tracking-tight">Direct Channels &amp; Inquiry</h2>
-              <p class="text-sm text-secondary-custom mt-2.5 leading-relaxed">
-                Reach out immediately via WhatsApp or direct phone call for fast technical scoping, or generate a structured inquiry email below.
-              </p>
-            </div>
-
-            <!-- Instant Action Buttons (WhatsApp + Direct Call + Email) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs no-print">
-              <a id="contact-whatsapp-btn" href="https://wa.me/2349036644559?text=Hello%20Smart%20Ayomide%2C%20I%27d%20like%20to%20discuss%20an%20engineering%20engagement." target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-3.5 rounded-xl font-bold inline-flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                <span>Message on WhatsApp</span>
-              </a>
-
-              <a href="tel:+2349036644559" class="btn-amber px-4 py-3.5 rounded-xl font-bold inline-flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                <span>Call Directly</span>
-              </a>
-            </div>
-
-            <div class="font-mono text-xs divide-y divide-[var(--border-subtle)] border-y border-subtle">
-              <div class="py-3.5 flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-[11px] text-secondary-custom">EMAIL</div>
-                  <div class="font-semibold mt-0.5" data-contact="email">ayosmart129@gmail.com</div>
-                </div>
-                <button type="button" id="contact-copy-email" class="px-3 py-1.5 rounded-lg surface-card accent-emerald font-semibold hover-tint">
-                  Copy
-                </button>
-              </div>
-
-              <div class="py-3.5 flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-[11px] text-secondary-custom">PHONE / WHATSAPP</div>
-                  <div class="font-semibold mt-0.5" data-contact="phone">+234 903 664 4559</div>
-                </div>
-                <button type="button" id="contact-copy-phone" class="px-3 py-1.5 rounded-lg surface-card accent-amber font-semibold hover-tint">
-                  Copy
-                </button>
-              </div>
-
-              <div class="py-3.5">
-                <div class="text-[11px] text-secondary-custom">RESPONSE WINDOW</div>
-                <div class="font-semibold mt-0.5">Within one business day</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Structured Inquiry Composer -->
-          <div class="lg:col-span-7 space-y-5">
-            <!-- Role / Project Selector -->
-            <div>
-              <div class="font-mono text-[11px] text-secondary-custom mb-2">1. SELECT ENGAGEMENT TRACK</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-xs" role="group" aria-label="Select engagement type">
-                <button type="button" data-track="Full-Time Role" aria-pressed="true" class="track-btn p-3 rounded-xl btn-primary font-bold text-left">
-                  Full-Time Role
-                </button>
-                <button type="button" data-track="Embedded/PCB Consulting" aria-pressed="false" class="track-btn p-3 rounded-xl surface-elevated text-secondary-custom hover:text-current font-semibold text-left">
-                  Embedded / PCB Consulting
-                </button>
-                <button type="button" data-track="AI Automation Build" aria-pressed="false" class="track-btn p-3 rounded-xl surface-elevated text-secondary-custom hover:text-current font-semibold text-left">
-                  AI Automation Build
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="inq-name" class="block font-mono text-[11px] text-secondary-custom mb-1.5">2. YOUR NAME / TEAM</label>
-                <input id="inq-name" type="text" placeholder="e.g., Dr. Amina Bello / GridCore" class="w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle);" />
-              </div>
-              <div>
-                <label for="inq-email" class="block font-mono text-[11px] text-secondary-custom mb-1.5">3. YOUR RETURN EMAIL</label>
-                <input id="inq-email" type="email" placeholder="you@organization.com" class="w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle);" />
-              </div>
-            </div>
-
-            <div>
-              <label for="inq-notes" class="block font-mono text-[11px] text-secondary-custom mb-1.5">4. TECHNICAL SCOPE / REQUIREMENTS</label>
-              <textarea id="inq-notes" rows="3" placeholder="Briefly describe target hardware, RTOS/firmware requirements, PCB specs, or AI workflow goals..." class="w-full px-4 py-2.5 rounded-xl text-sm focus:outline-none" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle);"></textarea>
-            </div>
-
-            <!-- Live Preview Box -->
-            <div class="p-4 rounded-xl border border-subtle space-y-1.5">
-              <div class="font-mono text-[11px] text-secondary-custom">STRUCTURED INQUIRY PREVIEW</div>
-              <pre id="inq-preview" class="font-mono text-[11px] whitespace-pre-wrap break-words leading-relaxed"></pre>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-              <a id="btn-launch-mailto" href="mailto:ayosmart129@gmail.com" class="btn-primary px-5 py-3 rounded-xl font-bold inline-flex items-center gap-2">
-                <span>Open Pre-Formatted Mailto</span>
-                <span aria-hidden="true">-&gt;</span>
-              </a>
-              <a id="btn-launch-whatsapp-scope" href="https://wa.me/2349036644559" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-subtle font-semibold hover-tint accent-emerald inline-flex items-center gap-2">
-                <span>Send Scope via WhatsApp</span>
-                <span aria-hidden="true">-&gt;</span>
-              </a>
-              <button id="btn-copy-inquiry" type="button" class="px-5 py-3 rounded-xl border border-subtle font-semibold hover-tint text-secondary-custom hover:text-current">
-                Copy Inquiry
-              </button>
-            </div>
-          </div>
-        </div>
+      <div class="cal-embed surface-card p-1 sm:p-2">
+        <div id="my-cal-inline" class="w-full" style="min-height:720px;"></div>
+        <noscript>
+          <p class="p-4 text-sm"><a class="accent-emerald underline" href="https://cal.com/smart-ayodele-8k0uuk/leak-check">Open the booking page on Cal.com</a></p>
+        </noscript>
       </div>
     </section>
   </main>
 
-  <!-- Generated print documents (Resume / CV). Populated on demand, hidden on screen. -->
   <div id="doc-root" aria-hidden="true"></div>
 
-  <!-- Footer -->
   <footer class="border-t border-subtle py-8 px-4 sm:px-8 font-mono text-xs text-secondary-custom">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>Smart Ayomide Ayodele · AI Automation Specialist</div>
-      <div>Built for Deterministic Clarity</div>
+      <div>Smart Ayodele · AI Automation &amp; Business Operations Systems</div>
+      <a href="hardware.html" class="hover:text-current">Hardware &amp; R&amp;D -&gt;</a>
     </div>
   </footer>
 
-  <!-- PROJECT ARCHITECTURE MODAL -->
   <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title">
     <div class="surface-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
       <div class="flex items-start justify-between gap-4 pb-4 border-b border-subtle">
@@ -1431,22 +397,52 @@
           Close (ESC)
         </button>
       </div>
-
-      <div id="arch-modal-content" class="space-y-4 text-sm leading-relaxed">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="arch-modal-content" class="space-y-4 text-sm leading-relaxed"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl surface-card border font-mono text-xs accent-emerald shadow-xl" style="border-color: var(--accent-primary);">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl surface-card border font-mono text-xs accent-emerald shadow-xl" style="border-color: var(--accent-verified);">
     Copied to clipboard
   </div>
 
-  <!-- Project data: the single source of truth for everything project-related -->
   <script src="assets/js/profile.js"></script>
   <script src="assets/js/projects.js"></script>
-  <!-- Behaviour: rendering, filters, modals, simulations, forms -->
   <script src="assets/js/main.js"></script>
+  <script>
+    (function (C, A, L) {
+      var p = function (a, ar) { a.q.push(ar); };
+      var d = C.document;
+      C.Cal = C.Cal || function () {
+        var cal = C.Cal;
+        var ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement('script')).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          var api = function () { p(api, arguments); };
+          var namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ['initNamespace', namespace]);
+          } else {
+            p(cal, ar);
+          }
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    Cal('init', 'leak-check', { origin: 'https://cal.com' });
+    Cal.ns['leak-check']('inline', {
+      elementOrSelector: '#my-cal-inline',
+      config: { layout: 'month_view' },
+      calLink: 'smart-ayodele-8k0uuk/leak-check'
+    });
+  </script>
 </body>
 </html>
