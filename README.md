@@ -121,7 +121,10 @@ Change all of them together, or the composer and the header will disagree.
 ```
 
 That copies `index.html` and `assets/` into `dist/` and pushes it to Cloudflare.
-The site is live at <https://smartayodele.smart-portfolio.workers.dev>.
+
+The public URL is <https://smartayodele.is-a.dev>. That name 301-redirects to the
+Cloudflare Workers origin at
+<https://smartayodele.smart-portfolio.workers.dev>.
 
 Then commit the change itself:
 
@@ -136,7 +139,12 @@ They are separate steps on purpose, so a commit never goes live by accident.
 
 ### Custom domain
 
-`smartayodele.is-a.dev` is claimed via [is-a.dev](https://is-a.dev). Once that
-pull request merges, the domain CNAMEs to the Cloudflare host above. A paid
-domain such as `smartayodele.ng` can be added later in the Cloudflare dashboard
-under Workers & Pages → smartayodele → Custom domains.
+`smartayodele.is-a.dev` is registered on [is-a.dev](https://is-a.dev) as a URL
+record (merged in [is-a-dev/register#64505](https://github.com/is-a-dev/register/pull/64505)).
+It is an HTTP 301 to the Workers origin, not a CNAME on the Workers project.
+
+Share `https://smartayodele.is-a.dev` in public profiles. The address bar will
+show the `workers.dev` host after the redirect.
+
+A paid domain such as `smartayodele.ng` can be added later in the Cloudflare
+dashboard under Workers & Pages → smartayodele → Custom domains.
