@@ -33,29 +33,31 @@ window.PORTFOLIO_PROJECTS = [
   /* ----------------------------- AI AUTOMATION ---------------------------- */
   {
     id: 'ecomini',
-    title: 'Vectar Energy Sales Autocloser',
-    subtitle: 'Conversational Commerce',
+    title: 'SmartFlow — Multi-Tenant AI Sales & Operations Engine',
+    subtitle: 'Booking & Payment Automation · Vectar EcoMini, Tenant #1',
     category: 'automation',
     projectType: 'professional',
     status: 'Production system',
     shortDescription:
-      'End-to-end n8n assistant that answers inbound Telegram product questions, generates a Paystack checkout link, and dispatches order confirmation emails.',
+      'A single-engine, multi-tenant conversational commerce platform: brands onboard in under 10 minutes with automated product discovery, Paystack checkout, verified branded invoicing and peak-hour follow-ups from one self-hosted VPS.',
     fullDescription:
-      'A production conversational commerce workflow for Vectar Energy: n8n receives Telegram enquiries for the EcoMini solar generator, answers specification and pricing questions from a fixed product sheet, creates a Paystack checkout link, and sends confirmation email once payment is verified.',
-    technologies: ['n8n', 'Telegram Bot API', 'Paystack', 'Gmail API', 'Docker'],
+      'SmartFlow is a multi-tenant AI sales, booking and payment automation engine built as Systems Architect & Automation Engineer. Small and mid-sized businesses lose high-intent buyers to slow replies, manual transfer checks and fragile single-client bots that leak API keys or rack up runaway AI and WhatsApp API bills. SmartFlow runs one core engine across e-commerce, appointment-based and B2B retainer models, live with reference Tenant #1 — Vectar EcoMini — and onboarded in one command via SF-05_Tenant_Provisioning.',
+    technologies: ['n8n', 'Node.js (AES-256-GCM Proxy)', 'Docker', 'Gemini 3.5 Flash-Lite', 'Paystack API', 'Telegram Bot API', 'WhatsApp Cloud API', 'Google Workspace API', 'Cloudflare R2', 'Linux / Contabo VPS'],
     responsibilities: [
-      'Designed the conversation state machine and product knowledge sheet',
-      'Built the n8n orchestration, error branches and retry handling',
-      'Integrated Paystack checkout generation and payment verification',
-      'Wired transactional email confirmations for buyer and seller'
+      'Architected SmartFlow as Systems Architect & Automation Engineer: one core engine, three reusable sales models',
+      'Built the zero-secret Node.js Secrets Proxy (AES-256-GCM) so client Paystack, Gemini and WhatsApp keys never touch workflow databases or Google Sheets',
+      'Built the Safe-Sync Firewall mirroring Google Sheets catalogs into 6 local n8n Data Tables, with a $0 deterministic fast-path and local caching',
+      'Integrated Paystack Standard Checkout (Card + Bank Transfer) with HMAC-SHA512 webhook verification and per-SKU itemized HTML invoices',
+      'Shipped 1-command tenant provisioning via SF-05_Tenant_Provisioning, live with Vectar EcoMini as Tenant #1'
     ],
     architecture: [
-      'Telegram webhook → n8n → intent and product-spec lookup → reply branch',
-      'Checkout branch generates a Paystack payment link tied to the selected product',
-      'Payment verification triggers buyer and seller confirmation emails',
-      'Failure branch logs the enquiry and hands off to a human for follow-up'
+      'Zero-Secret Vault Isolation: private, zero-dependency Node.js Secrets Proxy on a self-hosted Contabo VPS with AES-256-GCM encryption — client Paystack, Gemini and WhatsApp keys never touch workflow databases or Google Sheets',
+      '$0 Deterministic Fast-Path + Local Caching: Google Sheets catalogs mirrored into 6 local n8n Data Tables via a Safe-Sync Firewall (blocking price errors and accidental sheet wipeouts), resolving routine FAQ/pricing queries in <1s at zero LLM token cost',
+      '3 reusable sales models from one core engine: E-Commerce (physical_product), Universal Bookings & Ateliers (appointment_deposit, with opt-in clinical PII scrubbing), and B2B Retainers (b2b_quote_retainer) — dynamically adapting prompts, checkout logic and invoice templates',
+      'Nigerian market conversational standards: <10s responses, register matching across Nigerian English, Pidgin, Yoruba, Hausa and Igbo, progressive commitment, 2-turn stuck-loop human escalation, and peak WAT follow-up windows (7–9 AM / 7–9 PM WAT) protected by a WhatsApp 24-Hour Cost Guard',
+      'Verified commerce: Paystack Standard Checkout (Card + Bank Transfer) with 24-hour idempotent link reuse, HMAC-SHA512 webhook verification, per-SKU itemized HTML invoices, instant in-chat payment confirmation and automated cadence stop'
     ],
-    evidence: ['Workflow export and screenshots available on request.'],
+    evidence: ['Live with reference Tenant #1 (Vectar EcoMini); workflow export and screenshots available on request.'],
     githubUrl: '',
     demoUrl: '',
     featured: true,
