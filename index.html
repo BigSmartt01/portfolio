@@ -159,11 +159,11 @@
 
       <div class="ba-grid">
         <article class="surface-card rounded-2xl p-6 flex flex-col gap-4">
-          <div class="font-mono text-[11px] accent-emerald font-semibold">MULTI-TENANT SALES, BOOKING &amp; PAYMENTS</div>
-          <h3 class="font-display font-bold text-xl leading-snug">SmartFlow — Vectar EcoMini, Tenant #1</h3>
+          <div class="font-mono text-[11px] accent-emerald font-semibold">MULTI-TENANT SALES, BOOKING &amp; B2B</div>
+          <h3 class="font-display font-bold text-xl leading-snug">SmartFlow (First Client: Vectar EcoMini)</h3>
           <div class="space-y-3 text-sm text-secondary-custom leading-relaxed">
-            <p><span class="font-semibold text-[color:var(--text-primary)]">Before.</span> Slow replies, manual transfer checks, and fragile single-client bots leaking keys and AI/WhatsApp spend.</p>
-            <p><span class="font-semibold text-[color:var(--text-primary)]">After.</span> One self-hosted engine serves many brands: sub-10s replies, Paystack checkout, verified branded invoices, and guarded peak-hour follow-ups.</p>
+            <p><span class="font-semibold text-[color:var(--text-primary)]">Before.</span> Buyers abandon chats while waiting on slow replies and manual transfer checks, while single-client bots leak keys and burn AI and WhatsApp budgets.</p>
+            <p><span class="font-semibold text-[color:var(--text-primary)]">After.</span> One multi-tenant engine serves sales, booking, and B2B flows (live with Vectar EcoMini first): sub-10ms fast-path replies, Paystack HMAC-verified receipts, and 24h cost-guarded follow-ups.</p>
           </div>
         </article>
 
@@ -182,6 +182,15 @@
           <div class="space-y-3 text-sm text-secondary-custom leading-relaxed">
             <p><span class="font-semibold text-[color:var(--text-primary)]">Before.</span> Hours of weekly copy-paste across spreadsheets and tools.</p>
             <p><span class="font-semibold text-[color:var(--text-primary)]">After.</span> Self-hosted Docker/n8n pipelines syncing into one live dashboard, with no bloated monthly SaaS fees.</p>
+          </div>
+        </article>
+
+        <article class="surface-card rounded-2xl p-6 flex flex-col gap-4">
+          <div class="font-mono text-[11px] accent-amber font-semibold">FAKE TRANSFER GUARD &amp; AUTO-RECEIPTS</div>
+          <h3 class="font-display font-bold text-xl leading-snug">Zero-Spoof Bank Alert Auto-Receipt Engine</h3>
+          <div class="space-y-3 text-sm text-secondary-custom leading-relaxed">
+            <p><span class="font-semibold text-[color:var(--text-primary)]">Before.</span> Dispatch stalls waiting for someone to verify transfers by hand, duplicate alerts slip through, or spoofed lookalike emails trick busy staff.</p>
+            <p><span class="font-semibold text-[color:var(--text-primary)]">After.</span> Topmost DKIM/DMARC checks block fake alerts across 14 Nigerian banks, branded PNG receipts land on Telegram in under 5 seconds at $0 LLM cost, and sheets self-heal every 15 minutes.</p>
           </div>
         </article>
       </div>
@@ -251,20 +260,20 @@
         <div>
           <div class="font-mono text-xs accent-emerald tracking-wider mb-2">03 // SYSTEMS IN PRODUCTION</div>
           <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Production systems and reference architectures</h2>
-          <p id="project-filter-count" aria-live="polite" class="font-mono text-xs text-secondary-custom mt-2">3 AI automation systems</p>
+          <p id="project-filter-count" aria-live="polite" class="font-mono text-xs text-secondary-custom mt-2">4 AI automation systems</p>
         </div>
         <div id="project-filter-tabs" class="flex flex-wrap gap-2 text-xs font-medium no-print" role="group" aria-label="Filter projects by discipline"></div>
       </div>
 
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-static-projects="true">
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6" data-static-projects="true">
         <article data-project-id="ecomini" data-category="automation" data-featured="true" class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3 font-mono text-[11px] leading-none">
               <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-semibold">AI &amp; Automation</span>
               <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-bold">Production System</span>
             </div>
-            <h3 class="font-display font-bold text-xl leading-snug">SmartFlow — Multi-Tenant AI Sales &amp; Operations Engine <span class="text-sm font-normal text-secondary-custom">(Booking &amp; Payment Automation · Vectar EcoMini, Tenant #1)</span></h3>
-            <p class="text-sm text-secondary-custom mt-3 leading-relaxed">A single-engine, multi-tenant conversational commerce platform: brands onboard in under 10 minutes with automated product discovery, Paystack checkout, verified branded invoicing and peak-hour follow-ups from one self-hosted VPS.</p>
+            <h3 class="font-display font-bold text-xl leading-snug">SmartFlow: Multi-Tenant AI Sales, Booking &amp; B2B Engine <span class="text-sm font-normal text-secondary-custom">(First Client: Vectar EcoMini)</span></h3>
+            <p class="text-sm text-secondary-custom mt-3 leading-relaxed">Six-workflow multi-tenant engine running e-commerce sales, appointment bookings, and B2B quotes from one self-hosted VPS, first deployed for Vectar EcoMini with 1-run onboarding, Safe-Sync catalog firewall, and Paystack verification.</p>
           </div>
           <div class="pt-5 mt-6 border-t border-subtle space-y-4">
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-secondary-custom">
@@ -275,6 +284,30 @@
               <span class="px-2 py-1 rounded chip-pill">Docker</span>
             </div>
             <button type="button" data-project="ecomini" class="inspect-btn w-full py-2.5 px-4 rounded-xl border border-subtle font-mono text-xs font-semibold accent-emerald hover-tint flex items-center justify-between no-print">
+              <span>Inspect Architecture</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+          </div>
+        </article>
+
+        <article data-project-id="bankreceipt" data-category="automation" data-featured="true" class="project-card surface-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3 font-mono text-[11px] leading-none">
+              <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-semibold">AI &amp; Automation</span>
+              <span class="px-2.5 py-1 rounded-md chip-pill accent-emerald font-bold">Production System</span>
+            </div>
+            <h3 class="font-display font-bold text-xl leading-snug">Zero-Spoof Bank Alert Auto-Receipt Engine <span class="text-sm font-normal text-secondary-custom">(Crypto Verification &amp; Ledger Sync)</span></h3>
+            <p class="text-sm text-secondary-custom mt-3 leading-relaxed">Turns raw Nigerian bank alert emails into verified, branded PNG receipts on Telegram in under 5 seconds at $0 LLM cost, while blocking spoofed alerts and locking out duplicates.</p>
+          </div>
+          <div class="pt-5 mt-6 border-t border-subtle space-y-4">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-secondary-custom">
+              <span class="px-2 py-1 rounded chip-pill">n8n</span>
+              <span class="px-2 py-1 rounded chip-pill">DKIM / DMARC</span>
+              <span class="px-2 py-1 rounded chip-pill">Crawl4AI</span>
+              <span class="px-2 py-1 rounded chip-pill">Telegram Bot API</span>
+              <span class="px-2 py-1 rounded chip-pill">Google Sheets</span>
+            </div>
+            <button type="button" data-project="bankreceipt" class="inspect-btn w-full py-2.5 px-4 rounded-xl border border-subtle font-mono text-xs font-semibold accent-emerald hover-tint flex items-center justify-between no-print">
               <span>Inspect Architecture</span>
               <span aria-hidden="true">-&gt;</span>
             </button>

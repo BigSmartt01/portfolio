@@ -33,31 +33,62 @@ window.PORTFOLIO_PROJECTS = [
   /* ----------------------------- AI AUTOMATION ---------------------------- */
   {
     id: 'ecomini',
-    title: 'SmartFlow — Multi-Tenant AI Sales & Operations Engine',
-    subtitle: 'Booking & Payment Automation · Vectar EcoMini, Tenant #1',
+    title: 'SmartFlow: Multi-Tenant AI Sales, Booking & B2B Engine',
+    subtitle: 'First Client: Vectar EcoMini · Sales, Booking & B2B Models',
     category: 'automation',
     projectType: 'professional',
     status: 'Production system',
     shortDescription:
-      'A single-engine, multi-tenant conversational commerce platform: brands onboard in under 10 minutes with automated product discovery, Paystack checkout, verified branded invoicing and peak-hour follow-ups from one self-hosted VPS.',
+      'Six-workflow multi-tenant automation engine running e-commerce sales, appointment bookings, and B2B quotes from one self-hosted VPS, first deployed for Vectar EcoMini with 1-run onboarding, Safe-Sync catalog firewall, and Paystack verification.',
     fullDescription:
-      'SmartFlow is a multi-tenant AI sales, booking and payment automation engine built as Systems Architect & Automation Engineer. Small and mid-sized businesses lose high-intent buyers to slow replies, manual transfer checks and fragile single-client bots that leak API keys or rack up runaway AI and WhatsApp API bills. SmartFlow runs one core engine across e-commerce, appointment-based and B2B retainer models, live with reference Tenant #1 — Vectar EcoMini — and onboarded in one command via SF-05_Tenant_Provisioning.',
-    technologies: ['n8n', 'Node.js (AES-256-GCM Proxy)', 'Docker', 'Gemini 3.5 Flash-Lite', 'Paystack API', 'Telegram Bot API', 'WhatsApp Cloud API', 'Google Workspace API', 'Cloudflare R2', 'Linux / Contabo VPS'],
+      'Businesses lose warm buyers to slow replies and manual transfer checks, while naive single-client chatbots expose API keys and run up runaway LLM and WhatsApp template bills. SmartFlow is a six-workflow multi-tenant engine (SF-00 through SF-05 plus SF-99 error monitoring) that runs e-commerce sales, appointment bookings, and B2B quote retainers on one shared self-hosted core. First client Vectar EcoMini runs live alongside multi-brand tenants onboarded in a single run via SF-05_Tenant_Provisioning.',
+    technologies: ['n8n (6 Modular Workflows)', 'Node.js (AES-256-GCM Proxy)', 'Docker', 'Gemini Flash-Lite', 'Paystack API', 'WhatsApp Cloud / WasenderAPI', 'Telegram Bot API', 'Google Sheets & Drive', 'Cloudflare R2'],
     responsibilities: [
-      'Architected SmartFlow as Systems Architect & Automation Engineer: one core engine, three reusable sales models',
-      'Built the zero-secret Node.js Secrets Proxy (AES-256-GCM) so client Paystack, Gemini and WhatsApp keys never touch workflow databases or Google Sheets',
-      'Built the Safe-Sync Firewall mirroring Google Sheets catalogs into 6 local n8n Data Tables, with a $0 deterministic fast-path and local caching',
-      'Integrated Paystack Standard Checkout (Card + Bank Transfer) with HMAC-SHA512 webhook verification and per-SKU itemized HTML invoices',
-      'Shipped 1-command tenant provisioning via SF-05_Tenant_Provisioning, live with Vectar EcoMini as Tenant #1'
+      'Architected SmartFlow across 6 coordinated n8n workflows covering catalog sync, fast-path ingress, dynamic AI sales/booking/B2B routing, Paystack verification, staggered follow-ups, and 1-run onboarding',
+      'Built the AES-256-GCM Node.js Secrets Proxy so client Paystack, Gemini, and WhatsApp keys stay isolated in an encrypted vault outside workflow databases and Google Sheets',
+      'Built SF-00_Safe_Sync_Firewall to validate Google Sheets catalog and FAQ updates every 5 minutes, block bad prices or accidental wipeouts, prune stale rows, and email a sync fix guide on error',
+      'Engineered SF-03_Checkout_And_Payment_Verifier with Paystack HMAC-SHA512 signature checks, strict order idempotency, auto-cancelled follow-up cadences, and branded multi-channel receipts',
+      'Deployed Vectar EcoMini as the first live client on SmartFlow and verified multi-brand onboarding via SF-05_Tenant_Provisioning'
     ],
     architecture: [
-      'Zero-Secret Vault Isolation: private, zero-dependency Node.js Secrets Proxy on a self-hosted Contabo VPS with AES-256-GCM encryption — client Paystack, Gemini and WhatsApp keys never touch workflow databases or Google Sheets',
-      '$0 Deterministic Fast-Path + Local Caching: Google Sheets catalogs mirrored into 6 local n8n Data Tables via a Safe-Sync Firewall (blocking price errors and accidental sheet wipeouts), resolving routine FAQ/pricing queries in <1s at zero LLM token cost',
-      '3 reusable sales models from one core engine: E-Commerce (physical_product), Universal Bookings & Ateliers (appointment_deposit, with opt-in clinical PII scrubbing), and B2B Retainers (b2b_quote_retainer) — dynamically adapting prompts, checkout logic and invoice templates',
-      'Nigerian market conversational standards: <10s responses, register matching across Nigerian English, Pidgin, Yoruba, Hausa and Igbo, progressive commitment, 2-turn stuck-loop human escalation, and peak WAT follow-up windows (7–9 AM / 7–9 PM WAT) protected by a WhatsApp 24-Hour Cost Guard',
-      'Verified commerce: Paystack Standard Checkout (Card + Bank Transfer) with 24-hour idempotent link reuse, HMAC-SHA512 webhook verification, per-SKU itemized HTML invoices, instant in-chat payment confirmation and automated cadence stop'
+      'Zero-Secret Vault Isolation: private Node.js Secrets Proxy with AES-256-GCM encryption signs all Paystack, Gemini, and WhatsApp API calls so client keys never touch n8n execution logs or spreadsheets',
+      'Safe-Sync Catalog Firewall + <10ms Fast-Path (SF-00 & SF-01): validates client Sheets into local Data Tables every 5 minutes; deterministic ingress resolves opt-outs, emergencies, greetings, FAQs, and prices in under 10ms at $0 LLM cost across Telegram, WhatsApp, WasenderAPI, and web webhooks',
+      'Three Sales Models on One Engine (SF-02): switches prompt logic, PII clinical scrubbing, checkout triggers, and R2 proof-photo dispatch dynamically between E-Commerce sales, appointment bookings, and B2B retainers',
+      'Verified Checkout & Receipt Loop (SF-03): generates Paystack checkout links, enforces HMAC-SHA512 webhook verification and strict customer/operator notification locks, closes the lead cadence immediately, and sends branded HTML emails plus in-chat receipts',
+      'WhatsApp 24-Hour Cost Guard & 1-Run Provisioning (SF-04 & SF-05): batch-1 off-hour (:17/:47) follow-ups pick free WhatsApp service windows vs NGN threshold checks vs $0 email fallback (max 3 touches); new clients get vault keys, Drive folder, cloned CMS sheet, and live routing in one webhook call'
     ],
-    evidence: ['Live with reference Tenant #1 (Vectar EcoMini); workflow export and screenshots available on request.'],
+    evidence: ['Live in production across 6 active SmartFlow workflows with Vectar EcoMini as first client; architecture walkthrough and screenshots available on request.'],
+    githubUrl: '',
+    demoUrl: '',
+    featured: true,
+    visible: true
+  },
+  {
+    id: 'bankreceipt',
+    title: 'Zero-Spoof Bank Alert Auto-Receipt Engine',
+    subtitle: 'Crypto Verification, Branded PNG Receipts & Ledger Sync',
+    category: 'automation',
+    projectType: 'professional',
+    status: 'Production system',
+    shortDescription:
+      'Turns raw Nigerian bank alert emails into verified, branded PNG receipts on Telegram in under 5 seconds at $0 LLM cost, while blocking spoofed transfer alerts, filtering debits and newsletters, and locking out duplicates.',
+    fullDescription:
+      'Merchants taking bank transfers bleed time and money from two sides: dispatch stalls while staff open banking apps to confirm alerts by hand, and scammers slip forged HTML alerts from lookalike domains past busy teams. Built across three live n8n workflows, this engine validates Cloudflare Email Ingress headers against a constant-time webhook secret and topmost DKIM/DMARC records across an official 14-bank Nigerian allowlist, parses credits deterministically at $0 LLM cost, enforces two-tier idempotency, renders branded 800x1040 PNG receipts via Crawl4AI, reconciles missed Google Sheets rows every 15 minutes, and fires a 21:00 WAT daily ledger digest.',
+    technologies: ['n8n', 'Cloudflare Email Routing', 'DKIM / DMARC', 'Crawl4AI', 'Telegram Bot API', 'Google Sheets', 'n8n Data Tables'],
+    responsibilities: [
+      'Built the cryptographic security gate checking constant-time webhook secrets, raw MIME parts, and topmost Authentication-Results DKIM/DMARC against a 14-bank allowlist',
+      'Engineered deterministic Nigerian bank adapters and two-tier idempotency (Tier-1 bank::NIP_SESSION_ID, Tier-2 minute-bucket hash) at $0 LLM cost',
+      'Built sub-5s HTML-to-PNG branded receipt rendering in headless Chromium (Crawl4AI) with automatic text-receipt fallback on render degradation',
+      'Built the 15-minute self-healing Google Sheets backfill worker, 21:00 WAT daily reconciliation digest, and a 7-scenario chaos test harness'
+    ],
+    architecture: [
+      'Zero-Trust Email Ingress: constant-time X-Webhook-Secret gate + topmost Cloudflare Authentication-Results parsing (dkim=pass, dmarc=pass, header.d in 14-bank allowlist covering GTBank, OPay, Zenith, Kuda, Access, Moniepoint, UBA, FirstBank, Fidelity, Wema/ALAT, Stanbic IBTC, Sterling, FCMB, PalmPay)',
+      'Fake Alert & Noise Isolation: spoofed lookalike domains (e.g. gtbank-verify.com) trigger instant owner Telegram red alerts; debits, reversals, bank charges, and newsletters drop silently without cluttering staff chats; unparsed bank layout changes route to a Template Drift dead-letter alert',
+      'Two-Tier Idempotency Lock: deduplicates replayed webhooks via bank::NIP_SESSION_ID or deterministic SHA-style hash over bank, exact amount, minute bucket, and sender when a bank omits a reference',
+      'Branded Sub-5s PNG Receipts: renders an 800x1040 dark-theme receipt showing NGN amount, sender, receiving bank, narration, NIP reference, and verification seal via self-hosted Crawl4AI -> Telegram binary dispatch (with automatic text fallback)',
+      'Self-Healing Reconciliation + 21:00 WAT Digest: failed Google Sheets writes are flagged in n8n Data Tables and retried every 15 minutes; nightly 21:00 WAT digest totals inflow by bank alongside blocked fake alerts, duplicates dropped, and sync health'
+    ],
+    evidence: ['Live in n8n (Core Pipeline, 15-min Self-Heal Reconciliation + 21:00 WAT Digest, and 7-Scenario Chaos Test Harness); receipt samples and workflow export available on request.'],
     githubUrl: '',
     demoUrl: '',
     featured: true,
