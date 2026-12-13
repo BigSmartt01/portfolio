@@ -95,30 +95,61 @@ window.PORTFOLIO_PROJECTS = [
     visible: true
   },
   {
-    id: 'crmpipeline',
-    title: 'Crawl4AI Lead Intelligence',
-    subtitle: 'Self-Hosted Twenty CRM Sync',
+    id: 'ois',
+    title: 'Opportunity Intelligence: Radar & Pitch Engine',
+    subtitle: 'Automated Opportunity Monitoring, Scoring & Proposal System',
     category: 'automation',
-    projectType: 'self-initiated',
-    status: 'Reference architecture',
+    projectType: 'professional',
+    status: 'Production system',
     shortDescription:
-      'Automated B2B prospect research and ingestion pipeline combining Crawl4AI headless extraction, Google Places discovery, email verification and deduplication into a self-hosted Twenty CRM.',
+      'Stops high-value contracts, RFPs, grants, and specialized roles from slipping past missed deadlines. Scans portals daily, ranks best-fit matches before touching AI budget, syncs Google Calendar alerts, and prepares evidence-backed pitch packs for 1-tap approval.',
     fullDescription:
-      'A self-initiated lead intelligence system. Crawl4AI renders target sites headlessly and extracts structured company and contact fields; results are verified, deduplicated and written into a self-hosted Twenty CRM running alongside n8n and PostgreSQL in Docker.',
-    technologies: ['Crawl4AI', 'Twenty CRM', 'PostgreSQL', 'Python', 'Docker', 'rclone'],
+      'Agencies, consulting teams, nonprofits, and B2B sales operators lose profitable tenders, grants, and high-value openings every week because listings sit buried across dozens of portals while deadlines sneak up in spreadsheets. Opportunity Intelligence (running live across 11 coordinated workflows) scans target portals every morning, filters and ranks opportunities by business fit at $0 AI cost before shortlisting edge cases, syncs Google Calendar and Telegram deadline nudges, and drafts custom proposals, application packs, and outreach emails grounded in verified company proof. Built so nothing goes out unapproved and no high-value deadline gets missed.',
+    technologies: ['Daily Portal Monitoring', 'Deterministic Fit Scoring', 'Telegram Approval Bot', 'Google Sheets & Docs', 'Google Calendar Alerts', 'Gmail Outreach & Reply Tracking'],
     responsibilities: [
-      'Defined the extraction schema and crawler configuration',
-      'Built verification and deduplication logic before CRM ingestion',
-      'Configured self-hosted Twenty CRM, PostgreSQL and scheduled backups'
+      'Built multi-tier portal discovery with duplicate tracking so old listings never clutter your daily queue',
+      'Built deterministic fit filtering upfront so off-target opportunities are skipped automatically before any AI tokens are spent',
+      'Engineered an Evidence-Bank drafting flow that builds tailored proposals, CVs, and pitch emails into branded Docs and PDFs for 1-tap approval',
+      'Built automatic cleanup, Google Calendar deadline sync, escalating reminders, and real-time inbox reply detection across multiple client accounts'
     ],
     architecture: [
-      'Crawl4AI headless rendering → structured JSON extraction per target',
-      'Google Places used for discovery of candidate companies',
-      'Email verification filters invalid records before write-back',
-      'Dedupe pass against existing CRM records, then batched ingestion',
-      'Daily PostgreSQL dumps mirrored to cloud storage via rclone'
+      'Low-Cost Daily Scanning: reads target sources directly first, falls back to headless browser extraction only when portals block simple reads, and pre-filters by exact criteria',
+      'Proof-Backed Drafting (No Made-Up Claims): merges verified Evidence Bank items into reusable Google Docs and PDF packages inside a dedicated client folder',
+      '1-Tap Human Approval Gate: sends structured Telegram review cards with approve, revise, and draft buttons so zero pitches go out without sign-off',
+      'Self-Cleaning Lifecycle & Calendar Shield: reconciles manual spreadsheet edits, archives expired deadlines safely, syncs Calendar alerts, and flags genuine replies',
+      'Multi-Client Subscriber Routing: one discovery pass feeds personalized matches, isolated tracking sheets, and tailored briefs per client account'
     ],
-    evidence: ['Pipeline runs on self-hosted Docker infrastructure; schema and sample records available on request.'],
+    evidence: ['Live in production across 11 coordinated Opportunity Intelligence workflows (discovery, scoring, drafting, lifecycle, reply detection, and multi-tenant delivery); sample briefs available on request.'],
+    githubUrl: '',
+    demoUrl: '',
+    featured: true,
+    visible: true
+  },
+  {
+    id: 'crmpipeline',
+    title: 'Automated B2B Lead Finder & Outreach Queue',
+    subtitle: 'Daily Local Prospecting, Verified Contacts & 1-Tap DM Dispatch',
+    category: 'automation',
+    projectType: 'professional',
+    status: 'Production system',
+    shortDescription:
+      'Stops your team burning hours hunting directories by hand. Discovers local businesses daily across target cities and niches, verifies emails, WhatsApp, Instagram, and LinkedIn links, blocks repeat outreach, and queues personalized emails plus 1-tap DM cards.',
+    fullDescription:
+      'Service and B2B teams lose full afternoons copy-pasting business listings and accidentally emailing the same prospect twice. This system runs on a daily schedule across rotating high-value niches and cities, inspects business websites automatically for working emails, WhatsApp numbers, Instagram DM handles, and LinkedIn pages, deduplicates against your master sheet so nobody is pitched twice, scores buyer fit, and delivers personalized emails with niche demo GIFs alongside 1-tap Telegram DM cards for fast personal outreach.',
+    technologies: ['Daily Local Discovery', 'Website Contact Extractor', 'Gmail Outreach + GIFs', '1-Tap DM Deep-Links', 'Duplicate Pitch Guard', 'CRM & Google Sheets Sync'],
+    responsibilities: [
+      'Built rotating niche and city discovery tailored to clinics, solar firms, stores, and B2B agencies',
+      'Built deterministic contact extraction (filtering invalid/noreply addresses and normalizing WhatsApp and Instagram DM deep-links)',
+      'Engineered repeat-pitch protection against existing lead sheets before drafting or sending any outreach',
+      'Paired niche-matched demo GIF email dispatch with a Telegram 1-tap copy and direct-link queue for human DM outreach'
+    ],
+    architecture: [
+      'Daily Rotating Search Engine: cycles target business categories and cities while filtering out previously contacted names, domains, phones, and emails',
+      'Automatic Website Enrichment: extracts verified business emails, clickable WhatsApp links, Instagram ig.me/m DM links, and LinkedIn profiles',
+      'Buyer Fit Scoring & Tailored Hook Drafting: scores buyer fit (1-10) and writes observation-led first lines tied to their local market and cost of delay',
+      'Channel-Smart Dispatch: automatically sends matched visual GIF cold emails where valid emails exist and queues 1-tap DM deep-link cards in Telegram for warm social outreach'
+    ],
+    evidence: ['Live in production feeding daily B2B outreach and CRM sync; sample lead sheets and outreach cards available on request.'],
     githubUrl: '',
     demoUrl: '',
     featured: true,
